@@ -25,6 +25,31 @@ describe("checkPlan", () => {
     expect(check(p, { team: 1 }).of("members")).toBe("check");
   });
 
+  it("인원 제한이 안 적혀 있으면 통과가 아니라 확인 필요다", () => {
+    const members = { kind: "none_stated", max: null, over: "fail", unlimitedIfPublic: false } as const;
+    expect(check(plan({ members }), { team: 2 }).of("members")).toBe("check");
+    expect(check(plan({ members }), { team: 1 }).of("members")).toBe("pass");
+    // 공식 자료로 확인한 인원까지만 통과다
+    const p = plan({ members: { ...members, atLeast: 10 } });
+    expect(check(p, { team: 10 }).of("members")).toBe("pass");
+    expect(check(p, { team: 11 }).of("members")).toBe("check");
+  });
+
+  it("기능에 인원 한도가 적혀 있으면 그 한도로 검사한다", () => {
+    const p = plan({
+      members: { kind: "none_stated", max: null, over: "fail", unlimitedIfPublic: false },
+      grants: [{ capability: "chat" }, { capability: "video", maxMembers: 100 }],
+    });
+    expect(check(p, { team: 30 }, ["video"]).status).toBe("pass");
+    expect(check(p, { team: 30 }, ["chat", "video"]).status).toBe("check");
+  });
+
+  it("저장소에 딸린 기능은 저장소를 안 쓰는 팀에 확인 필요다", () => {
+    const p = plan({ grants: [{ capability: "repo" }, { capability: "project", insideRepo: true }] });
+    expect(check(p, { capabilities: ["project"] }, ["project"]).status).toBe("check");
+    expect(check(p, { capabilities: ["project", "repo"] }, ["project"]).status).toBe("pass");
+  });
+
   it("공식 원문을 열지 못한 요금제는 확인 필요다", () => {
     expect(check(plan(), {}, ["project"], "search_index").status).toBe("check");
   });

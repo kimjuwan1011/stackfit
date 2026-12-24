@@ -36,6 +36,8 @@ export default function Home() {
   const impact = stackImpact("asana", optimize(conditions, selection, DATASET), conditions, selection, DATASET)!;
 
   const wrong = AUDITS.filter((a) => a.findings.some((f) => f.verdict === "mismatch" || f.verdict === "outdated")).sort(bySeverity);
+  // 메인에는 도구마다 하나씩만 보여 주고, 나머지는 검사 기록에서 보게 한다.
+  const samples = wrong.filter((a, i) => wrong.findIndex((b) => b.tool === a.tool) === i);
 
   return (
     <div className="shell">
@@ -123,11 +125,11 @@ export default function Home() {
             </p>
           </div>
           <Link href="/audit" className="link py-2 text-sm">
-            검사 기록 모두 보기
+            검사 기록 {AUDITS.length}건 모두 보기
           </Link>
         </div>
         <ul className="sheet mt-4 divide-y divide-line">
-          {wrong.map((audit) => (
+          {samples.map((audit) => (
             <li key={audit.id}>
               <Link href={`/audit/${audit.id}`} className="grid gap-x-6 gap-y-1.5 px-4 py-3 hover:bg-background sm:grid-cols-[13rem_1fr_1fr] sm:px-5">
                 <span className="text-sm">

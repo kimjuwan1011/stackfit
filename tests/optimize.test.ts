@@ -121,6 +121,29 @@ describe("optimize", () => {
     expect(names(optimize(c, selection({ strategy: "evidence" }), data))).toEqual(["popular", "docs"]);
   });
 
+  it("비용과 확인할 것이 같으면 AI가 더 많이 언급한 도구를, 그것도 같으면 덜 겹치는 도구를 고른다", () => {
+    const suite = tool("suite", [plan({}, ["chat", "video"])]);
+    const data = dataset([suite, tool("chatty", [plan({}, ["chat"])]), tool("meet", [plan({}, ["video"])])], {
+      chat: { suite: 3, chatty: 9 },
+      video: { suite: 9, meet: 9 },
+    });
+    const both = conditions({ capabilities: ["chat", "video"] });
+    expect(names(optimize(both, selection(), data))).toEqual(["chatty", "meet"]);
+    expect(names(optimize(both, selection({ strategy: "unified" }), data))).toEqual(["suite", "suite"]);
+  });
+
+  it("조건에 걸리는 기능은 겹친다고 말하지 않는다", () => {
+    // Slack 무료 통화는 2명까지라 4명 회의를 맡을 수 없다
+    const team = conditions({ capabilities: ["chat", "video"] });
+    expect(optimize(team, selection({ pins: { chat: "slack", video: "google-meet" } }), DATASET).overlaps).toEqual([]);
+    expect(optimize({ ...team, team: 2 }, selection({ pins: { chat: "slack", video: "google-meet" } }), DATASET).overlaps).toHaveLength(1);
+  });
+
+  it("코드를 안 쓰는 팀에는 GitHub 이슈를 문제없는 프로젝트 관리 도구로 추천하지 않는다", () => {
+    const stack = optimize(conditions({ team: 30, capabilities: ["project", "docs"] }), selection(), DATASET);
+    expect(names(stack)).not.toContain("github");
+  });
+
   it("무료 선호를 켜면 도구 수를 줄이려고 유료를 고르지 않는다", () => {
     const data = dataset([
       tool("a", [plan({}, ["project"])]),

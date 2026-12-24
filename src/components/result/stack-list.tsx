@@ -74,16 +74,17 @@ function Item({
   const assignments = stack.assignments.filter((a) => a.tool === item.tool.slug);
   const checks = [...item.fit.checks].sort((a, b) => RANK[a.status] - RANK[b.status]);
   // 통과한 도구는 가장 자주 갈리는 조건인 인원을 이유로 먼저 보여 준다.
-  const reason = checks.find((c) => c.id === "members")?.detail;
+  const reason = (checks.find((c) => c.id === "members") ?? checks.find((c) => c.id === "meeting"))?.detail;
   const open = checks.filter((c) => c.status !== "pass");
   const passed = checks.filter((c) => c.status === "pass");
   const sources = item.tool.sources.filter((s) => item.plan.sources.includes(s.id));
-  const grantNotes = item.plan.grants.filter((g) => item.capabilities.includes(g.capability) && g.note).map((g) => g.note!);
-  const limits = [...item.plan.usageCaps.map((c) => c.text), ...grantNotes, ...item.plan.notes];
+  // 회의 60분처럼 기능에 딸린 제한은 접지 않고 기능 옆에 바로 적는다.
+  const noteFor = (id: CapabilityId) => item.plan.grants.find((g) => g.capability === id)?.note;
+  const limits = [...item.plan.usageCaps.map((c) => c.text), ...item.plan.notes];
 
   return (
     <li className="px-4 py-4 sm:px-5">
-      <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-2">
+      <div className="flex items-start justify-between gap-x-4">
         <div className="min-w-0">
           <h3 className="flex flex-wrap items-baseline gap-x-2">
             <Link href={`/tools/${item.tool.slug}`} className="text-base hover:text-primary">
@@ -91,30 +92,31 @@ function Item({
             </Link>
             <span className="text-sm font-normal text-muted">{item.plan.name}</span>
           </h3>
-          <p className="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm">
-            <FitMark status={item.fit.status} />
-            {item.fit.status === "pass" && <span>{reason}</span>}
-          </p>
         </div>
-        <div className="w-full sm:w-auto sm:text-right">
+        <div className="max-w-[45%] shrink-0 text-right">
           <p className="font-semibold tabular-nums">{won(item.krw)}</p>
           <p className="text-xs text-muted tabular-nums">{costBreakdown(item, conditions)}</p>
         </div>
       </div>
+      <p className="mt-1 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm">
+        <FitMark status={item.fit.status} />
+        {item.fit.status === "pass" && <span>{reason}</span>}
+      </p>
 
       <ul className="mt-3 divide-y divide-line border-y border-line">
         {assignments.map((a) => (
-          <li key={a.capability} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-1.5">
-            <span className="text-sm">
+          <li key={a.capability} className="flex items-center justify-between gap-x-3 py-1.5">
+            <div className="min-w-0 text-sm">
               {capabilityName(a.capability)}
+              {a.pinned && <span className="ml-2 text-xs font-medium text-primary">고정함</span>}
               {a.evidence && a.evidence.answers > 0 && (
-                <span className="ml-2 text-xs text-muted tabular-nums">
-                  AI 답변 {a.evidence.answers}개 중 {a.evidence.mentions}개가 언급
+                <span className="block text-xs text-muted tabular-nums sm:ml-2 sm:inline">
+                  AI 답변 {a.evidence.answers}개 중 {a.evidence.mentions}개 언급
                 </span>
               )}
-              {a.pinned && <span className="ml-2 text-xs font-medium text-primary">고정함</span>}
-            </span>
-            <span className="-mr-2 flex">
+              {noteFor(a.capability) && <p className="text-xs text-muted">{noteFor(a.capability)}</p>}
+            </div>
+            <span className="-mr-2 flex shrink-0">
               <Button variant="ghost" size="sm" aria-pressed={a.pinned} onClick={() => onPin(a.capability, a.pinned ? null : item.tool.slug)}>
                 {a.pinned ? <PinOff aria-hidden /> : <Pin aria-hidden />}
                 {a.pinned ? "고정 풀기" : "고정"}

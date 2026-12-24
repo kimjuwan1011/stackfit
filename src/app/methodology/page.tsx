@@ -124,7 +124,7 @@ export default function MethodologyPage() {
         <dl className={rows}>
           <div>
             <dt className="text-sm font-medium">최소 비용형</dt>
-            <dd>총액, 확인할 것의 수, 도구 수 순서로 적은 조합을 골라요.</dd>
+            <dd>총액, 확인할 것의 수 순서로 적은 조합을 골라요. 둘 다 같으면 AI가 많이 언급한 도구를 골라요.</dd>
           </div>
           <div>
             <dt className="text-sm font-medium">도구 통합형</dt>

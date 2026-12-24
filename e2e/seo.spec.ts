@@ -47,7 +47,7 @@ test("공유 카드에 링크의 실제 결과와 조건이 담긴 주소가 들
   for (const ua of ["facebookexternalhit/1.1; kakaotalk-scrap/1.0", "Mozilla/5.0 (Linux; Android 16)"]) {
     const ok = await head(SCHOOL, ua);
     expect(ok).toContain('property="og:title" content="4명, 3개월: 5개 기능을 0원으로 채웠어요"');
-    expect(ok).toContain("Trello, Google Docs·Slides, Microsoft Teams.");
+    expect(ok).toContain("Trello, Google Docs·Slides, Slack, Google Meet.");
     expect(ok.match(/property="og:url" content="[^"]*(\/result[^"]*)"/)?.[1]).toBe(SCHOOL);
     expect(ok).toContain("noindex");
     const bad = await head("/result?v=1&team=<script>", ua);

@@ -7,7 +7,7 @@ export const alt = "Asana 무료 인원을 묻자 AI마다 2명, 10명, 15명으
 export const size = OG_SIZE;
 export const contentType = "image/png";
 
-const COLOR = { match: "#15805B", mismatch: "#C53F3F", outdated: "#8A5A00", unverified: "#8A5A00", not_mentioned: "#596477" };
+const COLOR = { match: "#15805B", mismatch: "#C53F3F", outdated: "#6B4A96", unverified: "#8A5A00", not_mentioned: "#596477" };
 
 export default function Image() {
   const audit = AUDITS.find((a) => a.id === "asana-free-members-budget")!;

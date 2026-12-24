@@ -3,11 +3,12 @@ import { cn } from "@/lib/cn";
 import type { FitStatus } from "@/lib/stack/fit";
 import type { Verdict } from "@/lib/stack/schema";
 
-type Tone = "pass" | "fail" | "check" | "none";
+type Tone = "pass" | "fail" | "check" | "past" | "none";
 const TONES: Record<Tone, { box: string; text: string }> = {
   pass: { box: "bg-pass-soft text-pass", text: "text-pass" },
   fail: { box: "bg-fail-soft text-fail", text: "text-fail" },
   check: { box: "bg-check-soft text-check", text: "text-check" },
+  past: { box: "bg-past-soft text-past", text: "text-past" },
   none: { box: "bg-background text-muted", text: "text-muted" },
 };
 
@@ -32,7 +33,7 @@ const FIT: Record<FitStatus, [Tone, LucideIcon]> = {
 const VERDICT: Record<Verdict, [Tone, LucideIcon]> = {
   match: ["pass", Check],
   mismatch: ["fail", X],
-  outdated: ["check", History],
+  outdated: ["past", History],
   unverified: ["check", CircleQuestionMark],
   not_mentioned: ["none", Minus],
 };

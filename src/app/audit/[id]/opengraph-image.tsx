@@ -10,7 +10,7 @@ export const contentType = "image/png";
 export const generateStaticParams = () => AUDITS.map(({ id }) => ({ id }));
 
 const ORDER = ["mismatch", "outdated", "unverified", "match"];
-const COLOR = { match: "#15805B", mismatch: "#C53F3F", outdated: "#8A5A00", unverified: "#8A5A00", not_mentioned: "#596477" };
+const COLOR = { match: "#15805B", mismatch: "#C53F3F", outdated: "#6B4A96", unverified: "#8A5A00", not_mentioned: "#596477" };
 
 export default async function Image({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;

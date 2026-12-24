@@ -17,7 +17,7 @@ export const worst = (statuses: FitStatus[]): FitStatus =>
 
 const DAYS_PER_MONTH = 30;
 
-function memberCheck(plan: Plan, conditions: Conditions): FitCheck {
+function memberCheck(plan: Plan, conditions: Conditions, grants: Grant[]): FitCheck | null {
   const { members } = plan;
   const base = { id: "members", label: "팀 인원" } as const;
   const { team } = conditions;
@@ -26,7 +26,14 @@ function memberCheck(plan: Plan, conditions: Conditions): FitCheck {
     return { ...base, status: "pass", detail: "인원 제한이 없어요." };
   }
   if (members.kind === "none_stated") {
-    return { ...base, status: "pass", detail: "공식 페이지에 인원 제한이 적혀 있지 않아요." };
+    if (team === 1) return { ...base, status: "pass", detail: "혼자 쓰면 인원 제한을 따질 필요가 없어요." };
+    if (members.atLeast && team <= members.atLeast) {
+      return { ...base, status: "pass", detail: members.detail ?? `${members.atLeast}명까지는 쓸 수 있어요.` };
+    }
+    // 맡은 기능마다 인원 한도가 따로 적혀 있으면 그 한도로 검사한다.
+    if (grants.every((g) => g.maxMembers !== undefined)) return null;
+    // 안 적혀 있다는 것이 제한이 없다는 뜻은 아니다.
+    return { ...base, status: "check", detail: "공식 안내에 인원 제한이 적혀 있지 않아요. 가입 전에 확인해 보세요." };
   }
   if (members.kind === "unknown" || members.max === null) {
     return { ...base, status: "check", detail: "공식 원문에서 인원 제한을 확인하지 못했어요." };
@@ -58,6 +65,14 @@ function grantChecks(grants: Grant[], conditions: Conditions): FitCheck[] {
         : `회의에 ${limit}명까지 들어올 수 있어요.`,
     });
   }
+  if (grants.some((g) => g.insideRepo) && !conditions.capabilities.includes("repo")) {
+    checks.push({
+      id: "repo",
+      label: "코드 저장소",
+      status: "check",
+      detail: "코드 저장소 안에서 쓰는 기능이에요. 코드를 다루지 않는 팀에는 안 맞을 수 있어요.",
+    });
+  }
   const publicGrant = grants.find((g) => g.publicOnly);
   if (publicGrant) {
     checks.push({
@@ -79,7 +94,8 @@ export function checkPlan(
   usdToKrw: number,
 ): PlanFit {
   const grants = plan.grants.filter((g) => uses.includes(g.capability));
-  const checks: FitCheck[] = [memberCheck(plan, conditions), ...grantChecks(grants, conditions)];
+  const members = memberCheck(plan, conditions, grants);
+  const checks: FitCheck[] = [...(members ? [members] : []), ...grantChecks(grants, conditions)];
 
   const cost = planCost(plan, conditions);
   const krw = toKrw(cost.usd, usdToKrw);

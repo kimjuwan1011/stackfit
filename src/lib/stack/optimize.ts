@@ -31,11 +31,19 @@ export type Stack = {
   /** 도구는 배정됐고 불충족이 없는 기능 수 */
   covered: number;
   withinBudget: boolean;
-  /** 맡은 기능 말고도 필요한 기능을 할 수 있는 도구 */
+  /** 같은 기능을 이 조건에서 문제없이 할 수 있는 도구가 둘 이상인 경우 */
   overlaps: { capability: CapabilityId; tools: string[] }[];
 };
 
-type Option = { tool: Tool; plan: Plan; fit: PlanFit; krw: number; evidence: number };
+type Option = {
+  tool: Tool;
+  plan: Plan;
+  fit: PlanFit;
+  krw: number;
+  evidence: number;
+  /** 이 요금제가 할 수 있는 필수 기능 수. 저장소에 딸린 기능은 겹쳐도 군더더기가 아니라서 세지 않는다. */
+  reach: number;
+};
 
 const isUsable = (fit: PlanFit) => fit.status !== "fail";
 const gives = (plan: Plan, id: CapabilityId) => plan.grants.some((g) => g.capability === id);
@@ -65,6 +73,7 @@ function optionsFor(
         fit: checkPlan(tool, plan, conditions, [capability], data.usdToKrw),
         krw: toKrw(planCost(plan, conditions).usd, data.usdToKrw),
         evidence: evidenceRatio(evidenceFor(data.evidence, capability, tool.slug)),
+        reach: plan.grants.filter((g) => !g.insideRepo && conditions.capabilities.includes(g.capability)).length,
       }));
     const usable = options.filter((o) => !failsBesidesBudget(o.fit));
     // 사용자가 고정한 도구는 조건에 안 맞아도 몰래 빼지 않는다. 무엇이 안 맞는지 보여 준다.
@@ -97,15 +106,15 @@ const isBetter = (a: Score, b: Score) => {
   return false;
 };
 
-type Tally = { krw: number; checks: number; tools: number; paid: number; evidence: number };
+type Tally = { krw: number; checks: number; tools: number; paid: number; evidence: number; reach: number };
 
-/** 앞에 있는 값부터 비교한다. 모두 작을수록 좋다. */
+/** 앞에 있는 값부터 비교한다. 모두 작을수록 좋다. 마지막 reach는 겹치는 기능이 적은 쪽을 고르게 한다. */
 function score(strategy: Strategy, t: Tally, preferFree: boolean): Score {
   const paid = preferFree ? t.paid : 0;
   const evidence = -t.evidence;
-  if (strategy === "cost") return [paid, t.krw, t.checks, t.tools, evidence];
-  if (strategy === "unified") return [paid, t.tools, t.checks, t.krw, evidence];
-  return [paid, evidence, t.checks, t.krw, t.tools];
+  if (strategy === "cost") return [paid, t.krw, t.checks, evidence, t.tools, t.reach];
+  if (strategy === "unified") return [paid, t.tools, t.checks, t.krw, evidence, t.reach];
+  return [paid, evidence, t.checks, t.krw, t.tools, t.reach];
 }
 
 /** 가능한 조합을 빠짐없이 비교해 가장 좋은 하나를 찾는다. 같은 입력이면 항상 같은 결과가 나온다. */
@@ -146,6 +155,7 @@ function search(
           paid: tally.paid + (existing || option.krw === 0 ? 0 : 1),
           checks: tally.checks + (option.fit.checks.some((c) => c.status === "check") ? 1 : 0),
           evidence: tally.evidence + option.evidence,
+          reach: tally.reach + (existing ? 0 : option.reach),
         },
         gaps,
       );
@@ -160,7 +170,7 @@ function search(
     }
   };
 
-  visit(0, { krw: 0, checks: 0, tools: 0, paid: 0, evidence: 0 }, 0);
+  visit(0, { krw: 0, checks: 0, tools: 0, paid: 0, evidence: 0, reach: 0 }, 0);
   return (best as { picks: (Option | null)[] } | null)?.picks ?? null;
 }
 
@@ -208,7 +218,11 @@ export function assemble(
     covered: usableItems.reduce((sum, i) => sum + i.capabilities.length, 0),
     withinBudget: totalKrw <= conditions.budget,
     overlaps: conditions.capabilities.flatMap((capability) => {
-      const able = items.filter((i) => gives(i.plan, capability)).map((i) => i.tool.slug);
+      // 할 수 있다고 적혀 있어도 인원 같은 조건에 걸리면 "하나만 써도 된다"고 말할 수 없다.
+      const able = items
+        .filter((i) => gives(i.plan, capability))
+        .filter((i) => i.capabilities.includes(capability) || checkPlan(i.tool, i.plan, conditions, [capability], data.usdToKrw).status === "pass")
+        .map((i) => i.tool.slug);
       return able.length > 1 ? [{ capability, tools: able }] : [];
     }),
   };

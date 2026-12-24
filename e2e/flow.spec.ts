@@ -152,10 +152,27 @@ test("예산을 직접 입력하고, 잘못 쳐도 엉뚱한 값이 남지 않�
 test("예산이 남으면 이유와 더 쓰면 나아지는 점을 알려 준다", async ({ page }) => {
   await page.goto(SCHOOL.replace("budget=0", "budget=500000"));
   await expect(page.getByText("무료 요금제로 다 채워져서 예산을 쓰지 않았어요.")).toBeVisible();
-  await expect(page.getByText(/192,773원을 쓰면 도구를 3개에서 2개로/)).toBeVisible();
+  await expect(page.getByText(/192,773원을 쓰면 도구를 2개까지 줄일 수 있어요/)).toBeVisible();
   await page.getByRole("button", { name: "그 조합 보기" }).click();
   await expect(page.locator(h1)).toHaveText("5개 기능을 192,773원으로 채웠어요");
   await expect(page.getByRole("button", { name: "그 조합 보기" })).toHaveCount(0);
+});
+
+test("AI가 많이 언급했지만 막히는 도구를 고르지 않아도 먼저 보여 준다", async ({ page }) => {
+  await page.goto(SCHOOL);
+  const trap = page.getByRole("region", { name: "AI가 많이 말한 Asana를 골랐다면 막혔어요" });
+  await expect(trap.getByText("AI 답변 30개 중 22개가 언급")).toBeVisible();
+  await expect(trap.getByText("Trello", { exact: true })).toBeVisible();
+  await page.goto(SCHOOL.replace("team=4", "team=2")); // 2명이면 Asana 무료로 된다
+  await expect(page.getByRole("heading", { name: "추천 조합" })).toBeVisible();
+  await expect(trap).toHaveCount(0);
+});
+
+test("확인하지 못한 인원 제한과 어울리지 않는 기능을 통과로 표시하지 않는다", async ({ page }) => {
+  await page.goto("/result?v=1&type=startup&team=30&budget=0&months=3&fn=project.chat&biz=1&pub=0&free=1&pin=project_github.chat_teams");
+  await expect(page.getByText("공식 안내에 인원 제한이 적혀 있지 않아요. 가입 전에 확인해 보세요.").first()).toBeVisible();
+  await expect(page.getByText("코드 저장소 안에서 쓰는 기능이에요. 코드를 다루지 않는 팀에는 안 맞을 수 있어요.").first()).toBeVisible();
+  await expect(page.getByText("직접 확인할 도구").locator("..")).toContainText("2개");
 });
 
 test("17. 최근 조합을 남기고 지운다", async ({ page }) => {

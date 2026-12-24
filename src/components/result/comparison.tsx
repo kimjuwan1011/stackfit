@@ -1,4 +1,5 @@
 import { FitMark } from "@/components/mark";
+import { cn } from "@/lib/cn";
 import { won } from "@/lib/format";
 import { capabilityName } from "@/lib/stack/capabilities";
 import type { FitCheck } from "@/lib/stack/fit";
@@ -36,39 +37,53 @@ function Pick({ item, assignment, noEvidence }: { item?: StackItem; assignment?:
   );
 }
 
-/** AI가 가장 많이 언급한 도구와, 조건을 검사해 고른 도구를 기능별로 나란히 놓는다. */
+/** AI가 가장 많이 언급한 도구와 지금 조합의 도구를 기능별로 나란히 놓는다. */
 export function ComparisonTable({ ai, fitted }: { ai: Stack; fitted: Stack }) {
+  // 우리가 고른 도구도 언급 수가 가장 많으면 AI와 다르게 고른 것이 아니다.
+  const rows = fitted.assignments.map((mine) => {
+    const theirs = ai.assignments.find((a) => a.capability === mine.capability);
+    const top = theirs?.evidence?.mentions ?? 0;
+    return { mine, theirs, same: top > 0 && mine.evidence?.mentions === top && itemFor(fitted, mine)?.fit.status === "pass" };
+  });
+  const same = rows.filter((r) => r.same).map((r) => `${capabilityName(r.mine.capability)}(${itemFor(fitted, r.mine)?.tool.name})`);
+  const different = rows.filter((r) => !r.same);
+
   return (
     <div className="sheet overflow-hidden">
-      <table className="w-full table-fixed text-left text-sm">
-        <thead className="hidden border-b border-line text-xs text-muted sm:table-header-group">
-          <tr>
-            <th scope="col" className="w-[8.5rem] px-4 py-2.5 font-medium">기능</th>
-            <th scope="col" className="px-4 py-2.5 font-medium">AI가 가장 많이 언급한 도구</th>
-            <th scope="col" className="px-4 py-2.5 font-medium">조건을 검사해 고른 도구</th>
-          </tr>
-        </thead>
-        <tbody className="divide-y divide-line">
-          {fitted.assignments.map((mine) => {
-            const theirs = ai.assignments.find((a) => a.capability === mine.capability);
-            return (
-              <tr key={mine.capability} className="block px-4 py-3 align-top sm:table-row sm:p-0">
-                <th scope="row" className="block font-semibold sm:table-cell sm:px-4 sm:py-3 sm:font-medium">
+      {different.length > 0 && (
+        <table className="w-full table-fixed text-left text-sm">
+          <thead className="hidden border-b border-line text-xs text-muted sm:table-header-group">
+            <tr>
+              <th scope="col" className="w-[8.5rem] px-4 py-2.5 font-medium">기능</th>
+              <th scope="col" className="px-4 py-2.5 font-medium">AI가 가장 많이 언급한 도구</th>
+              <th scope="col" className="px-4 py-2.5 font-medium">지금 조합의 도구</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-line">
+            {different.map(({ mine, theirs }) => (
+              <tr key={mine.capability} className="grid grid-cols-2 gap-x-3 px-4 py-3 align-top sm:table-row sm:p-0">
+                <th scope="row" className="col-span-2 font-semibold sm:table-cell sm:px-4 sm:py-3 sm:font-medium">
                   {capabilityName(mine.capability)}
                 </th>
-                <td className="mt-2 block sm:table-cell sm:px-4 sm:py-3">
+                <td className="mt-1.5 block sm:table-cell sm:px-4 sm:py-3">
                   <span className="mb-0.5 block text-xs text-muted sm:hidden">AI가 가장 많이 언급</span>
                   <Pick item={itemFor(ai, theirs)} assignment={theirs} noEvidence={theirs?.tool === null} />
                 </td>
-                <td className="mt-2 block sm:table-cell sm:px-4 sm:py-3">
-                  <span className="mb-0.5 block text-xs text-muted sm:hidden">조건 검사 후</span>
+                <td className="mt-1.5 block sm:table-cell sm:px-4 sm:py-3">
+                  <span className="mb-0.5 block text-xs text-muted sm:hidden">지금 조합</span>
                   <Pick item={itemFor(fitted, mine)} assignment={mine} />
+                  {mine.pinned && <p className="text-xs font-medium text-primary">내가 고정한 도구</p>}
                 </td>
               </tr>
-            );
-          })}
-        </tbody>
-      </table>
+            ))}
+          </tbody>
+        </table>
+      )}
+      {same.length > 0 && (
+        <p className={cn("px-4 py-3 text-sm", different.length > 0 && "border-t border-line")}>
+          AI가 가장 많이 언급한 도구를 그대로 골랐어요: {same.join(", ")}
+        </p>
+      )}
     </div>
   );
 }

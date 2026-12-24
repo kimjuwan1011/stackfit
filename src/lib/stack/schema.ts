@@ -48,6 +48,8 @@ const grantSchema = z.object({
   maxMembers: z.number().int().positive().optional(),
   publicOnly: z.boolean().optional(),
   nonCommercialOnly: z.boolean().optional(),
+  /** 코드 저장소 안에 있는 기능. 저장소가 필요 없는 팀에는 어울리는지 확인하라고 알린다. */
+  insideRepo: z.boolean().optional(),
   note: z.string().optional(),
 });
 export type Grant = z.infer<typeof grantSchema>;
@@ -55,6 +57,8 @@ export type Grant = z.infer<typeof grantSchema>;
 const memberRuleSchema = z.object({
   kind: z.enum(["unlimited", "max", "none_stated", "unknown"]),
   max: z.number().int().positive().nullable(),
+  /** 상한은 안 적혀 있지만, 이 인원까지는 들어올 수 있다고 공식 자료로 확인한 값 */
+  atLeast: z.number().int().positive().optional(),
   /** 한도를 넘었을 때 바로 불충족으로 볼지, 사용자가 확인할 문제로 볼지 */
   over: z.enum(["fail", "check"]).default("fail"),
   detail: z.string().optional(),

@@ -28,9 +28,9 @@ import { StackList } from "./stack-list";
 const AlternativesDialog = dynamic(() => import("./alternatives-dialog").then((m) => m.AlternativesDialog));
 
 const STRATEGY_TEXT: Record<Strategy, { name: string; note: string }> = {
-  cost: { name: "최소 비용형", note: "총액이 가장 적은 조합" },
-  unified: { name: "도구 통합형", note: "도구 수가 가장 적은 조합" },
-  evidence: { name: "AI 근거 중심형", note: "AI가 많이 언급한 도구 우선" },
+  cost: { name: "최소 비용형", note: "총액 우선" },
+  unified: { name: "도구 통합형", note: "도구 수 우선" },
+  evidence: { name: "AI 근거 중심형", note: "AI 언급 우선" },
 };
 
 type Props = { data: Dataset; exchange: Exchange; weekStart: string; questions: Record<string, string> };
@@ -81,7 +81,16 @@ function Report({ data, exchange, weekStart, questions, state, search }: Props &
     const stacks = Object.fromEntries(
       STRATEGIES.map((strategy) => [strategy, optimize(conditions, { ...selection, strategy }, data)]),
     ) as Record<Strategy, Stack>;
-    return { stacks, ai: mostMentionedStack(conditions, data), gap: recommendationGap(conditions, data) };
+    const gap = recommendationGap(conditions, data);
+    // AI가 많이 언급했는데 이 조건에 안 맞는 도구. 사용자가 고르지 않아도 골랐다면 어떻게 됐을지 먼저 보여 준다.
+    const trap = gap.cells.beware.find((e) => !selection.excluded.includes(e.tool.slug) && !selection.pins[e.capability]);
+    const trapImpact = trap
+      ? (() => {
+          const chosen: Selection = { ...selection, pins: { ...selection.pins, [trap.capability]: trap.tool.slug } };
+          return stackImpact(trap.tool.slug, optimize(conditions, chosen, data), conditions, selection, data);
+        })()
+      : null;
+    return { stacks, ai: mostMentionedStack(conditions, data), gap, trap, trapImpact };
   }, [conditions, selection, data]);
   const stack = results.stacks[selection.strategy];
   const before = useMemo(() => optimize(baseline.conditions, baseline.selection, data), [baseline, data]);
@@ -149,7 +158,7 @@ function Report({ data, exchange, weekStart, questions, state, search }: Props &
             <h2 id="impact-title" className="text-xl">
               {josa(blockedItem.tool.name, blockedItem.tool.nameKo, "은/는")} 이 조건에 안 맞아요
             </h2>
-            <p className="mt-1 mb-3 text-sm text-muted">이 도구가 빠지면 조합 전체가 어떻게 바뀌는지 계산했어요.</p>
+            <p className="mt-1 mb-3 text-sm text-muted">이 도구를 빼면 조합 전체가 이렇게 바뀌어요.</p>
             <ImpactPanel
               impact={impact}
               action={
@@ -158,6 +167,22 @@ function Report({ data, exchange, weekStart, questions, state, search }: Props &
                 </Button>
               }
             />
+          </section>
+        )}
+
+        {!impact && results.trap && results.trapImpact && (
+          <section aria-labelledby="trap-title">
+            <h2 id="trap-title" className="text-xl">
+              AI가 많이 말한 {josa(results.trap.tool.name, results.trap.tool.nameKo, "을/를")} 골랐다면 막혔어요
+            </h2>
+            <p className="mt-1 mb-3 text-sm text-muted">
+              AI가 많이 언급한 {capabilityName(results.trap.capability)} 도구 중 이 조건에 안 맞는 도구예요.
+            </p>
+            <ImpactPanel
+              impact={results.trapImpact}
+              mention={`AI 답변 ${results.trap.evidence.answers}개 중 ${results.trap.evidence.mentions}개가 언급`}
+            />
+            <Attribution weekStart={weekStart} />
           </section>
         )}
 
@@ -180,24 +205,25 @@ function Report({ data, exchange, weekStart, questions, state, search }: Props &
 
         <section aria-labelledby="compare-title">
           <h2 id="compare-title" className="text-xl">
-            AI가 많이 언급한 도구로 그대로 골랐다면
+            AI가 가장 많이 언급한 도구와 비교
           </h2>
           <p className="mt-1 mb-3 text-sm text-muted">
             기능마다 AI 답변에 가장 많이 나온 도구를 무료 요금제로 골라 같은 조건으로 검사했어요.
           </p>
           <ComparisonTable ai={results.ai} fitted={stack} />
           <Attribution weekStart={weekStart} />
-        </section>
-
-        <section aria-labelledby="gap-title">
-          <h2 id="gap-title" className="text-xl">
-            AI 언급과 우리 조건의 차이
-          </h2>
-          <p className="mt-1 mb-3 text-sm text-muted">
-            AI 답변 절반 이상에 나오면 &ldquo;많이 언급&rdquo;으로 봤어요. 언급 수와 조건 검사는 서로 영향을 주지 않아요.
-          </p>
-          <GapTable gap={results.gap} />
-          <Attribution weekStart={weekStart} />
+          <details className="group mt-3 border-y border-line">
+            <summary className="flex min-h-11 list-none items-center justify-between gap-3 py-2 text-sm font-medium hover:text-primary">
+              나머지 도구까지 AI 언급과 조건으로 나눠 보기
+              <ChevronDown className="size-4 shrink-0 transition-transform group-open:rotate-180" aria-hidden />
+            </summary>
+            <div className="pb-4">
+              <p className="mb-3 text-sm text-muted">
+                AI 답변 절반 이상에 나오면 &ldquo;많이 언급&rdquo;으로 봤어요. 조건 검사에는 언급 수를 쓰지 않아요.
+              </p>
+              <GapTable gap={results.gap} />
+            </div>
+          </details>
         </section>
       </div>
 
@@ -313,7 +339,9 @@ function Summary({
     if (!complete || stack.totalKrw >= conditions.budget) return null;
     const next = optimize({ ...conditions, preferFree: false }, { ...selection, strategy: "unified" }, data);
     const better = isComplete(next, conditions) && next.items.length < stack.items.length && next.totalKrw > stack.totalKrw;
-    return better ? next : null;
+    // 돈을 더 안 써도 줄일 수 있는 만큼은 빼고 말한다.
+    const free = optimize({ ...conditions, budget: stack.totalKrw }, { ...selection, strategy: "unified" }, data);
+    return better && next.items.length < free.items.length ? next : null;
   }, [complete, conditions, selection, data, stack]);
   const unspent = complete && conditions.budget > 0 && stack.totalKrw === 0;
 
@@ -344,8 +372,8 @@ function Summary({
           {unspent && "무료 요금제로 다 채워져서 예산을 쓰지 않았어요. "}
           {merged && (
             <>
-              {won(merged.totalKrw - stack.totalKrw)}을 {unspent ? "쓰면" : "더 쓰면"} 도구를 {stack.items.length}개에서 {merged.items.length}개로
-              줄일 수 있어요.{" "}
+              {won(merged.totalKrw - stack.totalKrw)}을 {unspent ? "쓰면" : "더 쓰면"} 도구를 {merged.items.length}개까지 줄일 수
+              있어요.{" "}
               <button type="button" onClick={onSpend} className="font-medium text-primary underline underline-offset-4 hover:text-primary-dark">
                 그 조합 보기
               </button>
@@ -443,6 +471,7 @@ function StrategyPicker({
       <legend className="sr-only">조합을 고르는 기준</legend>
       <div className="grid gap-1.5 sm:grid-cols-3">
         {STRATEGIES.map((strategy, index) => {
+          const checks = stacks[strategy].items.filter((i) => i.fit.status === "check").length;
           const same = STRATEGIES.slice(0, index).find((s) => stackKey(stacks[s]) === stackKey(stacks[strategy]));
           return (
             <label
@@ -461,7 +490,7 @@ function StrategyPicker({
                 <span className="text-sm font-semibold tabular-nums">{won(stacks[strategy].totalKrw)}</span>
               </span>
               <span className="block text-xs text-muted">
-                {same ? `${STRATEGY_TEXT[same].name}과 같은 조합이에요` : `${STRATEGY_TEXT[strategy].note}, 도구 ${stacks[strategy].items.length}개`}
+                {same ? `${STRATEGY_TEXT[same].name}과 같은 조합이에요` : `${STRATEGY_TEXT[strategy].note}, 도구 ${stacks[strategy].items.length}개${checks > 0 ? `, 확인 필요 ${checks}개` : ""}`}
               </span>
             </label>
           );

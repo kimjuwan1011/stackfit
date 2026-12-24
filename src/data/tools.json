@@ -807,6 +807,13 @@
         "title": "Figma Starter 플랜 안내",
         "checkedAt": "2026-12-24",
         "method": "page"
+      },
+      {
+        "id": "faq",
+        "url": "https://www.figma.com/pricing-faq/",
+        "title": "Figma 요금 FAQ",
+        "checkedAt": "2026-12-24",
+        "method": "page"
       }
     ],
     "plans": [
@@ -815,7 +822,7 @@
         "name": "Starter",
         "price": null,
         "members": {
-          "kind": "none_stated",
+          "kind": "unlimited",
           "max": null,
           "over": "fail",
           "unlimitedIfPublic": false
@@ -844,7 +851,8 @@
         ],
         "sources": [
           "pricing",
-          "starter"
+          "starter",
+          "faq"
         ]
       },
       {
@@ -1063,6 +1071,13 @@
         "title": "Slack 무료 버전 제한",
         "checkedAt": "2026-12-24",
         "method": "page"
+      },
+      {
+        "id": "invite",
+        "url": "https://slack.com/help/articles/201330256-Invite-new-members-to-your-workspace",
+        "title": "Slack 멤버 초대 안내",
+        "checkedAt": "2026-12-24",
+        "method": "page"
       }
     ],
     "plans": [
@@ -1074,7 +1089,9 @@
           "kind": "none_stated",
           "max": null,
           "over": "fail",
-          "unlimitedIfPublic": false
+          "unlimitedIfPublic": false,
+          "atLeast": 400,
+          "detail": "무료 버전도 초대 링크 하나로 400명까지 들어올 수 있어요."
         },
         "nonCommercialOnly": false,
         "historyDays": 90,
@@ -1095,7 +1112,8 @@
         ],
         "sources": [
           "pricing",
-          "free"
+          "free",
+          "invite"
         ]
       },
       {
@@ -1483,18 +1501,21 @@
             "capability": "repo"
           },
           {
-            "capability": "project"
+            "capability": "project",
+            "insideRepo": true
           },
           {
             "capability": "docs",
             "publicOnly": true,
-            "note": "무료 플랜에서 위키는 공개 저장소에만 만들 수 있어요."
+            "note": "무료 플랜에서 위키는 공개 저장소에만 만들 수 있어요.",
+            "insideRepo": true
           },
           {
             "capability": "deploy",
             "publicOnly": true,
             "nonCommercialOnly": true,
-            "note": "GitHub Pages는 정적 사이트만 올릴 수 있고, 무료 플랜에서는 저장소가 공개여야 해요."
+            "note": "GitHub Pages는 정적 사이트만 올릴 수 있고, 무료 플랜에서는 저장소가 공개여야 해요.",
+            "insideRepo": true
           }
         ],
         "usageCaps": [

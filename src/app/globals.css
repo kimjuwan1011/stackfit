@@ -16,6 +16,8 @@
   --color-fail-soft: #fbecec;
   --color-check: #8a5a00;
   --color-check-soft: #f8f0dd;
+  --color-past: #6b4a96;
+  --color-past-soft: #f0ebf7;
 
   --font-sans: var(--font-inter), "Pretendard Variable", Pretendard, system-ui, sans-serif;
 
