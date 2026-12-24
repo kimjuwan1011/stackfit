@@ -6,7 +6,7 @@ AI가 추천한 협업 도구의 무료 인원, 요금, 제한이 지금도 맞�
 
 ![4명, 0원 조건에서 Asana를 골랐을 때의 결과 화면](docs/images/result-impact.jpg)
 
-공개 주소: 아직 배포하지 않았습니다.
+**바로 써 보기: <https://stackfit-rosy.vercel.app>**
 
 ## 푸는 문제
 
@@ -55,6 +55,7 @@ npm run sync:genrank
 |---|---|
 | `npm run typecheck`, `npm run lint`, `npm test` | 타입, 린트, 단위 테스트 |
 | `npm run build`, `npm run e2e` | 프로덕션 빌드를 띄워 브라우저 흐름, 접근성, 주소 조작, 검색 정보를 검사. 처음이면 `npx playwright install chromium`이 필요합니다 |
+| `E2E_BASE_URL=https://stackfit-rosy.vercel.app npm run e2e` | 같은 브라우저 테스트를 배포된 주소에서 실행 |
 | `npm run check:secrets` | Git 대상과 빌드 결과에 키가 없는지 검사 |
 | `npm run verify:genrank` | 실제 GenRank API 호출 검증(하루 한도 약 9회 사용) |
 

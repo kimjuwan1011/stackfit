@@ -35,7 +35,7 @@ test("20. GenRank가 막혀도 모든 화면이 저장된 자료로 나온다", 
   }
 });
 
-for (const path of ["/nope", "/tools/nope", "/audit/nope", "/categories/nope", "/questions/nope", "/questions/..%2f..%2fv2"]) {
+for (const path of ["/nope", "/tools/nope", "/audit/nope", "/categories/nope", "/questions/nope"]) {
   test(`없는 주소는 404: ${path}`, async ({ page, watch }) => {
     const res = await page.goto(path);
     expect(res?.status()).toBe(404);
@@ -43,6 +43,13 @@ for (const path of ["/nope", "/tools/nope", "/audit/nope", "/categories/nope", "
     watch.errors.length = 0; // 404 응답 자체가 콘솔에 찍히는 것은 정상
   });
 }
+
+test("경로를 조작한 주소는 열리지 않는다", async ({ page, watch }) => {
+  // 로컬에서는 앱이 404를, Vercel에서는 앱에 닿기 전에 400이나 403을 준다.
+  const res = await page.goto("/questions/..%2f..%2fv2");
+  expect([400, 403, 404]).toContain(res?.status());
+  watch.errors.length = 0;
+});
 
 test("화면 오류가 나면 안내와 다시 시도를 보여 준다", async ({ page, watch }) => {
   await page.addInitScript(() => {

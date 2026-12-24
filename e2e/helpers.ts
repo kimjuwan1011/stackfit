@@ -6,14 +6,14 @@ export const SCHOOL =
 /** 모든 테스트에서 콘솔 오류와 외부 요청을 함께 감시한다. */
 export const test = base.extend<{ watch: { errors: string[]; external: string[] } }>({
   watch: [
-    async ({ page }, use) => {
+    async ({ page, baseURL }, use) => {
       const errors: string[] = [];
       const external: string[] = [];
       page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
       page.on("pageerror", (e) => errors.push(String(e)));
       page.on("request", (r) => {
         const url = new URL(r.url());
-        if (url.protocol.startsWith("http") && url.hostname !== "localhost") external.push(r.url());
+        if (url.protocol.startsWith("http") && url.origin !== new URL(baseURL!).origin) external.push(r.url());
       });
       await use({ errors, external });
       expect(errors, "콘솔 오류").toEqual([]);

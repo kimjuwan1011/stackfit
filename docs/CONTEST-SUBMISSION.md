@@ -64,5 +64,5 @@ Claude Code로 기획 문서, 코드, 테스트, 공식 자료 조사, AI 답변
 |---|---|
 | GitHub 저장소 | <https://github.com/kimjuwan1011/stackfit> |
 | 제출할 커밋 주소 | 제출 직전 커밋으로 적는다 |
-| 배포 주소 | 아직 없음 |
+| 배포 주소 | <https://stackfit-rosy.vercel.app> |
 | 시연 영상 | 아직 없음 |
