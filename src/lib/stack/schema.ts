@@ -120,19 +120,28 @@ const findingSchema = z
   .refine((f) => (f.verdict === "not_mentioned") === (f.quote === null), "판정에는 인용문이 필요하다");
 export type Finding = z.infer<typeof findingSchema>;
 
-export const auditSchema = z.object({
-  id: slug,
-  tool: slug,
-  questionSlug: slug,
-  weekStart: isoDate,
-  field: z.enum(["members", "price", "feature", "storage", "usage"]),
-  label: z.string().min(1),
-  planScope: z.string().min(1),
-  officialFact: z.string().min(1),
-  officialSource: z.string(),
-  checkedAt: isoDate,
-  findings: z.array(findingSchema).min(1),
-});
+export const auditSchema = z
+  .object({
+    id: slug,
+    tool: slug,
+    questionSlug: slug,
+    weekStart: isoDate,
+    field: z.enum(["members", "price", "feature", "storage", "usage"]),
+    label: z.string().min(1),
+    planScope: z.string().min(1),
+    officialFact: z.string().min(1),
+    officialSource: z.string(),
+    /** 예전 공식 조건과 그 근거. 원문을 연 공식 페이지만 넣는다. */
+    past: z
+      .object({
+        fact: z.string().min(1),
+        sources: z.array(sourceSchema.pick({ url: true, title: true, checkedAt: true })).min(1),
+      })
+      .optional(),
+    checkedAt: isoDate,
+    findings: z.array(findingSchema).min(1),
+  })
+  .refine((a) => a.past !== undefined || a.findings.every((f) => f.verdict !== "outdated"), "과거 정책에는 예전 공식 자료가 필요하다");
 export type Audit = z.infer<typeof auditSchema>;
 
 export const snapshotSchema = z.object({

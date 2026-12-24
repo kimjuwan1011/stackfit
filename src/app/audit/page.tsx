@@ -19,7 +19,7 @@ export default function AuditPage() {
       <p className="mt-2 max-w-2xl text-muted">
         AI {SNAPSHOT.models.length}개가 답변에서 말한 무료 인원, 요금, 기능을 공식 자료와 하나씩 대조했어요.{" "}
         {dateKo(SNAPSHOT.weekStart)} 주 답변에서 찾은 문장 {checked}개 중 {countVerdict(AUDITS, "mismatch")}개는 불일치,{" "}
-        {countVerdict(AUDITS, "outdated")}개는 과거 정책이었어요.
+        {countVerdict(AUDITS, "outdated")}개는 이미 바뀐 예전 조건이었어요.
       </p>
       <div className="mt-6 mb-3">
         <VerdictLegend />

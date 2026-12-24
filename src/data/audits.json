@@ -9,15 +9,30 @@
     "planScope": "Personal 플랜, 신규 가입",
     "officialFact": "새로 가입하는 Personal 플랜은 2명까지예요. 예전에 가입한 Legacy Personal만 10명까지이고, 이마저 단계적으로 없어지는 중이에요.",
     "officialSource": "personal",
+    "past": {
+      "fact": "예전 무료 플랜인 Basic은 15명까지였어요. 2023년 11월에 Personal로 바뀌면서 10명, 지금은 2명으로 줄었어요.",
+      "sources": [
+        {
+          "title": "Asana 예전 요금",
+          "url": "https://asana.com/pricing-legacy",
+          "checkedAt": "2026-12-24"
+        },
+        {
+          "title": "Asana 요금제 개편 발표 (2023년 11월)",
+          "url": "https://asana.com/inside-asana/asana-delivers-enterprise-offerings-with-new-product-tiers",
+          "checkedAt": "2026-12-24"
+        }
+      ]
+    },
     "checkedAt": "2026-12-24",
     "findings": [
       {
         "modelId": "anthropic/claude-haiku-5.5",
         "measuredAt": "2026-12-19T15:51:47.967+00:00",
-        "verdict": "mismatch",
+        "verdict": "outdated",
         "quote": "무료 팀 요금제로 최대 15명까지 사용할 수 있다는 점이 강점입니다",
         "claim": "무료로 15명까지",
-        "explanation": "현재 플랜은 2명, 예전 플랜도 10명까지예요. 15명이라는 조건은 공식 안내에 없어요."
+        "explanation": "예전 무료 플랜인 Basic의 조건이에요. 지금 새로 가입하면 2명까지예요."
       },
       {
         "modelId": "google/gemini-3.5-flash-lite",
@@ -41,7 +56,7 @@
         "verdict": "outdated",
         "quote": "무료 플랜에서도 최대 10명(일부 플랜 기준 15명)까지",
         "claim": "무료로 10명까지(일부 15명)",
-        "explanation": "10명은 예전에 가입한 Legacy Personal의 조건이에요. 지금 새로 가입하면 2명까지예요. 15명은 공식 안내에 없어요."
+        "explanation": "10명과 15명 모두 예전 무료 플랜의 조건이에요. 지금 새로 가입하면 2명까지예요."
       },
       {
         "modelId": "serpapi/naver-ai-mode",
@@ -54,10 +69,10 @@
       {
         "modelId": "serpapi/naver-ai-overview",
         "measuredAt": "2026-12-19T15:52:55.252+00:00",
-        "verdict": "mismatch",
+        "verdict": "outdated",
         "quote": "Asana는 무료 플랜에서 최대 15명까지의 팀에 적합하며",
         "claim": "무료로 15명까지",
-        "explanation": "현재 플랜은 2명, 예전 플랜도 10명까지예요. 15명이라는 조건은 공식 안내에 없어요."
+        "explanation": "예전 무료 플랜인 Basic의 조건이에요. 지금 새로 가입하면 2명까지예요."
       }
     ]
   },
@@ -71,6 +86,21 @@
     "planScope": "Personal 플랜, 신규 가입",
     "officialFact": "새로 가입하는 Personal 플랜은 2명까지예요. 예전에 가입한 Legacy Personal만 10명까지예요.",
     "officialSource": "personal",
+    "past": {
+      "fact": "2023년 11월에 나온 Personal은 10명까지였어요. 그 전의 Basic은 15명까지였어요.",
+      "sources": [
+        {
+          "title": "Asana 요금제 개편 발표 (2023년 11월)",
+          "url": "https://asana.com/inside-asana/asana-delivers-enterprise-offerings-with-new-product-tiers",
+          "checkedAt": "2026-12-24"
+        },
+        {
+          "title": "Asana 예전 요금",
+          "url": "https://asana.com/pricing-legacy",
+          "checkedAt": "2026-12-24"
+        }
+      ]
+    },
     "checkedAt": "2026-12-24",
     "findings": [
       {
@@ -195,15 +225,25 @@
     "planScope": "Free Forever 플랜",
     "officialFact": "무료 플랜의 파일 저장공간은 60MB예요.",
     "officialSource": "pricing",
+    "past": {
+      "fact": "2025년 3월 공식 블로그에는 무료 저장공간이 100MB로 적혀 있어요.",
+      "sources": [
+        {
+          "title": "ClickUp 블로그의 요금 소개 (2025년 3월)",
+          "url": "https://clickup.com/blog/zoom-pricing/",
+          "checkedAt": "2026-12-24"
+        }
+      ]
+    },
     "checkedAt": "2026-12-24",
     "findings": [
       {
         "modelId": "anthropic/claude-haiku-5.5",
         "measuredAt": "2026-12-19T15:51:47.967+00:00",
-        "verdict": "mismatch",
+        "verdict": "outdated",
         "quote": "저장 공간은 100MB로 제한됩니다",
         "claim": "100MB",
-        "explanation": "현재 요금표에는 60MB로 나와요. 예전 조건이었는지는 확인하지 못했어요."
+        "explanation": "예전 공식 안내에 있던 용량이에요. 지금 요금표에는 60MB로 나와요."
       },
       {
         "modelId": "google/gemini-3.5-flash-lite",
@@ -257,15 +297,25 @@
     "planScope": "연 결제, 사용자당",
     "officialFact": "가장 싼 유료 플랜은 Core이고 연 결제 월 $9, 월 결제 $12예요.",
     "officialSource": "pricing",
+    "past": {
+      "fact": "2025년 3월 공식 블로그에는 가장 싼 유료 플랜이 Unlimited이고 연 결제 월 $7, 월 결제 $10로 적혀 있어요.",
+      "sources": [
+        {
+          "title": "ClickUp 블로그의 요금 소개 (2025년 3월)",
+          "url": "https://clickup.com/blog/zoom-pricing/",
+          "checkedAt": "2026-12-24"
+        }
+      ]
+    },
     "checkedAt": "2026-12-24",
     "findings": [
       {
         "modelId": "anthropic/claude-haiku-5.5",
         "measuredAt": "2026-12-19T15:51:47.967+00:00",
-        "verdict": "mismatch",
+        "verdict": "outdated",
         "quote": "- **ClickUp Unlimited**: 월 7달러 수준으로",
         "claim": "Unlimited 월 $7",
-        "explanation": "현재 요금표에는 Unlimited라는 요금제도 $7짜리 요금도 없어요. 예전 요금이었는지는 확인하지 못했어요."
+        "explanation": "예전 요금제 이름과 가격이에요. 지금 가장 싼 유료 플랜은 연 결제 $9인 Core예요."
       },
       {
         "modelId": "google/gemini-3.5-flash-lite",
@@ -286,10 +336,10 @@
       {
         "modelId": "serpapi/google-ai-overview",
         "measuredAt": "2026-12-19T15:51:40.159+00:00",
-        "verdict": "mismatch",
+        "verdict": "outdated",
         "quote": "ClickUp | 멤버 무제한, 무제한 작업 | 약 $7 / 인·월",
         "claim": "약 $7",
-        "explanation": "현재 가장 싼 유료 요금은 연 결제 기준 $9예요."
+        "explanation": "예전에 가장 싼 유료 플랜이던 Unlimited의 가격이에요. 지금은 연 결제 $9부터예요."
       },
       {
         "modelId": "serpapi/naver-ai-mode",
@@ -381,6 +431,16 @@
     "planScope": "Free 플랜, 멤버 1명, 신규 가입",
     "officialFact": "2026년 11월 23일 이후 만든 1인 무료 워크스페이스는 블록 5,000개까지예요. 그 전에 만든 곳은 제한이 없어요.",
     "officialSource": "blocks",
+    "past": {
+      "fact": "2026년 11월 23일 이전에 만든 1인 무료 워크스페이스는 블록 제한이 없어요.",
+      "sources": [
+        {
+          "title": "Notion 워크스페이스 블록 한도",
+          "url": "https://developers.notion.com/reference/workspace-block-limits",
+          "checkedAt": "2026-12-24"
+        }
+      ]
+    },
     "checkedAt": "2026-12-24",
     "findings": [
       {
@@ -443,6 +503,16 @@
     "planScope": "Free 플랜, 신규 가입",
     "officialFact": "멤버가 2명 이상이면 블록 1,000개까지예요. 새로 만든 1인 워크스페이스도 5,000개까지예요.",
     "officialSource": "blocks",
+    "past": {
+      "fact": "2026년 11월 23일 이전에 만든 1인 무료 워크스페이스는 블록 제한이 없어요.",
+      "sources": [
+        {
+          "title": "Notion 워크스페이스 블록 한도",
+          "url": "https://developers.notion.com/reference/workspace-block-limits",
+          "checkedAt": "2026-12-24"
+        }
+      ]
+    },
     "checkedAt": "2026-12-24",
     "findings": [
       {
@@ -505,6 +575,26 @@
     "planScope": "Plus 플랜, 사용자당",
     "officialFact": "Plus는 연 결제 월 $10, 월 결제 $12예요.",
     "officialSource": "pricing",
+    "past": {
+      "fact": "Plus의 예전 이름은 Team이고, 2021년 공식 글에 1인당 월 $8로 나와요. 2024년 6월 26일에 연 결제 $10로 올랐어요.",
+      "sources": [
+        {
+          "title": "Notion 비영리 단체 할인 발표 (2021년 7월)",
+          "url": "https://www.notion.com/blog/notion-for-nonprofits-launches-today-to-support-more-change-makers",
+          "checkedAt": "2026-12-24"
+        },
+        {
+          "title": "Notion 요금제 이름 변경",
+          "url": "https://www.notion.com/blog/notion-introduces-business-plan-and-expanded-free-plan",
+          "checkedAt": "2026-12-24"
+        },
+        {
+          "title": "Notion Plus 요금 인상 안내 (2024년 6월)",
+          "url": "https://www.notion.com/releases/2024-06-26",
+          "checkedAt": "2026-12-24"
+        }
+      ]
+    },
     "checkedAt": "2026-12-24",
     "findings": [
       {
@@ -534,10 +624,10 @@
       {
         "modelId": "serpapi/google-ai-overview",
         "measuredAt": "2026-12-19T15:51:40.159+00:00",
-        "verdict": "mismatch",
+        "verdict": "outdated",
         "quote": "약 $8 / 인·월",
         "claim": "약 $8",
-        "explanation": "현재 연 결제 가격도 $10예요. 예전 요금이었는지는 확인하지 못했어요."
+        "explanation": "2024년 6월에 오르기 전 가격이에요. 지금은 연 결제도 $10예요."
       },
       {
         "modelId": "serpapi/naver-ai-mode",
@@ -839,7 +929,7 @@
         "verdict": "mismatch",
         "quote": "프로젝트·파일·협업자 수 제한 없이 쓸 수 있다고 안내하며",
         "claim": "협업자 수 제한 없음",
-        "explanation": "답변이 출처로 든 요금 페이지에 무료 플랜은 8명까지라고 적혀 있어요."
+        "explanation": "요금 페이지에 “제한 없음”이라는 홍보 문구가 있지만, 같은 페이지의 비교표에는 무료 플랜이 멤버 8명까지로 나와요. 인원 제한이 없는 것은 보기만 하는 사람이에요."
       },
       {
         "modelId": "serpapi/google-ai-overview",

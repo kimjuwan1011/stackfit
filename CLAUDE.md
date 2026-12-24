@@ -60,7 +60,7 @@ Next.js 16 App Router, TypeScript(strict), Tailwind CSS 4, shadcn/ui 방식 컴�
 - `src/data/audits.json`: AI 답변 검사 기록. 인용문은 답변 원문과 글자까지 같아야 한다.
 - `src/data/genrank-snapshot.json`: `npm run sync:genrank`가 만든다. 손으로 고치지 않는다.
 - `usageCaps[].review`는 "넘으면 작업이 멈추고, 팀 프로젝트 하나로도 넘을 수 있는 한도"에만 붙인다. 붙이면 확인 필요로 나온다.
-- `과거 정책`은 공식 자료로 예전 조건을 확인했을 때만 쓴다.
+- `과거 정책`은 공식 자료로 예전 조건을 확인했을 때만 쓰고, 그 링크를 `past.sources`에 넣는다. 없으면 데이터 검사가 실패한다.
 - 공식 원문을 열지 못한 출처는 `method: "search_index"`로 두고, 일치나 불일치를 판정하지 않는다.
 
 ## 디자인 원칙

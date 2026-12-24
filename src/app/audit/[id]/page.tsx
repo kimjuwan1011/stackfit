@@ -75,6 +75,19 @@ export default async function AuditDetail({ params }: PageProps<"/audit/[id]">) 
         <p className="mt-2">
           <OfficialSource source={source} />
         </p>
+        {audit.past && (
+          <div className="mt-4 border-t border-line pt-3">
+            <h3 className="text-xs font-semibold text-muted">예전 조건</h3>
+            <p className="mt-1.5 text-sm">{audit.past.fact}</p>
+            <ul className="mt-2 space-y-1">
+              {audit.past.sources.map((s) => (
+                <li key={s.url}>
+                  <OfficialSource source={{ ...s, id: s.url, method: "page" }} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </section>
 
       <section aria-labelledby="answers" className="mt-10">

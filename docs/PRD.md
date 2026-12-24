@@ -87,5 +87,5 @@ GenRank.com에서 볼 수 있는 것은 "AI가 무엇을 얼마나 언급하는�
 | Jira, Confluence의 연 결제 가격 | `null`. 월 결제 가격으로만 계산 |
 | Bitbucket Standard, Penpot Unlimited의 연 결제 가격 | `null`. 월 결제 가격으로만 계산 |
 | GitHub Team 가격 | 넣지 않음 |
-| ClickUp $7, Notion $8, ClickUp 100MB가 예전 조건이었는지 | 근거를 찾지 못해 "과거 정책"이 아니라 "불일치"로 판정 |
+| ClickUp $7와 100MB, Notion $8, Asana 15명이 예전 조건이었는지 | 확인함. 네 조건 모두 각 회사의 예전 공식 글이나 요금 페이지에 있어 "과거 정책"으로 판정하고, 검사 기록에 그 링크를 둠. ClickUp은 언제 바뀌었는지 적힌 공식 글을 열지 못함 |
 | 세금 | 계산에 넣지 않음. 화면에 표시 |

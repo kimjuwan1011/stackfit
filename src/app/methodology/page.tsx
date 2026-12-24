@@ -69,7 +69,7 @@ export default function MethodologyPage() {
           </div>
           <div>
             <dt><VerdictMark verdict="outdated" /></dt>
-            <dd>예전 가입자에게만 맞는 조건이라는 것을 공식 자료로 확인했어요.</dd>
+            <dd>예전에는 맞았지만 지금은 바뀐 조건이에요. 예전 조건도 공식 자료로 확인했고, 그 링크를 함께 두었어요.</dd>
           </div>
           <div>
             <dt><VerdictMark verdict="unverified" /></dt>
