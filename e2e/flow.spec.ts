@@ -1,0 +1,181 @@
+import { expect, SCHOOL, test } from "./helpers";
+
+const h1 = "h1";
+
+test("1~5, 12. 메인에서 조건을 정해 조합까지 만든다", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator(h1)).toHaveText("AI가 추천한 도구, 우리 팀도 쓸 수 있을까요?");
+  await page.getByRole("link", { name: "기능까지 직접 고르기" }).click();
+  await expect(page).toHaveURL(/\/builder/);
+
+  await page.getByText("해커톤", { exact: true }).click();
+  await page.getByLabel("팀 인원", { exact: true }).fill("5");
+  await page.getByLabel("프로젝트 기간", { exact: true }).fill("2");
+  await page.getByRole("button", { name: "10만원", exact: true }).click();
+  await page.getByRole("checkbox", { name: /화상 회의/ }).check();
+  await page.getByRole("link", { name: "조합 검사하기" }).click();
+
+  await expect(page).toHaveURL(/\/result\?.*team=5.*budget=100000.*months=2/);
+  await expect(page.locator(h1)).toContainText("기능을");
+  await expect(page.getByText("해커톤, 5명, 2개월, 예산 100,000원")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "추천 조합" })).toBeVisible();
+});
+
+test("기능을 모두 끄면 진행을 막고 이유를 알려 준다", async ({ page }) => {
+  await page.goto("/builder");
+  await expect(page.getByRole("group", { name: "필요한 기능" })).toBeVisible();
+  for (const box of await page.getByRole("group", { name: "필요한 기능" }).getByRole("checkbox").all()) await box.uncheck();
+  await expect(page.getByRole("button", { name: "조합 검사하기" })).toBeDisabled();
+  await expect(page.getByText("필요한 기능을 하나 이상 고르세요.")).toBeVisible();
+});
+
+test("6. 세 가지 조합을 비교한다", async ({ page }) => {
+  await page.goto("/result?v=1&type=startup&team=5&budget=1500000&months=6&fn=project.docs.design.chat.video.repo.deploy&biz=1&pub=0&free=0");
+  await expect(page.locator(h1)).toHaveText("7개 기능을 160,644원으로 채웠어요");
+  await page.getByText("도구 통합형", { exact: true }).click();
+  await expect(page.locator(h1)).toHaveText("7개 기능을 642,576원으로 채웠어요");
+  await page.getByText("AI 근거 중심형", { exact: true }).click();
+  await expect(page.locator(h1)).toHaveText("7개 기능을 1,475,917원으로 채웠어요");
+  await expect(page).toHaveURL(/evidence/);
+});
+
+test("7~9. 인원, 예산, 기간을 바꾸면 바로 다시 계산하고 되돌릴 수 있다", async ({ page }) => {
+  await page.goto(SCHOOL);
+  await expect(page.locator(h1)).toHaveText("5개 기능을 0원으로 채웠어요");
+  await page.getByLabel("팀 인원", { exact: true }).fill("11");
+  await expect(page).toHaveURL(/team=11/);
+  await expect(page.getByRole("heading", { name: /조합에서 \d개 기능이 바뀌었어요/ })).toBeVisible();
+  await page.getByRole("button", { name: "프로젝트 기간 늘리기" }).click();
+  await expect(page).toHaveURL(/months=4/);
+  await page.getByRole("button", { name: "50만원", exact: true }).click();
+  await expect(page).toHaveURL(/budget=500000/);
+  await expect(page.getByText("팀 4명에서 11명, 기간 3개월에서 4개월, 예산 0원에서 500,000원")).toBeVisible();
+  await page.getByRole("button", { name: "되돌리기" }).click();
+  await expect(page).toHaveURL(/team=4&budget=0&months=3/);
+});
+
+test("10~11. Asana를 넣으면 영향이 나오고, 빼면 다시 짠다", async ({ page }) => {
+  await page.goto(SCHOOL);
+  await page.getByRole("button", { name: "다른 도구 보기" }).first().click();
+  const dialog = page.getByRole("dialog", { name: "프로젝트 관리 후보" });
+  await expect(dialog).toBeVisible();
+  await expect(dialog.getByText("2명까지 쓸 수 있는데 팀은 4명이에요.")).toBeVisible(); // 안 맞는 도구도 이유와 함께 보여 준다
+  await dialog.getByRole("button", { name: "Asana 넣기" }).click();
+
+  await expect(page).toHaveURL(/pin=project_asana/);
+  await expect(page.getByRole("heading", { name: "Asana는 이 조건에 안 맞아요" })).toBeVisible();
+  await expect(page.locator(h1)).toHaveText("예산보다 216,709원 더 들어요");
+  await page.getByRole("button", { name: "Asana 빼고 다시 짜기" }).click();
+  await expect(page.locator(h1)).toHaveText("5개 기능을 0원으로 채웠어요");
+  await expect(page.getByRole("heading", { name: "뺀 도구" })).toBeVisible();
+  await page.getByRole("button", { name: "다시 넣기" }).click();
+  await expect(page.getByRole("heading", { name: "뺀 도구" })).toHaveCount(0);
+
+  await page.getByRole("button", { name: "고정", exact: true }).first().click();
+  await expect(page.getByText("고정함")).toBeVisible();
+  await page.getByRole("button", { name: "고정 풀기" }).click();
+  await expect(page.getByText("고정함")).toHaveCount(0);
+});
+
+test("13~14. 도구 상세로 가고, GenRank 질문과 공식 자료 링크가 있다", async ({ page }) => {
+  await page.goto(SCHOOL);
+  await page.getByText("고른 이유와 제한").first().click();
+  const question = page.getByRole("link", { name: /소규모 팀에 가장 잘 맞는 프로젝트 관리 도구는/ });
+  await expect(question).toHaveAttribute("href", "https://www.genrank.com/ko-kr/q/project-management-tools-small-teams-ko");
+  await expect(question).toHaveAttribute("rel", /noopener/);
+  await expect(page.getByText(/GenRank\.com.*2026년 12월 20일 주 측정/).first()).toBeVisible();
+
+  await page.getByRole("link", { name: "Trello", exact: true }).first().click();
+  await expect(page).toHaveURL(/\/tools\/trello$/);
+  await expect(page.getByRole("heading", { name: "요금제와 제한" })).toBeVisible();
+  await page.getByRole("link", { name: "우리 팀 조건으로 검사하기" }).click();
+  await expect(page).toHaveURL(/pin=project_trello/);
+});
+
+test("15~16, 23. 링크를 복사해 다시 열고 새로고침해도 같은 결과다", async ({ page, context, browserName }) => {
+  test.skip(browserName !== "chromium");
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto(`${SCHOOL}&pin=project_trello&x=notion`);
+  const title = await page.locator(h1).innerText();
+  await page.getByRole("button", { name: "팀에 보낼 링크 복사" }).click();
+  await expect(page.getByText("링크를 복사했어요")).toBeVisible();
+  const url = await page.evaluate(() => navigator.clipboard.readText());
+  const other = await context.newPage();
+  await other.goto(url);
+  await expect(other.locator(h1)).toHaveText(title);
+  await expect(other.getByText("고정함")).toBeVisible();
+  await other.reload();
+  await expect(other.locator(h1)).toHaveText(title);
+});
+
+test("17. 최근 조합을 남기고 지운다", async ({ page }) => {
+  await page.goto(SCHOOL);
+  await expect.poll(() => page.evaluate(() => localStorage.length), { timeout: 5_000 }).toBe(1);
+  await page.goto("/");
+  await expect(page.getByRole("link", { name: "학교 팀 프로젝트, 4명, 3개월, 예산 0원" })).toBeVisible();
+  await page.getByRole("button", { name: "모두 지우기" }).click();
+  await expect(page.getByRole("heading", { name: "최근에 본 조합" })).toHaveCount(0);
+  expect(await page.evaluate(() => localStorage.length)).toBe(0);
+});
+
+test("17. 브라우저 저장소가 막혀 있어도 계산은 된다", async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(window, "localStorage", { get: () => { throw new DOMException("막힘", "SecurityError"); } });
+  });
+  await page.goto(SCHOOL);
+  await expect(page.locator(h1)).toHaveText("5개 기능을 0원으로 채웠어요");
+  await page.waitForTimeout(1_800); // 저장을 시도하는 시점을 지나도 오류가 없어야 한다
+  await page.goto("/builder");
+  await expect(page.locator(h1)).toHaveText("어떤 프로젝트인가요?");
+});
+
+test("18. 예산이 모자라면 얼마가 필요한지 알려 준다", async ({ page }) => {
+  await page.goto("/result?v=1&type=startup&team=5&budget=10000&months=6&fn=project.docs.deploy&biz=1&pub=0&free=1");
+  await expect(page.locator(h1)).toHaveText("3개 중 2개 기능만 채울 수 있어요");
+  await expect(page.getByText(/전체 예산을 [\d,]+원으로 늘리면 모두 채울 수 있어요/)).toBeVisible();
+  await page.getByRole("button", { name: "후보와 이유 보기" }).click();
+  await expect(page.getByRole("dialog", { name: "웹 배포 후보" })).toBeVisible();
+});
+
+test("19. 맞는 도구가 없으면 그렇다고 말한다", async ({ page }) => {
+  await page.goto("/result?v=1&type=design&team=5&budget=0&months=3&fn=design&biz=0&pub=1&free=1&x=figma.penpot");
+  await expect(page.locator(h1)).toHaveText("1개 중 0개 기능만 채울 수 있어요");
+  await expect(page.getByText("조건에 맞는 도구를 찾지 못했어요.")).toBeVisible();
+});
+
+test("21. 모바일 메뉴를 열고 이동한다", async ({ page, isMobile }) => {
+  test.skip(!isMobile);
+  await page.goto("/");
+  await page.getByRole("button", { name: "메뉴 열기" }).click();
+  await page.getByRole("navigation", { name: "주 메뉴" }).getByRole("link", { name: "AI 답변 검사" }).click();
+  await expect(page).toHaveURL(/\/audit$/);
+  await expect(page.getByRole("button", { name: "메뉴 열기" })).toHaveAttribute("aria-expanded", "false");
+});
+
+test("22. 키보드만으로 조합을 만들고 후보 창을 닫는다", async ({ page, isMobile }) => {
+  test.skip(isMobile);
+  await page.goto("/builder");
+  await page.getByRole("radio", { name: /학교 팀 프로젝트/ }).focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(page.getByRole("radio", { name: /해커톤/ })).toBeChecked();
+  await page.getByRole("link", { name: "조합 검사하기" }).focus();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/type=hackathon/);
+  const open = page.getByRole("button", { name: "다른 도구 보기" }).first();
+  await open.focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(open).toBeFocused();
+});
+
+test("검사 기록에서 원문과 공식 자료를 확인하고 조합으로 넘어간다", async ({ page }) => {
+  await page.goto("/audit");
+  await page.getByRole("link", { name: /Asana.*무료 플랜 인원/ }).first().click();
+  await expect(page.locator(h1)).toHaveText("Asana 무료 플랜 인원");
+  await expect(page.locator("blockquote").first()).toBeVisible();
+  await expect(page.getByRole("link", { name: /Asana Personal 플랜 안내/ })).toHaveAttribute("href", /asana\.com/);
+  await page.getByRole("link", { name: "Asana 넣고 조합 검사하기" }).click();
+  await expect(page.getByRole("heading", { name: "Asana는 이 조건에 안 맞아요" })).toBeVisible();
+});

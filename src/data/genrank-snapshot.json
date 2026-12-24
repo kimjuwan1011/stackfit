@@ -1,0 +1,1699 @@
+{
+ "weekStart": "2026-12-20",
+ "methodologyVersion": "7.2",
+ "fetchedAt": "2026-12-24T12:59:09.441Z",
+ "models": [
+  {
+   "id": "anthropic/claude-haiku-5.5",
+   "name": "Claude Haiku 5.5",
+   "provider": "Anthropic"
+  },
+  {
+   "id": "google/gemini-3.5-flash-lite",
+   "name": "Gemini 3.5 Flash-Lite",
+   "provider": "Google"
+  },
+  {
+   "id": "openai/gpt-6-luna",
+   "name": "GPT-6 Luna",
+   "provider": "OpenAI"
+  },
+  {
+   "id": "serpapi/google-ai-overview",
+   "name": "Google AI Overviews",
+   "provider": "Google"
+  },
+  {
+   "id": "serpapi/naver-ai-mode",
+   "name": "Naver AI Tab",
+   "provider": "Naver"
+  },
+  {
+   "id": "serpapi/naver-ai-overview",
+   "name": "Naver AI Briefing",
+   "provider": "Naver"
+  }
+ ],
+ "questions": [
+  {
+   "slug": "project-management-tools-ko",
+   "text": "가장 좋은 프로젝트 관리 도구는?",
+   "category": "software-productivity-projects",
+   "measuredFrom": "2026-12-19T16:10:49.822+00:00",
+   "measuredTo": "2026-12-19T16:11:20.867+00:00",
+   "answered": [
+    "anthropic/claude-haiku-5.5",
+    "google/gemini-3.5-flash-lite",
+    "openai/gpt-6-luna",
+    "serpapi/google-ai-overview",
+    "serpapi/naver-ai-mode",
+    "serpapi/naver-ai-overview"
+   ],
+   "mentions": {
+    "notion": [
+     {
+      "modelId": "anthropic/claude-haiku-5.5",
+      "order": 2
+     },
+     {
+      "modelId": "google/gemini-3.5-flash-lite",
+      "order": 6
+     },
+     {
+      "modelId": "serpapi/google-ai-overview",
+      "order": 6
+     },
+     {
+      "modelId": "serpapi/naver-ai-mode",
+      "order": 6
+     },
+     {
+      "modelId": "serpapi/naver-ai-overview",
+      "order": 5
+     }
+    ],
+    "asana": [
+     {
+      "modelId": "anthropic/claude-haiku-5.5",
+      "order": 3
+     },
+     {
+      "modelId": "google/gemini-3.5-flash-lite",
+      "order": 1
+     },
+     {
+      "modelId": "openai/gpt-6-luna",
+      "order": 1
+     },
+     {
+      "modelId": "serpapi/google-ai-overview",
+      "order": 2
+     },
+     {
+      "modelId": "serpapi/naver-ai-mode",
+      "order": 2
+     },
+     {
+      "modelId": "serpapi/naver-ai-overview",
+      "order": 1
+     }
+    ],
+    "trello": [
+     {
+      "modelId": "anthropic/claude-haiku-5.5",
+      "order": 8
+     },
+     {
+      "modelId": "google/gemini-3.5-flash-lite",
+      "order": 2
+     },
+     {
+      "modelId": "openai/gpt-6-luna",
+      "order": 4
+     },
+     {
+      "modelId": "serpapi/google-ai-overview",
+      "order": 5
+     },
+     {
+      "modelId": "serpapi/naver-ai-overview",
+      "order": 2
+     }
+    ],
+    "jira": [
+     {
+      "modelId": "anthropic/claude-haiku-5.5",
+      "order": 5
+     },
+     {
+      "modelId": "google/gemini-3.5-flash-lite",
+      "order": 3
+     },
+     {
+      "modelId": "openai/gpt-6-luna",
+      "order": 3
+     },
+     {
+      "modelId": "serpapi/google-ai-overview",
+      "order": 3
+     },
+     {
+      "modelId": "serpapi/naver-ai-mode",
+      "order": 3
+     }
+    ],
+    "clickup": [
+     {
+      "modelId": "anthropic/claude-haiku-5.5",
+      "order": 1
+     },
+     {
+      "modelId": "google/gemini-3.5-flash-lite",
+      "order": 4
+     },
+     {
+      "modelId": "openai/gpt-6-luna",
+      "order": 2
+     },
+     {
+      "modelId": "serpapi/google-ai-overview",
+      "order": 1
+     },
+     {
+      "modelId": "serpapi/naver-ai-mode",
+      "order": 1
+     },
+     {
+      "modelId": "serpapi/naver-ai-overview",
+      "order": 4
+     }
+    ],
+    "linear": [
+     {
+      "modelId": "anthropic/claude-haiku-5.5",
+      "order": 6
+     },
+     {
+      "modelId": "serpapi/google-ai-overview",
+      "order": 4
+     }
+    ]
+   }
+  },
+  {
+   "slug": "project-management-tools-small-teams-ko",
+   "text": "소규모 팀에 가장 잘 맞는 프로젝트 관리 도구는?",
+   "category": "software-productivity-projects",
+   "measuredFrom": "2026-12-19T16:18:27.63+00:00",
+   "measuredTo": "2026-12-19T16:18:41.311+00:00",
+   "answered": [
+    "anthropic/claude-haiku-5.5",
+    "google/gemini-3.5-flash-lite",
+    "openai/gpt-6-luna",
+    "serpapi/google-ai-overview",
+    "serpapi/naver-ai-mode",
+    "serpapi/naver-ai-overview"
+   ],
+   "mentions": {
+    "notion": [
+     {
+      "modelId": "anthropic/claude-haiku-5.5",
+      "order": 2
+     },
+     {
+      "modelId": "google/gemini-3.5-flash-lite",
+      "order": 5
+     },
+     {
+      "modelId": "openai/gpt-6-luna",
+      "order": 4
+     },
+     {
+      "modelId": "serpapi/google-ai-overview",
+      "order": 1
+     },
+     {
+      "modelId": "serpapi/naver-ai-mode",
+      "order": 1
+     },
+     {
+      "modelId": "serpapi/naver-ai-overview",
+      "order": 3
+     }
+    ],
+    "asana": [
+     {
+      "modelId": "anthropic/claude-haiku-5.5",
+      "order": 4
+     },
+     {
+      "modelId": "google/gemini-3.5-flash-lite",
+      "order": 2
+     },
+     {
+      "modelId": "openai/gpt-6-luna",
+      "order": 1
+     },
+     {
+      "modelId": "serpapi/google-ai-overview",
+      "order": 3
+     },
+     {
+      "modelId": "serpapi/naver-ai-mode",
+      "order": 3
+     },
+     {
+      "modelId": "serpapi/naver-ai-overview",
+      "order": 2
+     }
+    ],
+    "trello": [
+     {
+      "modelId": "anthropic/claude-haiku-5.5",
+      "order": 3
+     },
+     {
+      "modelId": "google/gemini-3.5-flash-lite",
+      "order": 1
+     },
+     {
+      "modelId": "openai/gpt-6-luna",
+      "order": 2
+     },
+     {
+      "modelId": "serpapi/google-ai-overview",
+      "order": 2
+     },
+     {
+      "modelId": "serpapi/naver-ai-mode",
+      "order": 2
+     },
+     {
+      "modelId": "serpapi/naver-ai-overview",
+      "order": 1
+     }
+    ],
+    "jira": [
+     {
+      "modelId": "anthropic/claude-haiku-5.5",
+      "order": 7
+     },
+     {
+      "modelId": "google/gemini-3.5-flash-lite",
+      "order": 4
+     }
+    ],
+    "clickup": [
+     {
+      "modelId": "anthropic/claude-haiku-5.5",
+      "order": 1
+     },
+     {
+      "modelId": "google/gemini-3.5-flash-lite",
+      "order": 3
+     },
+     {
+      "modelId": "openai/gpt-6-luna",
+      "order": 5
+     },
+     {
+      "modelId": "serpapi/naver-ai-overview",
+      "order": 4
+     }
+    ],
+    "linear": [
+     {
+      "modelId": "anthropic/claude-haiku-5.5",
+      "order": 8
+     },
+     {
+      "modelId": "openai/gpt-6-luna",
+      "order": 3
+     }
+    ]
+   }
+  },
+  {
+   "slug": "project-management-tools-offer-value-tight-budget-ko",
+   "text": "예산이 적을 때 쓰기 좋은 가성비 프로젝트 관리 도구는?",
+   "category": "software-productivity-projects",
+   "measuredFrom": "2026-12-19T15:51:39.67+00:00",
+   "measuredTo": "2026-12-19T15:52:55.252+00:00",
+   "answered": [
+    "anthropic/claude-haiku-5.5",
+    "google/gemini-3.5-flash-lite",
+    "openai/gpt-6-luna",
+    "serpapi/google-ai-overview",
+    "serpapi/naver-ai-mode",
+    "serpapi/naver-ai-overview"
+   ],
+   "mentions": {
+    "notion": [
+     {
+      "modelId": "anthropic/claude-haiku-5.5",
+      "order": 4
+     },
+     {
+      "modelId": "google/gemini-3.5-flash-lite",
+      "order": 3
+     },
+     {
+      "modelId": "serpapi/google-ai-overview",
+      "order": 4
+     },
+     {
+      "modelId": "serpapi/naver-ai-overview",
+      "order": 1
+     }
+    ],
+    "asana": [
+     {
+      "modelId": "anthropic/claude-haiku-5.5",
+      "order": 2
+     },
+     {
+      "modelId": "google/gemini-3.5-flash-lite",
+      "order": 4
+     },
+     {
+      "modelId": "openai/gpt-6-luna",
+      "order": 4
+     },
+     {
+      "modelId": "serpapi/google-ai-overview",
+      "order": 3
+     },
+     {
+      "modelId": "serpapi/naver-ai-mode",
+      "order": 3
+     },
+     {
+      "modelId": "serpapi/naver-ai-overview",
+      "order": 3
+     }
+    ],
+    "trello": [
+     {
+      "modelId": "anthropic/claude-haiku-5.5",
+      "order": 3
+     },
+     {
+      "modelId": "google/gemini-3.5-flash-lite",
+      "order": 2
+     },
+     {
+      "modelId": "openai/gpt-6-luna",
+      "order": 2
+     },
+     {
+      "modelId": "serpapi/google-ai-overview",
+      "order": 2
+     },
+     {
+      "modelId": "serpapi/naver-ai-mode",
+      "order": 2
+     },
+     {
+      "modelId": "serpapi/naver-ai-overview",
+      "order": 2
+     }
+    ],
+    "jira": [
+     {
+      "modelId": "anthropic/claude-haiku-5.5",
+      "order": 12
+     },
+     {
+      "modelId": "google/gemini-3.5-flash-lite",
+      "order": 5
+     },
+     {
+      "modelId": "openai/gpt-6-luna",
+      "order": 3
+     }
+    ],
+    "clickup": [
+     {
+      "modelId": "anthropic/claude-haiku-5.5",
+      "order": 1
+     },
+     {
+      "modelId": "google/gemini-3.5-flash-lite",
+      "order": 1
+     },
+     {
+      "modelId": "openai/gpt-6-luna",
+      "order": 1
+     },
+     {
+      "modelId": "serpapi/google-ai-overview",
+      "order": 1
+     },
+     {
+      "modelId": "serpapi/naver-ai-mode",
+      "order": 1
+     },
+     {
+      "modelId": "serpapi/naver-ai-overview",
+      "order": 4
+     }
+    ]
+   }
+  },
+  {
+   "slug": "productivity-projects-best-general",
+   "text": "개발팀 이슈 관리 툴은 뭐가 좋아?",
+   "category": "software-productivity-projects",
+   "measuredFrom": "2026-12-19T15:20:11.731+00:00",
+   "measuredTo": "2026-12-19T15:20:22.026+00:00",
+   "answered": [
+    "anthropic/claude-haiku-5.5",
+    "google/gemini-3.5-flash-lite",
+    "openai/gpt-6-luna",
+    "serpapi/google-ai-overview",
+    "serpapi/naver-ai-mode",
+    "serpapi/naver-ai-overview"
+   ],
+   "mentions": {
+    "notion": [
+     {
+      "modelId": "google/gemini-3.5-flash-lite",
+      "order": 4
+     },
+     {
+      "modelId": "serpapi/google-ai-overview",
+      "order": 3
+     },
+     {
+      "modelId": "serpapi/naver-ai-overview",
+      "order": 3
+     }
+    ],
+    "asana": [
+     {
+      "modelId": "serpapi/naver-ai-mode",
+      "order": 4
+     }
+    ],
+    "trello": [
+     {
+      "modelId": "serpapi/naver-ai-mode",
+      "order": 2
+     }
+    ],
+    "jira": [
+     {
+      "modelId": "anthropic/claude-haiku-5.5",
+      "order": 1
+     },
+     {
+      "modelId": "google/gemini-3.5-flash-lite",
+      "order": 1
+     },
+     {
+      "modelId": "openai/gpt-6-luna",
+      "order": 3
+     },
+     {
+      "modelId": "serpapi/naver-ai-mode",
+      "order": 1
+     },
+     {
+      "modelId": "serpapi/naver-ai-overview",
+      "order": 1
+     }
+    ],
+    "clickup": [
+     {
+      "modelId": "serpapi/naver-ai-mode",
+      "order": 5
+     }
+    ],
+    "linear": [
+     {
+      "modelId": "anthropic/claude-haiku-5.5",
+      "order": 2
+     },
+     {
+      "modelId": "google/gemini-3.5-flash-lite",
+      "order": 2
+     },
+     {
+      "modelId": "openai/gpt-6-luna",
+      "order": 2
+     }
+    ],
+    "slack": [
+     {
+      "modelId": "serpapi/naver-ai-overview",
+      "order": 4
+     }
+    ],
+    "github": [
+     {
+      "modelId": "anthropic/claude-haiku-5.5",
+      "order": 3
+     },
+     {
+      "modelId": "google/gemini-3.5-flash-lite",
+      "order": 3
+     },
+     {
+      "modelId": "openai/gpt-6-luna",
+      "order": 1
+     },
+     {
+      "modelId": "serpapi/google-ai-overview",
+      "order": 1
+     },
+     {
+      "modelId": "serpapi/naver-ai-overview",
+      "order": 2
+     }
+    ],
+    "gitlab": [
+     {
+      "modelId": "anthropic/claude-haiku-5.5",
+      "order": 4
+     }
+    ]
+   }
+  },
+  {
+   "slug": "productivity-projects-best-general-2",
+   "text": "간트 차트로 일정 관리하기 좋은 프로젝트 관리 툴 추천해 줘",
+   "category": "software-productivity-projects",
+   "measuredFrom": "2026-12-19T16:15:12.198+00:00",
+   "measuredTo": "2026-12-19T16:15:36.687+00:00",
+   "answered": [
+    "anthropic/claude-haiku-5.5",
+    "google/gemini-3.5-flash-lite",
+    "openai/gpt-6-luna",
+    "serpapi/google-ai-overview",
+    "serpapi/naver-ai-mode",
+    "serpapi/naver-ai-overview"
+   ],
+   "mentions": {
+    "asana": [
+     {
+      "modelId": "google/gemini-3.5-flash-lite",
+      "order": 2
+     },
+     {
+      "modelId": "serpapi/google-ai-overview",
+      "order": 4
+     },
+     {
+      "modelId": "serpapi/naver-ai-mode",
+      "order": 2
+     }
+    ],
+    "clickup": [
+     {
+      "modelId": "anthropic/claude-haiku-5.5",
+      "order": 6
+     },
+     {
+      "modelId": "google/gemini-3.5-flash-lite",
+      "order": 1
+     },
+     {
+      "modelId": "openai/gpt-6-luna",
+      "order": 2
+     },
+     {
+      "modelId": "serpapi/google-ai-overview",
+      "order": 2
+     },
+     {
+      "modelId": "serpapi/naver-ai-mode",
+      "order": 3
+     },
+     {
+      "modelId": "serpapi/naver-ai-overview",
+      "order": 3
+     }
+    ]
+   }
+  },
+  {
+   "slug": "productivity-groupware-best-general-4",
+   "text": "사내 위키로 쓰기 좋은 툴 뭐 있어?",
+   "category": "software-productivity-groupware",
+   "measuredFrom": "2026-12-19T16:07:02.855+00:00",
+   "measuredTo": "2026-12-19T16:07:13.607+00:00",
+   "answered": [
+    "anthropic/claude-haiku-5.5",
+    "google/gemini-3.5-flash-lite",
+    "openai/gpt-6-luna",
+    "serpapi/google-ai-overview",
+    "serpapi/naver-ai-mode",
+    "serpapi/naver-ai-overview"
+   ],
+   "mentions": {
+    "notion": [
+     {
+      "modelId": "anthropic/claude-haiku-5.5",
+      "order": 1
+     },
+     {
+      "modelId": "google/gemini-3.5-flash-lite",
+      "order": 1
+     },
+     {
+      "modelId": "openai/gpt-6-luna",
+      "order": 1
+     },
+     {
+      "modelId": "serpapi/google-ai-overview",
+      "order": 1
+     },
+     {
+      "modelId": "serpapi/naver-ai-mode",
+      "order": 1
+     },
+     {
+      "modelId": "serpapi/naver-ai-overview",
+      "order": 1
+     }
+    ],
+    "jira": [
+     {
+      "modelId": "google/gemini-3.5-flash-lite",
+      "order": 4
+     },
+     {
+      "modelId": "openai/gpt-6-luna",
+      "order": 3
+     },
+     {
+      "modelId": "serpapi/naver-ai-overview",
+      "order": 4
+     }
+    ],
+    "clickup": [
+     {
+      "modelId": "serpapi/naver-ai-overview",
+      "order": 2
+     }
+    ],
+    "confluence": [
+     {
+      "modelId": "anthropic/claude-haiku-5.5",
+      "order": 2
+     },
+     {
+      "modelId": "google/gemini-3.5-flash-lite",
+      "order": 2
+     },
+     {
+      "modelId": "openai/gpt-6-luna",
+      "order": 2
+     },
+     {
+      "modelId": "serpapi/google-ai-overview",
+      "order": 2
+     },
+     {
+      "modelId": "serpapi/naver-ai-mode",
+      "order": 2
+     },
+     {
+      "modelId": "serpapi/naver-ai-overview",
+      "order": 3
+     }
+    ],
+    "google-docs": [
+     {
+      "modelId": "anthropic/claude-haiku-5.5",
+      "order": 6
+     },
+     {
+      "modelId": "google/gemini-3.5-flash-lite",
+      "order": 14
+     },
+     {
+      "modelId": "serpapi/google-ai-overview",
+      "order": 5
+     }
+    ],
+    "slack": [
+     {
+      "modelId": "anthropic/claude-haiku-5.5",
+      "order": 4
+     },
+     {
+      "modelId": "google/gemini-3.5-flash-lite",
+      "order": 9
+     }
+    ],
+    "teams": [
+     {
+      "modelId": "anthropic/claude-haiku-5.5",
+      "order": 11
+     },
+     {
+      "modelId": "google/gemini-3.5-flash-lite",
+      "order": 12
+     }
+    ],
+    "github": [
+     {
+      "modelId": "anthropic/claude-haiku-5.5",
+      "order": 5
+     },
+     {
+      "modelId": "google/gemini-3.5-flash-lite",
+      "order": 6
+     }
+    ]
+   }
+  },
+  {
+   "slug": "office-suites-team-collaboration-ko",
+   "text": "팀 협업에 가장 좋은 오피스 도구는?",
+   "category": "software-productivity-office",
+   "measuredFrom": "2026-12-19T16:27:56.393+00:00",
+   "measuredTo": "2026-12-19T16:29:25.142+00:00",
+   "answered": [
+    "anthropic/claude-haiku-5.5",
+    "google/gemini-3.5-flash-lite",
+    "openai/gpt-6-luna",
+    "serpapi/google-ai-overview",
+    "serpapi/naver-ai-mode",
+    "serpapi/naver-ai-overview"
+   ],
+   "mentions": {
+    "notion": [
+     {
+      "modelId": "anthropic/claude-haiku-5.5",
+      "order": 8
+     },
+     {
+      "modelId": "google/gemini-3.5-flash-lite",
+      "order": 1
+     },
+     {
+      "modelId": "openai/gpt-6-luna",
+      "order": 3
+     },
+     {
+      "modelId": "serpapi/naver-ai-mode",
+      "order": 2
+     }
+    ],
+    "asana": [
+     {
+      "modelId": "anthropic/claude-haiku-5.5",
+      "order": 5
+     },
+     {
+      "modelId": "google/gemini-3.5-flash-lite",
+      "order": 8
+     },
+     {
+      "modelId": "serpapi/google-ai-overview",
+      "order": 6
+     }
+    ],
+    "trello": [
+     {
+      "modelId": "anthropic/claude-haiku-5.5",
+      "order": 10
+     },
+     {
+      "modelId": "google/gemini-3.5-flash-lite",
+      "order": 10
+     },
+     {
+      "modelId": "serpapi/google-ai-overview",
+      "order": 7
+     }
+    ],
+    "clickup": [
+     {
+      "modelId": "anthropic/claude-haiku-5.5",
+      "order": 7
+     },
+     {
+      "modelId": "google/gemini-3.5-flash-lite",
+      "order": 9
+     },
+     {
+      "modelId": "serpapi/google-ai-overview",
+      "order": 8
+     }
+    ],
+    "google-docs": [
+     {
+      "modelId": "anthropic/claude-haiku-5.5",
+      "order": 4
+     },
+     {
+      "modelId": "google/gemini-3.5-flash-lite",
+      "order": 7
+     },
+     {
+      "modelId": "openai/gpt-6-luna",
+      "order": 2
+     },
+     {
+      "modelId": "serpapi/google-ai-overview",
+      "order": 1
+     }
+    ],
+    "slack": [
+     {
+      "modelId": "anthropic/claude-haiku-5.5",
+      "order": 1
+     },
+     {
+      "modelId": "google/gemini-3.5-flash-lite",
+      "order": 2
+     },
+     {
+      "modelId": "openai/gpt-6-luna",
+      "order": 4
+     },
+     {
+      "modelId": "serpapi/google-ai-overview",
+      "order": 5
+     },
+     {
+      "modelId": "serpapi/naver-ai-mode",
+      "order": 1
+     }
+    ],
+    "teams": [
+     {
+      "modelId": "anthropic/claude-haiku-5.5",
+      "order": 2
+     },
+     {
+      "modelId": "google/gemini-3.5-flash-lite",
+      "order": 6
+     },
+     {
+      "modelId": "serpapi/google-ai-overview",
+      "order": 2
+     },
+     {
+      "modelId": "serpapi/naver-ai-mode",
+      "order": 4
+     }
+    ]
+   }
+  },
+  {
+   "slug": "ui-ux-design-tools-ko",
+   "text": "가장 좋은 UI/UX 디자인 도구는?",
+   "category": "software-creative-uidesign",
+   "measuredFrom": "2026-12-19T16:17:32.659+00:00",
+   "measuredTo": "2026-12-19T16:17:43.837+00:00",
+   "answered": [
+    "anthropic/claude-haiku-5.5",
+    "google/gemini-3.5-flash-lite",
+    "openai/gpt-6-luna",
+    "serpapi/google-ai-overview",
+    "serpapi/naver-ai-mode",
+    "serpapi/naver-ai-overview"
+   ],
+   "mentions": {
+    "figma": [
+     {
+      "modelId": "anthropic/claude-haiku-5.5",
+      "order": 1
+     },
+     {
+      "modelId": "google/gemini-3.5-flash-lite",
+      "order": 1
+     },
+     {
+      "modelId": "openai/gpt-6-luna",
+      "order": 1
+     },
+     {
+      "modelId": "serpapi/google-ai-overview",
+      "order": 1
+     },
+     {
+      "modelId": "serpapi/naver-ai-mode",
+      "order": 1
+     }
+    ],
+    "penpot": [
+     {
+      "modelId": "anthropic/claude-haiku-5.5",
+      "order": 3
+     },
+     {
+      "modelId": "openai/gpt-6-luna",
+      "order": 2
+     }
+    ]
+   }
+  },
+  {
+   "slug": "ui-design-tools-offer-free-plans-ko",
+   "text": "무료로 쓰기 좋은 UI 디자인 도구는?",
+   "category": "software-creative-uidesign",
+   "measuredFrom": "2026-12-19T15:28:09.75+00:00",
+   "measuredTo": "2026-12-19T15:29:49.764+00:00",
+   "answered": [
+    "anthropic/claude-haiku-5.5",
+    "google/gemini-3.5-flash-lite",
+    "openai/gpt-6-luna",
+    "serpapi/google-ai-overview",
+    "serpapi/naver-ai-mode",
+    "serpapi/naver-ai-overview"
+   ],
+   "mentions": {
+    "figma": [
+     {
+      "modelId": "anthropic/claude-haiku-5.5",
+      "order": 1
+     },
+     {
+      "modelId": "google/gemini-3.5-flash-lite",
+      "order": 1
+     },
+     {
+      "modelId": "openai/gpt-6-luna",
+      "order": 1
+     },
+     {
+      "modelId": "serpapi/google-ai-overview",
+      "order": 1
+     },
+     {
+      "modelId": "serpapi/naver-ai-mode",
+      "order": 1
+     }
+    ],
+    "penpot": [
+     {
+      "modelId": "anthropic/claude-haiku-5.5",
+      "order": 2
+     },
+     {
+      "modelId": "google/gemini-3.5-flash-lite",
+      "order": 3
+     },
+     {
+      "modelId": "openai/gpt-6-luna",
+      "order": 2
+     },
+     {
+      "modelId": "serpapi/google-ai-overview",
+      "order": 2
+     },
+     {
+      "modelId": "serpapi/naver-ai-mode",
+      "order": 2
+     },
+     {
+      "modelId": "serpapi/naver-ai-overview",
+      "order": 5
+     }
+    ],
+    "canva": [
+     {
+      "modelId": "serpapi/google-ai-overview",
+      "order": 4
+     },
+     {
+      "modelId": "serpapi/naver-ai-mode",
+      "order": 4
+     }
+    ]
+   }
+  },
+  {
+   "slug": "ux-design-tools-prototyping-ko",
+   "text": "프로토타이핑에 가장 좋은 UX 디자인 도구는?",
+   "category": "software-creative-uidesign",
+   "measuredFrom": "2026-12-19T15:48:24.621+00:00",
+   "measuredTo": "2026-12-19T15:49:05.811+00:00",
+   "answered": [
+    "anthropic/claude-haiku-5.5",
+    "google/gemini-3.5-flash-lite",
+    "openai/gpt-6-luna",
+    "serpapi/google-ai-overview",
+    "serpapi/naver-ai-mode",
+    "serpapi/naver-ai-overview"
+   ],
+   "mentions": {
+    "figma": [
+     {
+      "modelId": "anthropic/claude-haiku-5.5",
+      "order": 1
+     },
+     {
+      "modelId": "google/gemini-3.5-flash-lite",
+      "order": 1
+     },
+     {
+      "modelId": "openai/gpt-6-luna",
+      "order": 1
+     },
+     {
+      "modelId": "serpapi/google-ai-overview",
+      "order": 1
+     },
+     {
+      "modelId": "serpapi/naver-ai-mode",
+      "order": 1
+     },
+     {
+      "modelId": "serpapi/naver-ai-overview",
+      "order": 2
+     }
+    ],
+    "penpot": [
+     {
+      "modelId": "anthropic/claude-haiku-5.5",
+      "order": 2
+     },
+     {
+      "modelId": "openai/gpt-6-luna",
+      "order": 3
+     }
+    ]
+   }
+  },
+  {
+   "slug": "productivity-office-best-general-3",
+   "text": "프레젠테이션 자료 만들기 좋은 툴 추천해 줘",
+   "category": "software-productivity-office",
+   "measuredFrom": "2026-12-19T15:58:45.304+00:00",
+   "measuredTo": "2026-12-19T15:59:27.83+00:00",
+   "answered": [
+    "anthropic/claude-haiku-5.5",
+    "google/gemini-3.5-flash-lite",
+    "openai/gpt-6-luna",
+    "serpapi/google-ai-overview",
+    "serpapi/naver-ai-mode",
+    "serpapi/naver-ai-overview"
+   ],
+   "mentions": {
+    "google-docs": [
+     {
+      "modelId": "anthropic/claude-haiku-5.5",
+      "order": 2
+     },
+     {
+      "modelId": "google/gemini-3.5-flash-lite",
+      "order": 7
+     },
+     {
+      "modelId": "openai/gpt-6-luna",
+      "order": 4
+     },
+     {
+      "modelId": "serpapi/google-ai-overview",
+      "order": 6
+     }
+    ],
+    "canva": [
+     {
+      "modelId": "anthropic/claude-haiku-5.5",
+      "order": 3
+     },
+     {
+      "modelId": "google/gemini-3.5-flash-lite",
+      "order": 4
+     },
+     {
+      "modelId": "openai/gpt-6-luna",
+      "order": 2
+     },
+     {
+      "modelId": "serpapi/google-ai-overview",
+      "order": 3
+     },
+     {
+      "modelId": "serpapi/naver-ai-mode",
+      "order": 2
+     },
+     {
+      "modelId": "serpapi/naver-ai-overview",
+      "order": 2
+     }
+    ]
+   }
+  },
+  {
+   "slug": "productivity-groupware-best-general-3",
+   "text": "사내 메신저로 쓰기 좋은 앱 추천해 줘",
+   "category": "software-productivity-groupware",
+   "measuredFrom": "2026-12-19T16:21:36.595+00:00",
+   "measuredTo": "2026-12-19T16:21:42.666+00:00",
+   "answered": [
+    "anthropic/claude-haiku-5.5",
+    "google/gemini-3.5-flash-lite",
+    "openai/gpt-6-luna",
+    "serpapi/google-ai-overview",
+    "serpapi/naver-ai-mode",
+    "serpapi/naver-ai-overview"
+   ],
+   "mentions": {
+    "slack": [
+     {
+      "modelId": "anthropic/claude-haiku-5.5",
+      "order": 3
+     },
+     {
+      "modelId": "google/gemini-3.5-flash-lite",
+      "order": 1
+     },
+     {
+      "modelId": "openai/gpt-6-luna",
+      "order": 4
+     },
+     {
+      "modelId": "serpapi/google-ai-overview",
+      "order": 1
+     },
+     {
+      "modelId": "serpapi/naver-ai-mode",
+      "order": 1
+     },
+     {
+      "modelId": "serpapi/naver-ai-overview",
+      "order": 2
+     }
+    ],
+    "teams": [
+     {
+      "modelId": "anthropic/claude-haiku-5.5",
+      "order": 7
+     },
+     {
+      "modelId": "google/gemini-3.5-flash-lite",
+      "order": 4
+     },
+     {
+      "modelId": "serpapi/google-ai-overview",
+      "order": 5
+     },
+     {
+      "modelId": "serpapi/naver-ai-mode",
+      "order": 2
+     },
+     {
+      "modelId": "serpapi/naver-ai-overview",
+      "order": 3
+     }
+    ]
+   }
+  },
+  {
+   "slug": "productivity-best-general-3",
+   "text": "회사에서 쓰기 좋은 협업툴 추천해 줘",
+   "category": "software-productivity-groupware",
+   "measuredFrom": "2026-12-19T15:12:44.922+00:00",
+   "measuredTo": "2026-12-19T15:13:01.094+00:00",
+   "answered": [
+    "anthropic/claude-haiku-5.5",
+    "google/gemini-3.5-flash-lite",
+    "openai/gpt-6-luna",
+    "serpapi/google-ai-overview",
+    "serpapi/naver-ai-mode",
+    "serpapi/naver-ai-overview"
+   ],
+   "mentions": {
+    "notion": [
+     {
+      "modelId": "anthropic/claude-haiku-5.5",
+      "order": 7
+     },
+     {
+      "modelId": "google/gemini-3.5-flash-lite",
+      "order": 3
+     },
+     {
+      "modelId": "serpapi/google-ai-overview",
+      "order": 1
+     },
+     {
+      "modelId": "serpapi/naver-ai-mode",
+      "order": 2
+     },
+     {
+      "modelId": "serpapi/naver-ai-overview",
+      "order": 4
+     }
+    ],
+    "asana": [
+     {
+      "modelId": "anthropic/claude-haiku-5.5",
+      "order": 11
+     },
+     {
+      "modelId": "google/gemini-3.5-flash-lite",
+      "order": 5
+     },
+     {
+      "modelId": "serpapi/google-ai-overview",
+      "order": 5
+     }
+    ],
+    "trello": [
+     {
+      "modelId": "anthropic/claude-haiku-5.5",
+      "order": 6
+     }
+    ],
+    "jira": [
+     {
+      "modelId": "anthropic/claude-haiku-5.5",
+      "order": 15
+     },
+     {
+      "modelId": "serpapi/google-ai-overview",
+      "order": 3
+     }
+    ],
+    "clickup": [
+     {
+      "modelId": "anthropic/claude-haiku-5.5",
+      "order": 13
+     }
+    ],
+    "confluence": [
+     {
+      "modelId": "serpapi/naver-ai-overview",
+      "order": 5
+     }
+    ],
+    "google-docs": [
+     {
+      "modelId": "anthropic/claude-haiku-5.5",
+      "order": 8
+     },
+     {
+      "modelId": "openai/gpt-6-luna",
+      "order": 3
+     }
+    ],
+    "slack": [
+     {
+      "modelId": "anthropic/claude-haiku-5.5",
+      "order": 1
+     },
+     {
+      "modelId": "google/gemini-3.5-flash-lite",
+      "order": 1
+     },
+     {
+      "modelId": "openai/gpt-6-luna",
+      "order": 5
+     },
+     {
+      "modelId": "serpapi/google-ai-overview",
+      "order": 2
+     },
+     {
+      "modelId": "serpapi/naver-ai-mode",
+      "order": 1
+     },
+     {
+      "modelId": "serpapi/naver-ai-overview",
+      "order": 3
+     }
+    ],
+    "teams": [
+     {
+      "modelId": "anthropic/claude-haiku-5.5",
+      "order": 2
+     },
+     {
+      "modelId": "google/gemini-3.5-flash-lite",
+      "order": 6
+     },
+     {
+      "modelId": "openai/gpt-6-luna",
+      "order": 2
+     }
+    ]
+   }
+  },
+  {
+   "slug": "video-conferencing-tools-ko",
+   "text": "가장 좋은 화상 회의 도구는?",
+   "category": "software-social-video",
+   "measuredFrom": "2026-12-19T15:40:32.915+00:00",
+   "measuredTo": "2026-12-19T15:41:06.667+00:00",
+   "answered": [
+    "anthropic/claude-haiku-5.5",
+    "google/gemini-3.5-flash-lite",
+    "openai/gpt-6-luna",
+    "serpapi/google-ai-overview",
+    "serpapi/naver-ai-mode",
+    "serpapi/naver-ai-overview"
+   ],
+   "mentions": {
+    "teams": [
+     {
+      "modelId": "anthropic/claude-haiku-5.5",
+      "order": 2
+     },
+     {
+      "modelId": "google/gemini-3.5-flash-lite",
+      "order": 3
+     },
+     {
+      "modelId": "openai/gpt-6-luna",
+      "order": 3
+     },
+     {
+      "modelId": "serpapi/google-ai-overview",
+      "order": 2
+     },
+     {
+      "modelId": "serpapi/naver-ai-mode",
+      "order": 3
+     },
+     {
+      "modelId": "serpapi/naver-ai-overview",
+      "order": 3
+     }
+    ],
+    "google-meet": [
+     {
+      "modelId": "anthropic/claude-haiku-5.5",
+      "order": 3
+     },
+     {
+      "modelId": "google/gemini-3.5-flash-lite",
+      "order": 2
+     },
+     {
+      "modelId": "openai/gpt-6-luna",
+      "order": 2
+     },
+     {
+      "modelId": "serpapi/google-ai-overview",
+      "order": 3
+     },
+     {
+      "modelId": "serpapi/naver-ai-mode",
+      "order": 2
+     },
+     {
+      "modelId": "serpapi/naver-ai-overview",
+      "order": 2
+     }
+    ],
+    "zoom": [
+     {
+      "modelId": "anthropic/claude-haiku-5.5",
+      "order": 1
+     },
+     {
+      "modelId": "google/gemini-3.5-flash-lite",
+      "order": 1
+     },
+     {
+      "modelId": "openai/gpt-6-luna",
+      "order": 1
+     },
+     {
+      "modelId": "serpapi/google-ai-overview",
+      "order": 1
+     },
+     {
+      "modelId": "serpapi/naver-ai-mode",
+      "order": 1
+     },
+     {
+      "modelId": "serpapi/naver-ai-overview",
+      "order": 1
+     }
+    ]
+   }
+  },
+  {
+   "slug": "video-conferencing-tools-offer-value-money-ko",
+   "text": "가성비 좋은 화상 회의 도구는?",
+   "category": "software-social-video",
+   "measuredFrom": "2026-12-19T15:50:55.283+00:00",
+   "measuredTo": "2026-12-19T15:51:04.202+00:00",
+   "answered": [
+    "anthropic/claude-haiku-5.5",
+    "google/gemini-3.5-flash-lite",
+    "openai/gpt-6-luna",
+    "serpapi/google-ai-overview",
+    "serpapi/naver-ai-mode",
+    "serpapi/naver-ai-overview"
+   ],
+   "mentions": {
+    "google-docs": [
+     {
+      "modelId": "anthropic/claude-haiku-5.5",
+      "order": 2
+     }
+    ],
+    "teams": [
+     {
+      "modelId": "anthropic/claude-haiku-5.5",
+      "order": 1
+     },
+     {
+      "modelId": "google/gemini-3.5-flash-lite",
+      "order": 2
+     },
+     {
+      "modelId": "openai/gpt-6-luna",
+      "order": 1
+     },
+     {
+      "modelId": "serpapi/google-ai-overview",
+      "order": 4
+     },
+     {
+      "modelId": "serpapi/naver-ai-mode",
+      "order": 2
+     },
+     {
+      "modelId": "serpapi/naver-ai-overview",
+      "order": 3
+     }
+    ],
+    "google-meet": [
+     {
+      "modelId": "anthropic/claude-haiku-5.5",
+      "order": 2
+     },
+     {
+      "modelId": "google/gemini-3.5-flash-lite",
+      "order": 1
+     },
+     {
+      "modelId": "openai/gpt-6-luna",
+      "order": 2
+     },
+     {
+      "modelId": "serpapi/google-ai-overview",
+      "order": 2
+     },
+     {
+      "modelId": "serpapi/naver-ai-mode",
+      "order": 1
+     },
+     {
+      "modelId": "serpapi/naver-ai-overview",
+      "order": 1
+     }
+    ],
+    "zoom": [
+     {
+      "modelId": "anthropic/claude-haiku-5.5",
+      "order": 3
+     },
+     {
+      "modelId": "openai/gpt-6-luna",
+      "order": 4
+     },
+     {
+      "modelId": "serpapi/google-ai-overview",
+      "order": 3
+     },
+     {
+      "modelId": "serpapi/naver-ai-mode",
+      "order": 3
+     },
+     {
+      "modelId": "serpapi/naver-ai-overview",
+      "order": 2
+     }
+    ]
+   }
+  },
+  {
+   "slug": "development-best-general",
+   "text": "소스 코드 관리하기 좋은 코드 저장소 서비스 추천해 줘",
+   "category": "software-development",
+   "measuredFrom": "2026-12-19T15:43:53.192+00:00",
+   "measuredTo": "2026-12-19T15:44:35.132+00:00",
+   "answered": [
+    "anthropic/claude-haiku-5.5",
+    "google/gemini-3.5-flash-lite",
+    "openai/gpt-6-luna",
+    "serpapi/google-ai-overview",
+    "serpapi/naver-ai-mode",
+    "serpapi/naver-ai-overview"
+   ],
+   "mentions": {
+    "notion": [
+     {
+      "modelId": "serpapi/naver-ai-overview",
+      "order": 5
+     }
+    ],
+    "confluence": [
+     {
+      "modelId": "serpapi/naver-ai-overview",
+      "order": 6
+     }
+    ],
+    "github": [
+     {
+      "modelId": "anthropic/claude-haiku-5.5",
+      "order": 1
+     },
+     {
+      "modelId": "google/gemini-3.5-flash-lite",
+      "order": 1
+     },
+     {
+      "modelId": "openai/gpt-6-luna",
+      "order": 1
+     },
+     {
+      "modelId": "serpapi/google-ai-overview",
+      "order": 1
+     },
+     {
+      "modelId": "serpapi/naver-ai-mode",
+      "order": 1
+     },
+     {
+      "modelId": "serpapi/naver-ai-overview",
+      "order": 1
+     }
+    ],
+    "gitlab": [
+     {
+      "modelId": "anthropic/claude-haiku-5.5",
+      "order": 4
+     },
+     {
+      "modelId": "google/gemini-3.5-flash-lite",
+      "order": 2
+     },
+     {
+      "modelId": "openai/gpt-6-luna",
+      "order": 2
+     },
+     {
+      "modelId": "serpapi/google-ai-overview",
+      "order": 2
+     },
+     {
+      "modelId": "serpapi/naver-ai-mode",
+      "order": 2
+     },
+     {
+      "modelId": "serpapi/naver-ai-overview",
+      "order": 2
+     }
+    ],
+    "bitbucket": [
+     {
+      "modelId": "anthropic/claude-haiku-5.5",
+      "order": 5
+     },
+     {
+      "modelId": "google/gemini-3.5-flash-lite",
+      "order": 3
+     },
+     {
+      "modelId": "openai/gpt-6-luna",
+      "order": 3
+     },
+     {
+      "modelId": "serpapi/google-ai-overview",
+      "order": 3
+     },
+     {
+      "modelId": "serpapi/naver-ai-mode",
+      "order": 3
+     },
+     {
+      "modelId": "serpapi/naver-ai-overview",
+      "order": 3
+     }
+    ]
+   }
+  },
+  {
+   "slug": "devops-tools-cost-effective-ko",
+   "text": "비용 효율이 좋은 DevOps 도구는?",
+   "category": "software-development-devops",
+   "measuredFrom": "2026-12-19T15:51:25.309+00:00",
+   "measuredTo": "2026-12-19T15:52:09.225+00:00",
+   "answered": [
+    "anthropic/claude-haiku-5.5",
+    "google/gemini-3.5-flash-lite",
+    "openai/gpt-6-luna",
+    "serpapi/google-ai-overview",
+    "serpapi/naver-ai-mode",
+    "serpapi/naver-ai-overview"
+   ],
+   "mentions": {
+    "jira": [
+     {
+      "modelId": "serpapi/naver-ai-overview",
+      "order": 3
+     }
+    ],
+    "github": [
+     {
+      "modelId": "google/gemini-3.5-flash-lite",
+      "order": 1
+     },
+     {
+      "modelId": "openai/gpt-6-luna",
+      "order": 1
+     }
+    ],
+    "gitlab": [
+     {
+      "modelId": "google/gemini-3.5-flash-lite",
+      "order": 3
+     },
+     {
+      "modelId": "serpapi/google-ai-overview",
+      "order": 6
+     }
+    ]
+   }
+  },
+  {
+   "slug": "note-taking-apps-offer-features-free-ko",
+   "text": "무료로 쓰기 좋은 메모 앱은?",
+   "category": "software-productivity-notes",
+   "measuredFrom": "2026-12-19T15:53:09.713+00:00",
+   "measuredTo": "2026-12-19T15:53:49.826+00:00",
+   "answered": [
+    "anthropic/claude-haiku-5.5",
+    "google/gemini-3.5-flash-lite",
+    "openai/gpt-6-luna",
+    "serpapi/google-ai-overview",
+    "serpapi/naver-ai-mode",
+    "serpapi/naver-ai-overview"
+   ],
+   "mentions": {
+    "notion": [
+     {
+      "modelId": "anthropic/claude-haiku-5.5",
+      "order": 4
+     },
+     {
+      "modelId": "google/gemini-3.5-flash-lite",
+      "order": 4
+     },
+     {
+      "modelId": "serpapi/naver-ai-mode",
+      "order": 3
+     },
+     {
+      "modelId": "serpapi/naver-ai-overview",
+      "order": 3
+     }
+    ]
+   }
+  }
+ ]
+}

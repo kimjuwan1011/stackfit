@@ -1,0 +1,1428 @@
+[
+  {
+    "id": "asana-free-members-budget",
+    "tool": "asana",
+    "questionSlug": "project-management-tools-offer-value-tight-budget-ko",
+    "weekStart": "2026-12-20",
+    "field": "members",
+    "label": "무료 플랜 인원",
+    "planScope": "Personal 플랜, 신규 가입",
+    "officialFact": "새로 가입하는 Personal 플랜은 2명까지예요. 예전에 가입한 Legacy Personal만 10명까지이고, 이마저 단계적으로 없어지는 중이에요.",
+    "officialSource": "personal",
+    "checkedAt": "2026-12-24",
+    "findings": [
+      {
+        "modelId": "anthropic/claude-haiku-5.5",
+        "measuredAt": "2026-12-19T15:51:47.967+00:00",
+        "verdict": "mismatch",
+        "quote": "무료 팀 요금제로 최대 15명까지 사용할 수 있다는 점이 강점입니다",
+        "claim": "무료로 15명까지",
+        "explanation": "현재 플랜은 2명, 예전 플랜도 10명까지예요. 15명이라는 조건은 공식 안내에 없어요."
+      },
+      {
+        "modelId": "google/gemini-3.5-flash-lite",
+        "measuredAt": "2026-12-19T15:52:29.425+00:00",
+        "verdict": "match",
+        "quote": "무료 플랜의 사용자 수 제한(보통 2명)",
+        "claim": "무료는 보통 2명",
+        "explanation": "현재 조건과 같아요."
+      },
+      {
+        "modelId": "openai/gpt-6-luna",
+        "measuredAt": "2026-12-19T15:51:39.67+00:00",
+        "verdict": "match",
+        "quote": "무료 Personal은 최대 2명까지입니다",
+        "claim": "무료는 2명까지",
+        "explanation": "현재 조건과 같아요."
+      },
+      {
+        "modelId": "serpapi/google-ai-overview",
+        "measuredAt": "2026-12-19T15:51:40.159+00:00",
+        "verdict": "outdated",
+        "quote": "무료 플랜에서도 최대 10명(일부 플랜 기준 15명)까지",
+        "claim": "무료로 10명까지(일부 15명)",
+        "explanation": "10명은 예전에 가입한 Legacy Personal의 조건이에요. 지금 새로 가입하면 2명까지예요. 15명은 공식 안내에 없어요."
+      },
+      {
+        "modelId": "serpapi/naver-ai-mode",
+        "measuredAt": "2026-12-19T15:52:33.828+00:00",
+        "verdict": "match",
+        "quote": "**사용자는 최대 2명**으로 제한됩니다",
+        "claim": "무료는 2명까지",
+        "explanation": "현재 조건과 같아요."
+      },
+      {
+        "modelId": "serpapi/naver-ai-overview",
+        "measuredAt": "2026-12-19T15:52:55.252+00:00",
+        "verdict": "mismatch",
+        "quote": "Asana는 무료 플랜에서 최대 15명까지의 팀에 적합하며",
+        "claim": "무료로 15명까지",
+        "explanation": "현재 플랜은 2명, 예전 플랜도 10명까지예요. 15명이라는 조건은 공식 안내에 없어요."
+      }
+    ]
+  },
+  {
+    "id": "asana-free-members-small",
+    "tool": "asana",
+    "questionSlug": "project-management-tools-small-teams-ko",
+    "weekStart": "2026-12-20",
+    "field": "members",
+    "label": "무료 플랜 인원",
+    "planScope": "Personal 플랜, 신규 가입",
+    "officialFact": "새로 가입하는 Personal 플랜은 2명까지예요. 예전에 가입한 Legacy Personal만 10명까지예요.",
+    "officialSource": "personal",
+    "checkedAt": "2026-12-24",
+    "findings": [
+      {
+        "modelId": "anthropic/claude-haiku-5.5",
+        "measuredAt": "2026-12-19T16:18:41.311+00:00",
+        "verdict": "not_mentioned",
+        "quote": null,
+        "claim": null,
+        "explanation": null
+      },
+      {
+        "modelId": "google/gemini-3.5-flash-lite",
+        "measuredAt": "2026-12-19T16:18:28.31+00:00",
+        "verdict": "not_mentioned",
+        "quote": null,
+        "claim": null,
+        "explanation": null
+      },
+      {
+        "modelId": "openai/gpt-6-luna",
+        "measuredAt": "2026-12-19T16:18:31.196+00:00",
+        "verdict": "match",
+        "quote": "다만 무료 플랜은 2명까지라 **3명 이상이면 유료 비용**을 고려해야 해요",
+        "claim": "무료는 2명까지",
+        "explanation": "현재 조건과 같아요."
+      },
+      {
+        "modelId": "serpapi/google-ai-overview",
+        "measuredAt": "2026-12-19T16:18:27.63+00:00",
+        "verdict": "outdated",
+        "quote": "O (최대 10명까지 무료)",
+        "claim": "무료로 10명까지",
+        "explanation": "예전에 가입한 Legacy Personal의 조건이에요. 지금 새로 가입하면 2명까지예요."
+      },
+      {
+        "modelId": "serpapi/naver-ai-mode",
+        "measuredAt": "2026-12-19T16:18:32.932+00:00",
+        "verdict": "not_mentioned",
+        "quote": null,
+        "claim": null,
+        "explanation": null
+      },
+      {
+        "modelId": "serpapi/naver-ai-overview",
+        "measuredAt": "2026-12-19T16:18:31.524+00:00",
+        "verdict": "not_mentioned",
+        "quote": null,
+        "claim": null,
+        "explanation": null
+      }
+    ]
+  },
+  {
+    "id": "asana-free-timeline",
+    "tool": "asana",
+    "questionSlug": "project-management-tools-offer-value-tight-budget-ko",
+    "weekStart": "2026-12-20",
+    "field": "feature",
+    "label": "무료 플랜의 타임라인",
+    "planScope": "Personal 플랜",
+    "officialFact": "타임라인과 간트 보기는 유료인 Starter부터 쓸 수 있어요. 작업 의존 관계도 유료 기능이에요.",
+    "officialSource": "personal",
+    "checkedAt": "2026-12-24",
+    "findings": [
+      {
+        "modelId": "anthropic/claude-haiku-5.5",
+        "measuredAt": "2026-12-19T15:51:47.967+00:00",
+        "verdict": "mismatch",
+        "quote": "타임라인과 작업 종속성 기능도 무료로 제공됩니다",
+        "claim": "타임라인·종속성도 무료",
+        "explanation": "공식 안내는 두 기능을 모두 유료로 분류해요."
+      },
+      {
+        "modelId": "google/gemini-3.5-flash-lite",
+        "measuredAt": "2026-12-19T15:52:29.425+00:00",
+        "verdict": "not_mentioned",
+        "quote": null,
+        "claim": null,
+        "explanation": null
+      },
+      {
+        "modelId": "openai/gpt-6-luna",
+        "measuredAt": "2026-12-19T15:51:39.67+00:00",
+        "verdict": "not_mentioned",
+        "quote": null,
+        "claim": null,
+        "explanation": null
+      },
+      {
+        "modelId": "serpapi/google-ai-overview",
+        "measuredAt": "2026-12-19T15:51:40.159+00:00",
+        "verdict": "not_mentioned",
+        "quote": null,
+        "claim": null,
+        "explanation": null
+      },
+      {
+        "modelId": "serpapi/naver-ai-mode",
+        "measuredAt": "2026-12-19T15:52:33.828+00:00",
+        "verdict": "not_mentioned",
+        "quote": null,
+        "claim": null,
+        "explanation": null
+      },
+      {
+        "modelId": "serpapi/naver-ai-overview",
+        "measuredAt": "2026-12-19T15:52:55.252+00:00",
+        "verdict": "not_mentioned",
+        "quote": null,
+        "claim": null,
+        "explanation": null
+      }
+    ]
+  },
+  {
+    "id": "clickup-free-storage",
+    "tool": "clickup",
+    "questionSlug": "project-management-tools-offer-value-tight-budget-ko",
+    "weekStart": "2026-12-20",
+    "field": "storage",
+    "label": "무료 저장공간",
+    "planScope": "Free Forever 플랜",
+    "officialFact": "무료 플랜의 파일 저장공간은 60MB예요.",
+    "officialSource": "pricing",
+    "checkedAt": "2026-12-24",
+    "findings": [
+      {
+        "modelId": "anthropic/claude-haiku-5.5",
+        "measuredAt": "2026-12-19T15:51:47.967+00:00",
+        "verdict": "mismatch",
+        "quote": "저장 공간은 100MB로 제한됩니다",
+        "claim": "100MB",
+        "explanation": "현재 요금표에는 60MB로 나와요. 예전 조건이었는지는 확인하지 못했어요."
+      },
+      {
+        "modelId": "google/gemini-3.5-flash-lite",
+        "measuredAt": "2026-12-19T15:52:29.425+00:00",
+        "verdict": "not_mentioned",
+        "quote": null,
+        "claim": null,
+        "explanation": null
+      },
+      {
+        "modelId": "openai/gpt-6-luna",
+        "measuredAt": "2026-12-19T15:51:39.67+00:00",
+        "verdict": "match",
+        "quote": "저장 공간은 워크스페이스당 60MB입니다",
+        "claim": "60MB",
+        "explanation": "현재 조건과 같아요."
+      },
+      {
+        "modelId": "serpapi/google-ai-overview",
+        "measuredAt": "2026-12-19T15:51:40.159+00:00",
+        "verdict": "not_mentioned",
+        "quote": null,
+        "claim": null,
+        "explanation": null
+      },
+      {
+        "modelId": "serpapi/naver-ai-mode",
+        "measuredAt": "2026-12-19T15:52:33.828+00:00",
+        "verdict": "not_mentioned",
+        "quote": null,
+        "claim": null,
+        "explanation": null
+      },
+      {
+        "modelId": "serpapi/naver-ai-overview",
+        "measuredAt": "2026-12-19T15:52:55.252+00:00",
+        "verdict": "not_mentioned",
+        "quote": null,
+        "claim": null,
+        "explanation": null
+      }
+    ]
+  },
+  {
+    "id": "clickup-paid-price",
+    "tool": "clickup",
+    "questionSlug": "project-management-tools-offer-value-tight-budget-ko",
+    "weekStart": "2026-12-20",
+    "field": "price",
+    "label": "가장 싼 유료 요금",
+    "planScope": "연 결제, 사용자당",
+    "officialFact": "가장 싼 유료 플랜은 Core이고 연 결제 월 $9, 월 결제 $12예요.",
+    "officialSource": "pricing",
+    "checkedAt": "2026-12-24",
+    "findings": [
+      {
+        "modelId": "anthropic/claude-haiku-5.5",
+        "measuredAt": "2026-12-19T15:51:47.967+00:00",
+        "verdict": "mismatch",
+        "quote": "- **ClickUp Unlimited**: 월 7달러 수준으로",
+        "claim": "Unlimited 월 $7",
+        "explanation": "현재 요금표에는 Unlimited라는 요금제도 $7짜리 요금도 없어요. 예전 요금이었는지는 확인하지 못했어요."
+      },
+      {
+        "modelId": "google/gemini-3.5-flash-lite",
+        "measuredAt": "2026-12-19T15:52:29.425+00:00",
+        "verdict": "not_mentioned",
+        "quote": null,
+        "claim": null,
+        "explanation": null
+      },
+      {
+        "modelId": "openai/gpt-6-luna",
+        "measuredAt": "2026-12-19T15:51:39.67+00:00",
+        "verdict": "match",
+        "quote": "유료 Core는 연간 결제 기준 사용자당 월 $9부터입니다",
+        "claim": "Core 월 $9",
+        "explanation": "현재 연 결제 가격과 같아요."
+      },
+      {
+        "modelId": "serpapi/google-ai-overview",
+        "measuredAt": "2026-12-19T15:51:40.159+00:00",
+        "verdict": "mismatch",
+        "quote": "ClickUp | 멤버 무제한, 무제한 작업 | 약 $7 / 인·월",
+        "claim": "약 $7",
+        "explanation": "현재 가장 싼 유료 요금은 연 결제 기준 $9예요."
+      },
+      {
+        "modelId": "serpapi/naver-ai-mode",
+        "measuredAt": "2026-12-19T15:52:33.828+00:00",
+        "verdict": "not_mentioned",
+        "quote": null,
+        "claim": null,
+        "explanation": null
+      },
+      {
+        "modelId": "serpapi/naver-ai-overview",
+        "measuredAt": "2026-12-19T15:52:55.252+00:00",
+        "verdict": "not_mentioned",
+        "quote": null,
+        "claim": null,
+        "explanation": null
+      }
+    ]
+  },
+  {
+    "id": "clickup-free-gantt",
+    "tool": "clickup",
+    "questionSlug": "productivity-projects-best-general-2",
+    "weekStart": "2026-12-20",
+    "field": "feature",
+    "label": "무료 플랜의 간트 차트",
+    "planScope": "Free Forever 플랜",
+    "officialFact": "무료 플랜의 간트 차트는 체험(Trial)으로만 제공돼요.",
+    "officialSource": "pricing",
+    "checkedAt": "2026-12-24",
+    "findings": [
+      {
+        "modelId": "anthropic/claude-haiku-5.5",
+        "measuredAt": "2026-12-19T16:15:18.022+00:00",
+        "verdict": "not_mentioned",
+        "quote": null,
+        "claim": null,
+        "explanation": null
+      },
+      {
+        "modelId": "google/gemini-3.5-flash-lite",
+        "measuredAt": "2026-12-19T16:15:20.38+00:00",
+        "verdict": "not_mentioned",
+        "quote": null,
+        "claim": null,
+        "explanation": null
+      },
+      {
+        "modelId": "openai/gpt-6-luna",
+        "measuredAt": "2026-12-19T16:15:19.967+00:00",
+        "verdict": "match",
+        "quote": "다만 무료 플랜의 간트 차트는 체험 제공으로 안내돼 있어",
+        "claim": "체험으로 제공",
+        "explanation": "현재 조건과 같아요."
+      },
+      {
+        "modelId": "serpapi/google-ai-overview",
+        "measuredAt": "2026-12-19T16:15:36.687+00:00",
+        "verdict": "not_mentioned",
+        "quote": null,
+        "claim": null,
+        "explanation": null
+      },
+      {
+        "modelId": "serpapi/naver-ai-mode",
+        "measuredAt": "2026-12-19T16:15:24.623+00:00",
+        "verdict": "mismatch",
+        "quote": "ClickUp은 무료 요금제에 간트 차트가 포함돼요",
+        "claim": "무료에 포함",
+        "explanation": "요금표의 무료 칸에는 포함이 아니라 체험(Trial)으로 적혀 있어요."
+      },
+      {
+        "modelId": "serpapi/naver-ai-overview",
+        "measuredAt": "2026-12-19T16:15:12.198+00:00",
+        "verdict": "not_mentioned",
+        "quote": null,
+        "claim": null,
+        "explanation": null
+      }
+    ]
+  },
+  {
+    "id": "notion-solo-blocks",
+    "tool": "notion",
+    "questionSlug": "note-taking-apps-offer-features-free-ko",
+    "weekStart": "2026-12-20",
+    "field": "usage",
+    "label": "혼자 쓸 때 블록 수",
+    "planScope": "Free 플랜, 멤버 1명, 신규 가입",
+    "officialFact": "2026년 11월 23일 이후 만든 1인 무료 워크스페이스는 블록 5,000개까지예요. 그 전에 만든 곳은 제한이 없어요.",
+    "officialSource": "blocks",
+    "checkedAt": "2026-12-24",
+    "findings": [
+      {
+        "modelId": "anthropic/claude-haiku-5.5",
+        "measuredAt": "2026-12-19T15:53:10.107+00:00",
+        "verdict": "outdated",
+        "quote": "1인 사용자는 무료 플랜에서도 블록을 제한 없이 쓸 수 있다고 소개되어 있습니다",
+        "claim": "1인은 무제한",
+        "explanation": "2026년 11월 23일 이전에 만든 워크스페이스에만 맞는 말이에요. 지금 새로 만들면 5,000개까지예요."
+      },
+      {
+        "modelId": "google/gemini-3.5-flash-lite",
+        "measuredAt": "2026-12-19T15:53:34.009+00:00",
+        "verdict": "not_mentioned",
+        "quote": null,
+        "claim": null,
+        "explanation": null
+      },
+      {
+        "modelId": "openai/gpt-6-luna",
+        "measuredAt": "2026-12-19T15:53:09.863+00:00",
+        "verdict": "not_mentioned",
+        "quote": null,
+        "claim": null,
+        "explanation": null
+      },
+      {
+        "modelId": "serpapi/google-ai-overview",
+        "measuredAt": "2026-12-19T15:53:16.859+00:00",
+        "verdict": "not_mentioned",
+        "quote": null,
+        "claim": null,
+        "explanation": null
+      },
+      {
+        "modelId": "serpapi/naver-ai-mode",
+        "measuredAt": "2026-12-19T15:53:49.826+00:00",
+        "verdict": "not_mentioned",
+        "quote": null,
+        "claim": null,
+        "explanation": null
+      },
+      {
+        "modelId": "serpapi/naver-ai-overview",
+        "measuredAt": "2026-12-19T15:53:09.713+00:00",
+        "verdict": "not_mentioned",
+        "quote": null,
+        "claim": null,
+        "explanation": null
+      }
+    ]
+  },
+  {
+    "id": "notion-team-blocks",
+    "tool": "notion",
+    "questionSlug": "project-management-tools-offer-value-tight-budget-ko",
+    "weekStart": "2026-12-20",
+    "field": "usage",
+    "label": "팀으로 쓸 때 블록 수",
+    "planScope": "Free 플랜, 신규 가입",
+    "officialFact": "멤버가 2명 이상이면 블록 1,000개까지예요. 새로 만든 1인 워크스페이스도 5,000개까지예요.",
+    "officialSource": "blocks",
+    "checkedAt": "2026-12-24",
+    "findings": [
+      {
+        "modelId": "anthropic/claude-haiku-5.5",
+        "measuredAt": "2026-12-19T15:51:47.967+00:00",
+        "verdict": "not_mentioned",
+        "quote": null,
+        "claim": null,
+        "explanation": null
+      },
+      {
+        "modelId": "google/gemini-3.5-flash-lite",
+        "measuredAt": "2026-12-19T15:52:29.425+00:00",
+        "verdict": "not_mentioned",
+        "quote": null,
+        "claim": null,
+        "explanation": null
+      },
+      {
+        "modelId": "openai/gpt-6-luna",
+        "measuredAt": "2026-12-19T15:51:39.67+00:00",
+        "verdict": "not_mentioned",
+        "quote": null,
+        "claim": null,
+        "explanation": null
+      },
+      {
+        "modelId": "serpapi/google-ai-overview",
+        "measuredAt": "2026-12-19T15:51:40.159+00:00",
+        "verdict": "outdated",
+        "quote": "Notion | 개인 무제한 (팀 사용 시 블록 제한)",
+        "claim": "개인 무제한, 팀은 제한",
+        "explanation": "팀에 제한이 있다는 말은 맞아요. 개인 무제한은 2026년 11월 23일 이전에 만든 곳에만 해당해요."
+      },
+      {
+        "modelId": "serpapi/naver-ai-mode",
+        "measuredAt": "2026-12-19T15:52:33.828+00:00",
+        "verdict": "not_mentioned",
+        "quote": null,
+        "claim": null,
+        "explanation": null
+      },
+      {
+        "modelId": "serpapi/naver-ai-overview",
+        "measuredAt": "2026-12-19T15:52:55.252+00:00",
+        "verdict": "not_mentioned",
+        "quote": null,
+        "claim": null,
+        "explanation": null
+      }
+    ]
+  },
+  {
+    "id": "notion-plus-price",
+    "tool": "notion",
+    "questionSlug": "project-management-tools-offer-value-tight-budget-ko",
+    "weekStart": "2026-12-20",
+    "field": "price",
+    "label": "Plus 요금",
+    "planScope": "Plus 플랜, 사용자당",
+    "officialFact": "Plus는 연 결제 월 $10, 월 결제 $12예요.",
+    "officialSource": "pricing",
+    "checkedAt": "2026-12-24",
+    "findings": [
+      {
+        "modelId": "anthropic/claude-haiku-5.5",
+        "measuredAt": "2026-12-19T15:51:47.967+00:00",
+        "verdict": "not_mentioned",
+        "quote": null,
+        "claim": null,
+        "explanation": null
+      },
+      {
+        "modelId": "google/gemini-3.5-flash-lite",
+        "measuredAt": "2026-12-19T15:52:29.425+00:00",
+        "verdict": "not_mentioned",
+        "quote": null,
+        "claim": null,
+        "explanation": null
+      },
+      {
+        "modelId": "openai/gpt-6-luna",
+        "measuredAt": "2026-12-19T15:51:39.67+00:00",
+        "verdict": "not_mentioned",
+        "quote": null,
+        "claim": null,
+        "explanation": null
+      },
+      {
+        "modelId": "serpapi/google-ai-overview",
+        "measuredAt": "2026-12-19T15:51:40.159+00:00",
+        "verdict": "mismatch",
+        "quote": "약 $8 / 인·월",
+        "claim": "약 $8",
+        "explanation": "현재 연 결제 가격도 $10예요. 예전 요금이었는지는 확인하지 못했어요."
+      },
+      {
+        "modelId": "serpapi/naver-ai-mode",
+        "measuredAt": "2026-12-19T15:52:33.828+00:00",
+        "verdict": "not_mentioned",
+        "quote": null,
+        "claim": null,
+        "explanation": null
+      },
+      {
+        "modelId": "serpapi/naver-ai-overview",
+        "measuredAt": "2026-12-19T15:52:55.252+00:00",
+        "verdict": "not_mentioned",
+        "quote": null,
+        "claim": null,
+        "explanation": null
+      }
+    ]
+  },
+  {
+    "id": "notion-plus-price-month",
+    "tool": "notion",
+    "questionSlug": "project-management-tools-ko",
+    "weekStart": "2026-12-20",
+    "field": "price",
+    "label": "Plus 요금",
+    "planScope": "Plus 플랜, 사용자당",
+    "officialFact": "Plus는 연 결제 월 $10, 월 결제 $12예요.",
+    "officialSource": "pricing",
+    "checkedAt": "2026-12-24",
+    "findings": [
+      {
+        "modelId": "anthropic/claude-haiku-5.5",
+        "measuredAt": "2026-12-19T16:10:54.976+00:00",
+        "verdict": "not_mentioned",
+        "quote": null,
+        "claim": null,
+        "explanation": null
+      },
+      {
+        "modelId": "google/gemini-3.5-flash-lite",
+        "measuredAt": "2026-12-19T16:10:49.822+00:00",
+        "verdict": "not_mentioned",
+        "quote": null,
+        "claim": null,
+        "explanation": null
+      },
+      {
+        "modelId": "openai/gpt-6-luna",
+        "measuredAt": "2026-12-19T16:10:50.962+00:00",
+        "verdict": "not_mentioned",
+        "quote": null,
+        "claim": null,
+        "explanation": null
+      },
+      {
+        "modelId": "serpapi/google-ai-overview",
+        "measuredAt": "2026-12-19T16:11:02.047+00:00",
+        "verdict": "not_mentioned",
+        "quote": null,
+        "claim": null,
+        "explanation": null
+      },
+      {
+        "modelId": "serpapi/naver-ai-mode",
+        "measuredAt": "2026-12-19T16:11:20.867+00:00",
+        "verdict": "match",
+        "quote": "플러스 요금제는 회원당 월 12달러",
+        "claim": "월 $12",
+        "explanation": "현재 월 결제 가격과 같아요."
+      },
+      {
+        "modelId": "serpapi/naver-ai-overview",
+        "measuredAt": "2026-12-19T16:10:49.845+00:00",
+        "verdict": "not_mentioned",
+        "quote": null,
+        "claim": null,
+        "explanation": null
+      }
+    ]
+  },
+  {
+    "id": "trello-free-limit",
+    "tool": "trello",
+    "questionSlug": "project-management-tools-offer-value-tight-budget-ko",
+    "weekStart": "2026-12-20",
+    "field": "members",
+    "label": "무료 플랜 인원과 보드",
+    "planScope": "Free 플랜",
+    "officialFact": "워크스페이스마다 협업자 10명, 보드 10개까지예요.",
+    "officialSource": "pricing",
+    "checkedAt": "2026-12-24",
+    "findings": [
+      {
+        "modelId": "anthropic/claude-haiku-5.5",
+        "measuredAt": "2026-12-19T15:51:47.967+00:00",
+        "verdict": "match",
+        "quote": "Free covers up to 10 collaborators per workspace and 10 boards.",
+        "claim": "10명, 보드 10개",
+        "explanation": "현재 조건과 같아요."
+      },
+      {
+        "modelId": "google/gemini-3.5-flash-lite",
+        "measuredAt": "2026-12-19T15:52:29.425+00:00",
+        "verdict": "not_mentioned",
+        "quote": null,
+        "claim": null,
+        "explanation": null
+      },
+      {
+        "modelId": "openai/gpt-6-luna",
+        "measuredAt": "2026-12-19T15:51:39.67+00:00",
+        "verdict": "match",
+        "quote": "무료는 워크스페이스당 협업자 10명, 보드 10개까지입니다",
+        "claim": "10명, 보드 10개",
+        "explanation": "현재 조건과 같아요."
+      },
+      {
+        "modelId": "serpapi/google-ai-overview",
+        "measuredAt": "2026-12-19T15:51:40.159+00:00",
+        "verdict": "match",
+        "quote": "10명 이하 워크스페이스와 최대 10개 보드까지 무료로",
+        "claim": "10명, 보드 10개",
+        "explanation": "현재 조건과 같아요."
+      },
+      {
+        "modelId": "serpapi/naver-ai-mode",
+        "measuredAt": "2026-12-19T15:52:33.828+00:00",
+        "verdict": "match",
+        "quote": "워크스페이스당 최대 10개 보드",
+        "claim": "보드 10개",
+        "explanation": "보드 수는 맞아요. 인원 제한은 말하지 않았어요."
+      },
+      {
+        "modelId": "serpapi/naver-ai-overview",
+        "measuredAt": "2026-12-19T15:52:55.252+00:00",
+        "verdict": "match",
+        "quote": "무료 플랜에서 무제한 카드와 최대 10개 보드를 제공합니다",
+        "claim": "보드 10개",
+        "explanation": "보드 수는 맞아요. 인원 제한은 말하지 않았어요."
+      }
+    ]
+  },
+  {
+    "id": "jira-free-limit",
+    "tool": "jira",
+    "questionSlug": "project-management-tools-offer-value-tight-budget-ko",
+    "weekStart": "2026-12-20",
+    "field": "members",
+    "label": "무료 플랜 인원",
+    "planScope": "Free 플랜",
+    "officialFact": "10명까지 무료이고 저장공간은 2GB예요.",
+    "officialSource": "pricing",
+    "checkedAt": "2026-12-24",
+    "findings": [
+      {
+        "modelId": "anthropic/claude-haiku-5.5",
+        "measuredAt": "2026-12-19T15:51:47.967+00:00",
+        "verdict": "not_mentioned",
+        "quote": null,
+        "claim": null,
+        "explanation": null
+      },
+      {
+        "modelId": "google/gemini-3.5-flash-lite",
+        "measuredAt": "2026-12-19T15:52:29.425+00:00",
+        "verdict": "not_mentioned",
+        "quote": null,
+        "claim": null,
+        "explanation": null
+      },
+      {
+        "modelId": "openai/gpt-6-luna",
+        "measuredAt": "2026-12-19T15:51:39.67+00:00",
+        "verdict": "match",
+        "quote": "무료로 최대 10명까지 쓸 수 있고",
+        "claim": "10명까지",
+        "explanation": "현재 조건과 같아요."
+      },
+      {
+        "modelId": "serpapi/google-ai-overview",
+        "measuredAt": "2026-12-19T15:51:40.159+00:00",
+        "verdict": "not_mentioned",
+        "quote": null,
+        "claim": null,
+        "explanation": null
+      },
+      {
+        "modelId": "serpapi/naver-ai-mode",
+        "measuredAt": "2026-12-19T15:52:33.828+00:00",
+        "verdict": "not_mentioned",
+        "quote": null,
+        "claim": null,
+        "explanation": null
+      },
+      {
+        "modelId": "serpapi/naver-ai-overview",
+        "measuredAt": "2026-12-19T15:52:55.252+00:00",
+        "verdict": "not_mentioned",
+        "quote": null,
+        "claim": null,
+        "explanation": null
+      }
+    ]
+  },
+  {
+    "id": "linear-free-limit",
+    "tool": "linear",
+    "questionSlug": "productivity-projects-best-general",
+    "weekStart": "2026-12-20",
+    "field": "usage",
+    "label": "무료 플랜 이슈 수",
+    "planScope": "Free 플랜",
+    "officialFact": "멤버는 무제한, 팀 2개, 이슈 250개까지예요.",
+    "officialSource": "pricing",
+    "checkedAt": "2026-12-24",
+    "findings": [
+      {
+        "modelId": "anthropic/claude-haiku-5.5",
+        "measuredAt": "2026-12-19T15:20:21.261+00:00",
+        "verdict": "match",
+        "quote": "무료 플랜은 무제한 멤버에 팀 2개, 이슈 250개까지 제공합니다",
+        "claim": "팀 2개, 이슈 250개",
+        "explanation": "현재 조건과 같아요."
+      },
+      {
+        "modelId": "google/gemini-3.5-flash-lite",
+        "measuredAt": "2026-12-19T15:20:11.731+00:00",
+        "verdict": "not_mentioned",
+        "quote": null,
+        "claim": null,
+        "explanation": null
+      },
+      {
+        "modelId": "openai/gpt-6-luna",
+        "measuredAt": "2026-12-19T15:20:12.354+00:00",
+        "verdict": "match",
+        "quote": "무료 플랜은 이슈 수가 250개로 제한돼요",
+        "claim": "이슈 250개",
+        "explanation": "현재 조건과 같아요."
+      },
+      {
+        "modelId": "serpapi/google-ai-overview",
+        "measuredAt": "2026-12-19T15:20:13.854+00:00",
+        "verdict": "not_mentioned",
+        "quote": null,
+        "claim": null,
+        "explanation": null
+      },
+      {
+        "modelId": "serpapi/naver-ai-mode",
+        "measuredAt": "2026-12-19T15:20:22.026+00:00",
+        "verdict": "not_mentioned",
+        "quote": null,
+        "claim": null,
+        "explanation": null
+      },
+      {
+        "modelId": "serpapi/naver-ai-overview",
+        "measuredAt": "2026-12-19T15:20:12.918+00:00",
+        "verdict": "not_mentioned",
+        "quote": null,
+        "claim": null,
+        "explanation": null
+      }
+    ]
+  },
+  {
+    "id": "penpot-free-members",
+    "tool": "penpot",
+    "questionSlug": "ui-design-tools-offer-free-plans-ko",
+    "weekStart": "2026-12-20",
+    "field": "members",
+    "label": "무료 플랜 인원",
+    "planScope": "클라우드 Professional(무료) 플랜",
+    "officialFact": "클라우드 무료 플랜은 팀 멤버 8명까지예요. 인원 제한이 없는 것은 유료인 Unlimited부터예요.",
+    "officialSource": "pricing",
+    "checkedAt": "2026-12-24",
+    "findings": [
+      {
+        "modelId": "anthropic/claude-haiku-5.5",
+        "measuredAt": "2026-12-19T15:28:48.534+00:00",
+        "verdict": "unverified",
+        "quote": "한 자료는 사용자·파일 제한 없이 완전히 무료인 UI/UX 도구라고 소개합니다",
+        "claim": "사용자 제한 없음",
+        "explanation": "클라우드 이야기인지 직접 설치했을 때 이야기인지 밝히지 않았어요. 클라우드 무료 플랜이라면 8명까지예요."
+      },
+      {
+        "modelId": "google/gemini-3.5-flash-lite",
+        "measuredAt": "2026-12-19T15:28:10.247+00:00",
+        "verdict": "not_mentioned",
+        "quote": null,
+        "claim": null,
+        "explanation": null
+      },
+      {
+        "modelId": "openai/gpt-6-luna",
+        "measuredAt": "2026-12-19T15:29:25.205+00:00",
+        "verdict": "mismatch",
+        "quote": "프로젝트·파일·협업자 수 제한 없이 쓸 수 있다고 안내하며",
+        "claim": "협업자 수 제한 없음",
+        "explanation": "답변이 출처로 든 요금 페이지에 무료 플랜은 8명까지라고 적혀 있어요."
+      },
+      {
+        "modelId": "serpapi/google-ai-overview",
+        "measuredAt": "2026-12-19T15:28:10.675+00:00",
+        "verdict": "unverified",
+        "quote": "완전 무료 오픈소스, 파일 수 및 협업 인원 제한 없음",
+        "claim": "협업 인원 제한 없음",
+        "explanation": "클라우드 이야기인지 직접 설치했을 때 이야기인지 밝히지 않았어요. 클라우드 무료 플랜이라면 8명까지예요."
+      },
+      {
+        "modelId": "serpapi/naver-ai-mode",
+        "measuredAt": "2026-12-19T15:29:49.764+00:00",
+        "verdict": "match",
+        "quote": "인원이나 파일 제한 없이 쓰려면 자체 서버에 설치하는 방식도 선택할 수 있습니다",
+        "claim": "제한 없이 쓰려면 직접 설치",
+        "explanation": "클라우드와 직접 설치를 구분했어요. 클라우드 무료 플랜에 인원 제한이 있다는 공식 안내와 맞아요."
+      },
+      {
+        "modelId": "serpapi/naver-ai-overview",
+        "measuredAt": "2026-12-19T15:28:09.75+00:00",
+        "verdict": "not_mentioned",
+        "quote": null,
+        "claim": null,
+        "explanation": null
+      }
+    ]
+  },
+  {
+    "id": "figma-free-files",
+    "tool": "figma",
+    "questionSlug": "ui-design-tools-offer-free-plans-ko",
+    "weekStart": "2026-12-20",
+    "field": "usage",
+    "label": "무료 플랜 파일 수",
+    "planScope": "Starter 플랜",
+    "officialFact": "팀 폴더의 디자인 파일은 3개까지예요. 초안은 무제한이지만 다른 사람을 편집자로 초대할 수 없어요.",
+    "officialSource": "starter",
+    "checkedAt": "2026-12-24",
+    "findings": [
+      {
+        "modelId": "anthropic/claude-haiku-5.5",
+        "measuredAt": "2026-12-19T15:28:48.534+00:00",
+        "verdict": "not_mentioned",
+        "quote": null,
+        "claim": null,
+        "explanation": null
+      },
+      {
+        "modelId": "google/gemini-3.5-flash-lite",
+        "measuredAt": "2026-12-19T15:28:10.247+00:00",
+        "verdict": "not_mentioned",
+        "quote": null,
+        "claim": null,
+        "explanation": null
+      },
+      {
+        "modelId": "openai/gpt-6-luna",
+        "measuredAt": "2026-12-19T15:29:25.205+00:00",
+        "verdict": "match",
+        "quote": "팀 공간의 디자인 파일은 최대 3개라",
+        "claim": "팀 파일 3개",
+        "explanation": "현재 조건과 같아요."
+      },
+      {
+        "modelId": "serpapi/google-ai-overview",
+        "measuredAt": "2026-12-19T15:28:10.675+00:00",
+        "verdict": "match",
+        "quote": "팀 프로젝트 내 최대 3개의 디자인 파일 생성 가능 (개인 초안은 무제한)",
+        "claim": "팀 파일 3개",
+        "explanation": "현재 조건과 같아요."
+      },
+      {
+        "modelId": "serpapi/naver-ai-mode",
+        "measuredAt": "2026-12-19T15:29:49.764+00:00",
+        "verdict": "match",
+        "quote": "개인 초안에 다른 사람을 편집자로 초대하려면 유료 플랜이 필요해요",
+        "claim": "초안 공동 편집은 유료",
+        "explanation": "현재 조건과 같아요."
+      },
+      {
+        "modelId": "serpapi/naver-ai-overview",
+        "measuredAt": "2026-12-19T15:28:09.75+00:00",
+        "verdict": "not_mentioned",
+        "quote": null,
+        "claim": null,
+        "explanation": null
+      }
+    ]
+  },
+  {
+    "id": "slack-free-history",
+    "tool": "slack",
+    "questionSlug": "productivity-best-general-3",
+    "weekStart": "2026-12-20",
+    "field": "usage",
+    "label": "무료 버전 대화 기록",
+    "planScope": "무료 버전",
+    "officialFact": "최근 90일의 메시지와 파일만 볼 수 있고, 1년이 지나면 삭제돼요.",
+    "officialSource": "free",
+    "checkedAt": "2026-12-24",
+    "findings": [
+      {
+        "modelId": "anthropic/claude-haiku-5.5",
+        "measuredAt": "2026-12-19T15:12:44.922+00:00",
+        "verdict": "match",
+        "quote": "다만 무료 플랜은 메시지 기록이 90일로 제한됩니다",
+        "claim": "90일",
+        "explanation": "현재 조건과 같아요."
+      },
+      {
+        "modelId": "google/gemini-3.5-flash-lite",
+        "measuredAt": "2026-12-19T15:13:01.094+00:00",
+        "verdict": "not_mentioned",
+        "quote": null,
+        "claim": null,
+        "explanation": null
+      },
+      {
+        "modelId": "openai/gpt-6-luna",
+        "measuredAt": "2026-12-19T15:12:48.191+00:00",
+        "verdict": "not_mentioned",
+        "quote": null,
+        "claim": null,
+        "explanation": null
+      },
+      {
+        "modelId": "serpapi/google-ai-overview",
+        "measuredAt": "2026-12-19T15:12:49.076+00:00",
+        "verdict": "not_mentioned",
+        "quote": null,
+        "claim": null,
+        "explanation": null
+      },
+      {
+        "modelId": "serpapi/naver-ai-mode",
+        "measuredAt": "2026-12-19T15:12:49.341+00:00",
+        "verdict": "match",
+        "quote": "무료 플랜: 최근 90일 메시지·파일 조회",
+        "claim": "90일",
+        "explanation": "현재 조건과 같아요."
+      },
+      {
+        "modelId": "serpapi/naver-ai-overview",
+        "measuredAt": "2026-12-19T15:12:50.088+00:00",
+        "verdict": "not_mentioned",
+        "quote": null,
+        "claim": null,
+        "explanation": null
+      }
+    ]
+  },
+  {
+    "id": "confluence-free-members",
+    "tool": "confluence",
+    "questionSlug": "productivity-groupware-best-general-4",
+    "weekStart": "2026-12-20",
+    "field": "members",
+    "label": "무료 플랜 인원",
+    "planScope": "Free 플랜",
+    "officialFact": "사이트마다 10명까지 무료예요.",
+    "officialSource": "pricing",
+    "checkedAt": "2026-12-24",
+    "findings": [
+      {
+        "modelId": "anthropic/claude-haiku-5.5",
+        "measuredAt": "2026-12-19T16:07:06.201+00:00",
+        "verdict": "not_mentioned",
+        "quote": null,
+        "claim": null,
+        "explanation": null
+      },
+      {
+        "modelId": "google/gemini-3.5-flash-lite",
+        "measuredAt": "2026-12-19T16:07:02.855+00:00",
+        "verdict": "not_mentioned",
+        "quote": null,
+        "claim": null,
+        "explanation": null
+      },
+      {
+        "modelId": "openai/gpt-6-luna",
+        "measuredAt": "2026-12-19T16:07:09.162+00:00",
+        "verdict": "match",
+        "quote": "최대 10명까지 무료 플랜이 있어요",
+        "claim": "10명까지",
+        "explanation": "현재 조건과 같아요."
+      },
+      {
+        "modelId": "serpapi/google-ai-overview",
+        "measuredAt": "2026-12-19T16:07:10.788+00:00",
+        "verdict": "not_mentioned",
+        "quote": null,
+        "claim": null,
+        "explanation": null
+      },
+      {
+        "modelId": "serpapi/naver-ai-mode",
+        "measuredAt": "2026-12-19T16:07:13.607+00:00",
+        "verdict": "not_mentioned",
+        "quote": null,
+        "claim": null,
+        "explanation": null
+      },
+      {
+        "modelId": "serpapi/naver-ai-overview",
+        "measuredAt": "2026-12-19T16:07:05.451+00:00",
+        "verdict": "not_mentioned",
+        "quote": null,
+        "claim": null,
+        "explanation": null
+      }
+    ]
+  },
+  {
+    "id": "meet-free-limit",
+    "tool": "google-meet",
+    "questionSlug": "video-conferencing-tools-offer-value-money-ko",
+    "weekStart": "2026-12-20",
+    "field": "usage",
+    "label": "무료 회의 시간과 인원",
+    "planScope": "개인 구글 계정",
+    "officialFact": "3명 이상 회의는 60분, 1:1은 24시간까지예요. 참가자는 100명까지예요.",
+    "officialSource": "limits",
+    "checkedAt": "2026-12-24",
+    "findings": [
+      {
+        "modelId": "anthropic/claude-haiku-5.5",
+        "measuredAt": "2026-12-19T15:50:59.891+00:00",
+        "verdict": "not_mentioned",
+        "quote": null,
+        "claim": null,
+        "explanation": null
+      },
+      {
+        "modelId": "google/gemini-3.5-flash-lite",
+        "measuredAt": "2026-12-19T15:50:57.818+00:00",
+        "verdict": "match",
+        "quote": "3인 이상 다대다 회의도 **최대 60분, 100명까지 무료**로 지원합니다",
+        "claim": "100명, 60분",
+        "explanation": "현재 조건과 같아요."
+      },
+      {
+        "modelId": "openai/gpt-6-luna",
+        "measuredAt": "2026-12-19T15:51:00.898+00:00",
+        "verdict": "match",
+        "quote": "최대 100명, 그룹 회의는 회당 최대 60분",
+        "claim": "100명, 60분",
+        "explanation": "현재 조건과 같아요."
+      },
+      {
+        "modelId": "serpapi/google-ai-overview",
+        "measuredAt": "2026-12-19T15:50:55.95+00:00",
+        "verdict": "match",
+        "quote": "3인 이상 60분 / 1:1 최대 24시간(최대 100명)",
+        "claim": "100명, 60분",
+        "explanation": "현재 조건과 같아요."
+      },
+      {
+        "modelId": "serpapi/naver-ai-mode",
+        "measuredAt": "2026-12-19T15:51:04.202+00:00",
+        "verdict": "match",
+        "quote": "**60분 제한은 3명 이상 회의**에 적용돼요",
+        "claim": "3명 이상 60분",
+        "explanation": "현재 조건과 같아요."
+      },
+      {
+        "modelId": "serpapi/naver-ai-overview",
+        "measuredAt": "2026-12-19T15:50:55.283+00:00",
+        "verdict": "match",
+        "quote": "무료 요금제: 최대 100명, 60분 제한",
+        "claim": "100명, 60분",
+        "explanation": "현재 조건과 같아요."
+      }
+    ]
+  },
+  {
+    "id": "teams-free-limit",
+    "tool": "teams",
+    "questionSlug": "video-conferencing-tools-ko",
+    "weekStart": "2026-12-20",
+    "field": "usage",
+    "label": "무료 그룹 회의 시간",
+    "planScope": "무료 버전",
+    "officialFact": "그룹 회의는 60분, 참가자는 100명까지예요.",
+    "officialSource": "free",
+    "checkedAt": "2026-12-24",
+    "findings": [
+      {
+        "modelId": "anthropic/claude-haiku-5.5",
+        "measuredAt": "2026-12-19T15:40:33.588+00:00",
+        "verdict": "not_mentioned",
+        "quote": null,
+        "claim": null,
+        "explanation": null
+      },
+      {
+        "modelId": "google/gemini-3.5-flash-lite",
+        "measuredAt": "2026-12-19T15:41:06.667+00:00",
+        "verdict": "not_mentioned",
+        "quote": null,
+        "claim": null,
+        "explanation": null
+      },
+      {
+        "modelId": "openai/gpt-6-luna",
+        "measuredAt": "2026-12-19T15:40:33.247+00:00",
+        "verdict": "match",
+        "quote": "무료 그룹 회의는 최대 100명, 60분",
+        "claim": "100명, 60분",
+        "explanation": "현재 조건과 같아요."
+      },
+      {
+        "modelId": "serpapi/google-ai-overview",
+        "measuredAt": "2026-12-19T15:40:33.612+00:00",
+        "verdict": "not_mentioned",
+        "quote": null,
+        "claim": null,
+        "explanation": null
+      },
+      {
+        "modelId": "serpapi/naver-ai-mode",
+        "measuredAt": "2026-12-19T15:40:42.999+00:00",
+        "verdict": "match",
+        "quote": "| Microsoft Teams | 60분 |",
+        "claim": "60분",
+        "explanation": "현재 조건과 같아요."
+      },
+      {
+        "modelId": "serpapi/naver-ai-overview",
+        "measuredAt": "2026-12-19T15:40:32.915+00:00",
+        "verdict": "not_mentioned",
+        "quote": null,
+        "claim": null,
+        "explanation": null
+      }
+    ]
+  },
+  {
+    "id": "zoom-free-limit",
+    "tool": "zoom",
+    "questionSlug": "video-conferencing-tools-offer-value-money-ko",
+    "weekStart": "2026-12-20",
+    "field": "usage",
+    "label": "무료 회의 시간",
+    "planScope": "Basic 플랜",
+    "officialFact": "공식 페이지 원문을 열지 못했어요. 검색 결과에는 40분, 100명으로 나와요.",
+    "officialSource": "free",
+    "checkedAt": "2026-12-24",
+    "findings": [
+      {
+        "modelId": "anthropic/claude-haiku-5.5",
+        "measuredAt": "2026-12-19T15:50:59.891+00:00",
+        "verdict": "unverified",
+        "quote": "무료 플랜은 회의당 40분, 참가자 100명까지로 제한됩니다",
+        "claim": "40분, 100명",
+        "explanation": "원문을 확인하기 전이라 판정하지 않았어요."
+      },
+      {
+        "modelId": "google/gemini-3.5-flash-lite",
+        "measuredAt": "2026-12-19T15:50:57.818+00:00",
+        "verdict": "unverified",
+        "quote": "Zoom의 무료 버전이 40분 제한인 것에 비해",
+        "claim": "40분",
+        "explanation": "원문을 확인하기 전이라 판정하지 않았어요."
+      },
+      {
+        "modelId": "openai/gpt-6-luna",
+        "measuredAt": "2026-12-19T15:51:00.898+00:00",
+        "verdict": "unverified",
+        "quote": "무료 회의는 회당 40분 제한",
+        "claim": "40분",
+        "explanation": "원문을 확인하기 전이라 판정하지 않았어요."
+      },
+      {
+        "modelId": "serpapi/google-ai-overview",
+        "measuredAt": "2026-12-19T15:50:55.95+00:00",
+        "verdict": "unverified",
+        "quote": "3인 이상 40분 / 1:1 무제한(최대 100명)",
+        "claim": "3인 이상 40분, 100명",
+        "explanation": "원문을 확인하기 전이라 판정하지 않았어요."
+      },
+      {
+        "modelId": "serpapi/naver-ai-mode",
+        "measuredAt": "2026-12-19T15:51:04.202+00:00",
+        "verdict": "unverified",
+        "quote": "| 줌 | 40분 | 100명 |",
+        "claim": "40분, 100명",
+        "explanation": "원문을 확인하기 전이라 판정하지 않았어요."
+      },
+      {
+        "modelId": "serpapi/naver-ai-overview",
+        "measuredAt": "2026-12-19T15:50:55.283+00:00",
+        "verdict": "unverified",
+        "quote": "무료 요금제: 최대 100명, 40분 제한",
+        "claim": "40분, 100명",
+        "explanation": "원문을 확인하기 전이라 판정하지 않았어요."
+      }
+    ]
+  },
+  {
+    "id": "gitlab-free-members",
+    "tool": "gitlab",
+    "questionSlug": "development-best-general",
+    "weekStart": "2026-12-20",
+    "field": "members",
+    "label": "무료 플랜 인원",
+    "planScope": "Free 플랜, 최상위 그룹",
+    "officialFact": "최상위 그룹마다 5명까지예요.",
+    "officialSource": "pricing",
+    "checkedAt": "2026-12-24",
+    "findings": [
+      {
+        "modelId": "anthropic/claude-haiku-5.5",
+        "measuredAt": "2026-12-19T15:44:07.134+00:00",
+        "verdict": "not_mentioned",
+        "quote": null,
+        "claim": null,
+        "explanation": null
+      },
+      {
+        "modelId": "google/gemini-3.5-flash-lite",
+        "measuredAt": "2026-12-19T15:44:35.132+00:00",
+        "verdict": "not_mentioned",
+        "quote": null,
+        "claim": null,
+        "explanation": null
+      },
+      {
+        "modelId": "openai/gpt-6-luna",
+        "measuredAt": "2026-12-19T15:43:56.751+00:00",
+        "verdict": "not_mentioned",
+        "quote": null,
+        "claim": null,
+        "explanation": null
+      },
+      {
+        "modelId": "serpapi/google-ai-overview",
+        "measuredAt": "2026-12-19T15:43:59.184+00:00",
+        "verdict": "match",
+        "quote": "비공개 저장소 무제한, 그룹당 최대 5명 무료",
+        "claim": "5명까지",
+        "explanation": "현재 조건과 같아요."
+      },
+      {
+        "modelId": "serpapi/naver-ai-mode",
+        "measuredAt": "2026-12-19T15:44:03.777+00:00",
+        "verdict": "not_mentioned",
+        "quote": null,
+        "claim": null,
+        "explanation": null
+      },
+      {
+        "modelId": "serpapi/naver-ai-overview",
+        "measuredAt": "2026-12-19T15:43:53.192+00:00",
+        "verdict": "not_mentioned",
+        "quote": null,
+        "claim": null,
+        "explanation": null
+      }
+    ]
+  },
+  {
+    "id": "bitbucket-free-members",
+    "tool": "bitbucket",
+    "questionSlug": "development-best-general",
+    "weekStart": "2026-12-20",
+    "field": "members",
+    "label": "무료 플랜 인원",
+    "planScope": "Free 플랜",
+    "officialFact": "5명까지 무료예요.",
+    "officialSource": "pricing",
+    "checkedAt": "2026-12-24",
+    "findings": [
+      {
+        "modelId": "anthropic/claude-haiku-5.5",
+        "measuredAt": "2026-12-19T15:44:07.134+00:00",
+        "verdict": "match",
+        "quote": "소규모(5명 이하) 무료 플랜이 있습니다",
+        "claim": "5명까지",
+        "explanation": "현재 조건과 같아요."
+      },
+      {
+        "modelId": "google/gemini-3.5-flash-lite",
+        "measuredAt": "2026-12-19T15:44:35.132+00:00",
+        "verdict": "not_mentioned",
+        "quote": null,
+        "claim": null,
+        "explanation": null
+      },
+      {
+        "modelId": "openai/gpt-6-luna",
+        "measuredAt": "2026-12-19T15:43:56.751+00:00",
+        "verdict": "match",
+        "quote": "무료 플랜은 최대 5명 팀 기준입니다",
+        "claim": "5명까지",
+        "explanation": "현재 조건과 같아요."
+      },
+      {
+        "modelId": "serpapi/google-ai-overview",
+        "measuredAt": "2026-12-19T15:43:59.184+00:00",
+        "verdict": "match",
+        "quote": "비공개 저장소 무제한, 최대 5명까지 무료",
+        "claim": "5명까지",
+        "explanation": "현재 조건과 같아요."
+      },
+      {
+        "modelId": "serpapi/naver-ai-mode",
+        "measuredAt": "2026-12-19T15:44:03.777+00:00",
+        "verdict": "not_mentioned",
+        "quote": null,
+        "claim": null,
+        "explanation": null
+      },
+      {
+        "modelId": "serpapi/naver-ai-overview",
+        "measuredAt": "2026-12-19T15:43:53.192+00:00",
+        "verdict": "not_mentioned",
+        "quote": null,
+        "claim": null,
+        "explanation": null
+      }
+    ]
+  },
+  {
+    "id": "github-actions-minutes",
+    "tool": "github",
+    "questionSlug": "devops-tools-cost-effective-ko",
+    "weekStart": "2026-12-20",
+    "field": "usage",
+    "label": "비공개 저장소 Actions 무료량",
+    "planScope": "GitHub Free",
+    "officialFact": "무료 플랜에는 월 $12어치 사용량이 포함돼요. 표준 리눅스 2코어 러너($0.006/분)로만 쓰면 2,000분이에요.",
+    "officialSource": "plans",
+    "checkedAt": "2026-12-24",
+    "findings": [
+      {
+        "modelId": "anthropic/claude-haiku-5.5",
+        "measuredAt": "2026-12-19T15:51:32.805+00:00",
+        "verdict": "unverified",
+        "quote": "비공개 저장소도 무료 플랜에 월 2,000분이 포함됩니다",
+        "claim": "월 2,000분",
+        "explanation": "지금은 분이 아니라 금액으로 정해요. 2코어 리눅스로만 쓰면 2,000분이지만 다른 러너를 쓰면 줄어들어요."
+      },
+      {
+        "modelId": "google/gemini-3.5-flash-lite",
+        "measuredAt": "2026-12-19T15:51:25.309+00:00",
+        "verdict": "not_mentioned",
+        "quote": null,
+        "claim": null,
+        "explanation": null
+      },
+      {
+        "modelId": "openai/gpt-6-luna",
+        "measuredAt": "2026-12-19T15:52:06.549+00:00",
+        "verdict": "unverified",
+        "quote": "GitHub Free는 비공개 저장소에 월 2,000분의 Actions 사용량을 포함합니다",
+        "claim": "월 2,000분",
+        "explanation": "지금은 분이 아니라 금액으로 정해요. 2코어 리눅스로만 쓰면 2,000분이지만 다른 러너를 쓰면 줄어들어요."
+      },
+      {
+        "modelId": "serpapi/google-ai-overview",
+        "measuredAt": "2026-12-19T15:52:09.225+00:00",
+        "verdict": "not_mentioned",
+        "quote": null,
+        "claim": null,
+        "explanation": null
+      },
+      {
+        "modelId": "serpapi/naver-ai-mode",
+        "measuredAt": "2026-12-19T15:51:55.111+00:00",
+        "verdict": "not_mentioned",
+        "quote": null,
+        "claim": null,
+        "explanation": null
+      },
+      {
+        "modelId": "serpapi/naver-ai-overview",
+        "measuredAt": "2026-12-19T15:51:57.15+00:00",
+        "verdict": "not_mentioned",
+        "quote": null,
+        "claim": null,
+        "explanation": null
+      }
+    ]
+  }
+]

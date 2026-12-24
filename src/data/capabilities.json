@@ -1,0 +1,10 @@
+[
+  { "id": "project", "name": "프로젝트 관리", "short": "할 일과 일정", "questions": ["project-management-tools-ko", "project-management-tools-small-teams-ko", "project-management-tools-offer-value-tight-budget-ko", "productivity-projects-best-general", "productivity-projects-best-general-2"] },
+  { "id": "docs", "name": "문서·위키", "short": "기획서와 회의록", "questions": ["productivity-groupware-best-general-4", "office-suites-team-collaboration-ko"] },
+  { "id": "design", "name": "UI 디자인", "short": "화면 설계와 프로토타입", "questions": ["ui-ux-design-tools-ko", "ui-design-tools-offer-free-plans-ko", "ux-design-tools-prototyping-ko"] },
+  { "id": "slides", "name": "발표 자료", "short": "슬라이드 제작", "questions": ["productivity-office-best-general-3"] },
+  { "id": "chat", "name": "팀 메신저", "short": "일상 대화와 공지", "questions": ["productivity-groupware-best-general-3", "productivity-best-general-3"] },
+  { "id": "video", "name": "화상 회의", "short": "원격 회의", "questions": ["video-conferencing-tools-ko", "video-conferencing-tools-offer-value-money-ko"] },
+  { "id": "repo", "name": "코드 저장소", "short": "코드 보관과 리뷰", "questions": ["development-best-general"] },
+  { "id": "deploy", "name": "웹 배포", "short": "서비스 공개", "questions": [] }
+]

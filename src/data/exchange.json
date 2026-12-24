@@ -1,0 +1,7 @@
+{
+  "usdToKrw": 1338.7,
+  "date": "2026-12-23",
+  "basis": "유로 기준 환율(1유로 = 1.0678달러 = 1,429.46원)로 계산한 교차 환율",
+  "source": { "title": "유럽중앙은행 기준 환율", "url": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml" },
+  "checkedAt": "2026-12-24"
+}

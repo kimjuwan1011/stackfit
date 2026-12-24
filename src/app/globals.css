@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #f6f7f9;
+  --color-surface: #ffffff;
+  --color-primary: #315be8;
+  --color-primary-dark: #2446bd;
+  --color-primary-soft: #edf1fd;
+  --color-ink: #141b2d;
+  --color-muted: #596477;
+  --color-line: #dde1e8;
+  --color-line-strong: #8a93a3;
+  --color-pass: #15805b;
+  --color-pass-soft: #e7f3ee;
+  --color-fail: #c53f3f;
+  --color-fail-soft: #fbecec;
+  --color-check: #8a5a00;
+  --color-check-soft: #f8f0dd;
+
+  --font-sans: var(--font-inter), "Pretendard Variable", Pretendard, system-ui, sans-serif;
+
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.5;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.6;
+  --text-base: 1rem;
+  --text-base--line-height: 1.65;
+  --text-xl: 1.25rem;
+  --text-xl--line-height: 1.4;
+  --text-3xl: 1.875rem;
+  --text-3xl--line-height: 1.3;
+
+  --radius-md: 6px;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-background);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+    font-weight: 650;
+    letter-spacing: -0.015em;
+  }
+  button,
+  summary,
+  label,
+  select {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      transition-duration: 0s !important;
+      animation-duration: 0s !important;
+    }
+  }
+}
+
+@utility shell {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 1160px;
+  padding-inline: 1rem;
+  @media (width >= 40rem) {
+    padding-inline: 1.25rem;
+  }
+}
+
+@utility link {
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--color-primary) 35%, transparent);
+  text-underline-offset: 3px;
+  &:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+@utility sheet {
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+}
