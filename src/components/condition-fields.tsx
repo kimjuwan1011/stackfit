@@ -1,7 +1,7 @@
 "use client";
 
 import { Minus, Plus } from "lucide-react";
-import { useId, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
 import { won } from "@/lib/format";
 import { LIMITS, type Conditions } from "@/lib/stack/conditions";
@@ -22,7 +22,12 @@ function useNumberDraft(value: number, limits: { min: number; max: number }, com
       const next = Number(digits);
       if (digits !== "" && next >= limits.min && next <= limits.max) commit(next);
     },
-    onBlur: () => setDraft(null),
+    reset: () => setDraft(null),
+    // 지우고 나가면 마지막으로 친 한 자리만 남고, 범위를 넘기면 그 앞자리까지만 남는다. 가장 가까운 값으로 맞춘다.
+    onBlur: () => {
+      if (draft !== null && invalid) commit(Math.min(limits.max, Math.max(limits.min, Number(draft))));
+      setDraft(null);
+    },
   };
 }
 
@@ -42,7 +47,7 @@ export function StepperField({
   const id = useId();
   const field = useNumberDraft(value, limits, onChange);
   const step = (delta: number) => {
-    field.onBlur();
+    field.reset();
     onChange(Math.min(limits.max, Math.max(limits.min, value + delta)));
   };
   const button = "grid size-11 place-items-center text-muted hover:text-primary disabled:opacity-35 disabled:cursor-not-allowed";
@@ -88,10 +93,14 @@ export function StepperField({
 }
 
 const BUDGET_CHOICES = [0, 100_000, 500_000, 1_000_000];
+const budgetButton =
+  "h-9 rounded-md border border-line bg-surface text-xs text-muted hover:border-primary hover:text-primary aria-pressed:border-primary aria-pressed:bg-primary-soft aria-pressed:font-medium aria-pressed:text-primary";
+const perMonth = (n: number) => won(n < 10_000 ? Math.round(n) : Math.round(n / 1_000) * 1_000);
 const shortWon = (n: number) => (n === 0 ? "0원" : `${n / 10_000}만원`);
 
 export function BudgetField({ value, months, onChange }: { value: number; months: number; onChange: (n: number) => void }) {
   const id = useId();
+  const input = useRef<HTMLInputElement>(null);
   const field = useNumberDraft(value, LIMITS.budget, onChange);
   const shown = field.draft === null ? value.toLocaleString("ko-KR") : field.draft === "" ? "" : Number(field.draft).toLocaleString("ko-KR");
 
@@ -107,6 +116,7 @@ export function BudgetField({ value, months, onChange }: { value: number; months
         )}
       >
         <input
+          ref={input}
           id={id}
           inputMode="numeric"
           value={shown}
@@ -118,28 +128,39 @@ export function BudgetField({ value, months, onChange }: { value: number; months
         />
         <span className="text-sm text-muted">원</span>
       </div>
-      <div className="mt-1.5 grid grid-cols-4 gap-1" role="group" aria-label="자주 쓰는 예산">
+      <div className="mt-1.5 grid grid-cols-3 gap-1" role="group" aria-label="예산 고르기">
         {BUDGET_CHOICES.map((choice) => (
           <button
             key={choice}
             type="button"
             aria-pressed={value === choice}
             onClick={() => {
-              field.onBlur();
+              field.reset();
               onChange(choice);
             }}
-            className="h-9 rounded-md border border-line bg-surface text-xs text-muted hover:border-primary hover:text-primary aria-pressed:border-primary aria-pressed:bg-primary-soft aria-pressed:font-medium aria-pressed:text-primary"
+            className={budgetButton}
           >
             {shortWon(choice)}
           </button>
         ))}
+        <button
+          type="button"
+          aria-pressed={!BUDGET_CHOICES.includes(value)}
+          onClick={() => {
+            input.current?.focus();
+            input.current?.select();
+          }}
+          className={cn(budgetButton, "col-span-2")}
+        >
+          직접 입력
+        </button>
       </div>
       <p id={`${id}-hint`} className={cn("mt-1.5 text-xs text-muted", field.invalid && "text-fail")}>
         {field.invalid
           ? "0원부터 1억 원 사이로 입력하세요."
           : value === 0
             ? "월 예산이 아니라 프로젝트가 끝날 때까지 쓰는 돈이에요."
-            : `${months}개월 동안 쓰는 돈이에요. 한 달에 약 ${won(Math.floor(value / months))}이에요.`}
+            : `${months}개월 동안 쓰는 돈이에요. 한 달에 약 ${perMonth(value / months)}이에요.`}
       </p>
     </div>
   );

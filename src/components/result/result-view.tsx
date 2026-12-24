@@ -126,7 +126,9 @@ function Report({ data, exchange, weekStart, questions, state, search }: Props &
   return (
     <div className="grid items-start gap-x-10 gap-y-8 lg:grid-cols-[264px_minmax(0,1fr)] lg:grid-rows-[auto_1fr]">
       <div className="min-w-0 lg:col-start-2">
-        <Summary stack={stack} conditions={conditions} selection={selection} data={data} exchange={exchange} search={search} />
+        <Summary stack={stack} conditions={conditions} selection={selection} data={data} exchange={exchange} search={search} onSpend={() =>
+            navigate({ conditions: { ...conditions, preferFree: false }, selection: { ...selection, strategy: "unified" } })
+          } />
       </div>
       <ConditionPanel conditions={conditions} selection={selection} data={data} onChange={setConditions} onSelection={setSelection} />
 
@@ -237,7 +239,7 @@ function ConditionPanel({
   onSelection: (patch: Partial<Selection>) => void;
 }) {
   return (
-    <aside aria-label="조건 바꾸기" className="border-b border-line pb-3 lg:sticky lg:top-20 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:max-h-[calc(100dvh-6rem)] lg:overflow-y-auto lg:border-0 lg:pr-2 lg:pb-4">
+    <aside aria-label="조건 바꾸기" className="border-b border-line pb-3 lg:sticky lg:top-20 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:max-h-[calc(100dvh-6rem)] lg:-ml-2 lg:overflow-y-auto lg:border-0 lg:px-2 lg:pb-4">
       <h2 className="text-sm font-semibold">조건을 바꿔 보세요</h2>
       <p className="mt-0.5 text-xs text-muted">바꾸는 즉시 다시 계산해요.</p>
       <div className="mt-3 grid grid-cols-2 gap-3 lg:grid-cols-1 lg:gap-4 [&>:last-child]:col-span-2 lg:[&>:last-child]:col-span-1">
@@ -284,6 +286,7 @@ function Summary({
   data,
   exchange,
   search,
+  onSpend,
 }: {
   stack: Stack;
   conditions: Conditions;
@@ -291,6 +294,7 @@ function Summary({
   data: Dataset;
   exchange: Exchange;
   search: string;
+  onSpend: () => void;
 }) {
   const total = conditions.capabilities.length;
   const checks = stack.items.filter((i) => i.fit.status === "check").length;
@@ -303,6 +307,15 @@ function Summary({
     const free = optimize({ ...conditions, budget: LIMITS.budget.max }, { ...selection, strategy: "cost" }, data);
     return free.covered === conditions.capabilities.length ? free.totalKrw : null;
   }, [complete, conditions, selection, data]);
+
+  // 예산을 남겼으면, 그 돈을 더 쓰면 무엇이 나아지는지 알려 준다. 나아지는 것은 셀 수 있는 도구 수로만 말한다.
+  const merged = useMemo(() => {
+    if (!complete || stack.totalKrw >= conditions.budget) return null;
+    const next = optimize({ ...conditions, preferFree: false }, { ...selection, strategy: "unified" }, data);
+    const better = isComplete(next, conditions) && next.items.length < stack.items.length && next.totalKrw > stack.totalKrw;
+    return better ? next : null;
+  }, [complete, conditions, selection, data, stack]);
+  const unspent = complete && conditions.budget > 0 && stack.totalKrw === 0;
 
   return (
     <section aria-labelledby="summary-title">
@@ -323,6 +336,21 @@ function Summary({
             : needed !== null
               ? "아래에서 안 맞는 도구를 빼면 모두 채울 수 있어요."
               : "예산을 늘려도 채워지지 않는 기능이 있어요. 인원이나 이용 조건을 바꿔 보세요."}
+        </p>
+      )}
+
+      {(unspent || merged) && (
+        <p className="mt-2 text-sm">
+          {unspent && "무료 요금제로 다 채워져서 예산을 쓰지 않았어요. "}
+          {merged && (
+            <>
+              {won(merged.totalKrw - stack.totalKrw)}을 {unspent ? "쓰면" : "더 쓰면"} 도구를 {stack.items.length}개에서 {merged.items.length}개로
+              줄일 수 있어요.{" "}
+              <button type="button" onClick={onSpend} className="font-medium text-primary underline underline-offset-4 hover:text-primary-dark">
+                그 조합 보기
+              </button>
+            </>
+          )}
         </p>
       )}
 

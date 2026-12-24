@@ -127,6 +127,37 @@ test("15. 폰에서는 공유 창으로 보내고, 공유 창이 없으면 복�
   await expect(page.getByText("복사했어요")).toBeVisible();
 });
 
+test("예산을 직접 입력하고, 잘못 쳐도 엉뚱한 값이 남지 않는다", async ({ page }) => {
+  await page.goto(SCHOOL);
+  const custom = page.getByRole("button", { name: "직접 입력" });
+  const budget = page.getByLabel("전체 예산");
+  await expect(custom).toHaveAttribute("aria-pressed", "false");
+  await custom.click();
+  await expect(budget).toBeFocused();
+  await page.keyboard.type("350000");
+  await expect(budget).toHaveValue("350,000");
+  await expect(page).toHaveURL(/budget=350000&/);
+  await expect(custom).toHaveAttribute("aria-pressed", "true");
+  await custom.click();
+  await page.keyboard.type("200000000");
+  await expect(page.getByText("0원부터 1억 원 사이로 입력하세요.")).toBeVisible();
+  await budget.blur();
+  await expect(budget).toHaveValue("100,000,000");
+  await budget.focus();
+  for (let i = 0; i < 12; i++) await page.keyboard.press("Backspace");
+  await budget.blur();
+  await expect(budget).toHaveValue("0");
+});
+
+test("예산이 남으면 이유와 더 쓰면 나아지는 점을 알려 준다", async ({ page }) => {
+  await page.goto(SCHOOL.replace("budget=0", "budget=500000"));
+  await expect(page.getByText("무료 요금제로 다 채워져서 예산을 쓰지 않았어요.")).toBeVisible();
+  await expect(page.getByText(/192,773원을 쓰면 도구를 3개에서 2개로/)).toBeVisible();
+  await page.getByRole("button", { name: "그 조합 보기" }).click();
+  await expect(page.locator(h1)).toHaveText("5개 기능을 192,773원으로 채웠어요");
+  await expect(page.getByRole("button", { name: "그 조합 보기" })).toHaveCount(0);
+});
+
 test("17. 최근 조합을 남기고 지운다", async ({ page }) => {
   await page.goto(SCHOOL);
   await expect.poll(() => page.evaluate(() => localStorage.length), { timeout: 5_000 }).toBe(1);
