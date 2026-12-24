@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 
 const isDev = process.env.NODE_ENV === "development";
 
-// 모든 화면이 정적이라 요청마다 nonce를 넣을 수 없다. Next가 넣는 인라인 스크립트만 허용하고
+// 거의 모든 화면이 정적이라 요청마다 nonce를 넣을 수 없다. Next가 넣는 인라인 스크립트만 허용하고
 // 외부 스크립트, 외부 연결, iframe 삽입은 모두 막는다.
 const csp = [
   "default-src 'self'",
@@ -19,6 +19,8 @@ const csp = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // 결과 화면의 메타 정보는 외부 호출 없이 바로 나온다. 어떤 메신저가 읽어도 <head>에서 찾게 한다.
+  htmlLimitedBots: /.*/,
   turbopack: {
     rules: {
       "*.css": {

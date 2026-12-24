@@ -41,6 +41,21 @@ test("결과 화면은 색인하지 않고, robots와 llms.txt가 있다", async
   }
 });
 
+test("공유 카드에 링크의 실제 결과와 조건이 담긴 주소가 들어간다", async ({ request }) => {
+  const head = async (path: string, userAgent: string) =>
+    (await (await request.get(path, { headers: { "user-agent": userAgent } })).text()).split("</head>")[0].replaceAll("&amp;", "&");
+  for (const ua of ["facebookexternalhit/1.1; kakaotalk-scrap/1.0", "Mozilla/5.0 (Linux; Android 16)"]) {
+    const ok = await head(SCHOOL, ua);
+    expect(ok).toContain('property="og:title" content="4명, 3개월: 5개 기능을 0원으로 채웠어요"');
+    expect(ok).toContain("Trello, Google Docs·Slides, Microsoft Teams.");
+    expect(ok.match(/property="og:url" content="[^"]*(\/result[^"]*)"/)?.[1]).toBe(SCHOOL);
+    expect(ok).toContain("noindex");
+    const bad = await head("/result?v=1&team=<script>", ua);
+    expect(bad).toContain('property="og:title" content="우리 팀 도구 조합 검사 결과"');
+    expect(bad).not.toContain("<script>\"");
+  }
+});
+
 test("보안 헤더가 붙고 응답에 비밀 이름이 없다", async ({ request }) => {
   const res = await request.get(SCHOOL);
   const headers = res.headers();

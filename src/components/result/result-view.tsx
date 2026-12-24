@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronDown, Link2, RotateCcw } from "lucide-react";
+import { ChevronDown, Link2, RotateCcw, Send } from "lucide-react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -12,8 +12,9 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/cn";
 import { dateKo, josa, won } from "@/lib/format";
 import { saveRecent } from "@/lib/recent";
+import { describe, headline, isComplete } from "@/lib/result-text";
 import { capabilityName } from "@/lib/stack/capabilities";
-import { LIMITS, PRESETS, STRATEGIES, type Conditions, type Selection, type Strategy } from "@/lib/stack/conditions";
+import { LIMITS, STRATEGIES, type Conditions, type Selection, type Strategy } from "@/lib/stack/conditions";
 import { diffStacks, mostMentionedStack, recommendationGap, stackImpact } from "@/lib/stack/impact";
 import { optimize, stackKey, type Dataset, type Stack } from "@/lib/stack/optimize";
 import type { CapabilityId, Exchange } from "@/lib/stack/schema";
@@ -64,8 +65,6 @@ function BadLink({ reason }: { reason: keyof typeof BAD_LINK }) {
     </div>
   );
 }
-
-const describe = (c: Conditions) => `${PRESETS[c.type].name}, ${c.team}명, ${c.months}개월, 예산 ${won(c.budget)}`;
 
 function navigate(state: SharedState) {
   window.history.replaceState(null, "", `/result?${toSearch(state)}`);
@@ -295,7 +294,7 @@ function Summary({
 }) {
   const total = conditions.capabilities.length;
   const checks = stack.items.filter((i) => i.fit.status === "check").length;
-  const complete = stack.covered === total && stack.withinBudget;
+  const complete = isComplete(stack, conditions);
   const ratio = conditions.budget > 0 ? Math.round((stack.totalKrw / conditions.budget) * 100) : null;
 
   // 빈 기능이 있으면 예산을 얼마나 늘려야 하는지, 늘려도 안 되는지 알려 준다.
@@ -311,14 +310,10 @@ function Summary({
         <div>
           <p className="text-sm text-muted">{describe(conditions)}</p>
           <h1 id="summary-title" className="mt-1 text-[1.625rem] leading-snug sm:text-3xl" aria-live="polite">
-            {complete
-              ? `${total}개 기능을 ${won(stack.totalKrw)}으로 채웠어요`
-              : stack.withinBudget
-                ? `${total}개 중 ${stack.covered}개 기능만 채울 수 있어요`
-                : `예산보다 ${won(stack.totalKrw - conditions.budget)} 더 들어요`}
+            {headline(stack, conditions)}
           </h1>
         </div>
-        <CopyLink search={search} />
+        <ShareLink search={search} title={headline(stack, conditions)} />
       </div>
 
       {!complete && (
@@ -364,26 +359,42 @@ function Summary({
   );
 }
 
-function CopyLink({ search }: { search: string }) {
+function ShareLink({ search, title }: { search: string; title: string }) {
   const [status, setStatus] = useState<"idle" | "done" | "failed">("idle");
+  const link = () => `${window.location.origin}/result?${search}`;
   const copy = async () => {
     try {
-      await navigator.clipboard.writeText(`${window.location.origin}/result?${search}`);
+      await navigator.clipboard.writeText(link());
       setStatus("done");
     } catch {
       setStatus("failed");
     }
     setTimeout(() => setStatus("idle"), 4_000);
   };
+  // 폰에서는 메신저를 바로 고르게 한다. 공유 창이 없는 앱 안 브라우저에서는 복사로 대신한다.
+  const share = async () => {
+    if (!navigator.share) return copy();
+    try {
+      await navigator.share({ title, url: link() });
+    } catch (error) {
+      if (!(error instanceof DOMException && error.name === "AbortError")) await copy();
+    }
+  };
   return (
     <div className="sm:text-right">
-      <Button variant="outline" onClick={copy}>
-        <Link2 aria-hidden />
-        <span aria-live="polite">{status === "done" ? "링크를 복사했어요" : "팀에 보낼 링크 복사"}</span>
-      </Button>
+      <div className="flex gap-2 sm:justify-end">
+        <Button className="hidden pointer-coarse:inline-flex" onClick={share}>
+          <Send aria-hidden />
+          팀에 보내기
+        </Button>
+        <Button variant="outline" onClick={copy}>
+          <Link2 aria-hidden />
+          <span aria-live="polite">{status === "done" ? "복사했어요" : "링크 복사"}</span>
+        </Button>
+      </div>
       <p role="status" className={cn("mt-1.5 max-w-60 text-xs text-muted", status === "failed" && "text-fail")}>
         {status === "failed"
-          ? "복사하지 못했어요. 주소창의 주소를 복사하세요."
+          ? "복사하지 못했어요. 주소창의 주소를 https://부터 모두 복사하세요."
           : "링크에는 조건만 담겨요. 자료가 갱신되면 조합이 달라질 수 있어요."}
       </p>
     </div>

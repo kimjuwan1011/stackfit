@@ -97,8 +97,8 @@ test("15~16, 23. 링크를 복사해 다시 열고 새로고침해도 같은 결
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto(`${SCHOOL}&pin=project_trello&x=notion`);
   const title = await page.locator(h1).innerText();
-  await page.getByRole("button", { name: "팀에 보낼 링크 복사" }).click();
-  await expect(page.getByText("링크를 복사했어요")).toBeVisible();
+  await page.getByRole("button", { name: "링크 복사" }).click();
+  await expect(page.getByText("복사했어요")).toBeVisible();
   const url = await page.evaluate(() => navigator.clipboard.readText());
   const other = await context.newPage();
   await other.goto(url);
@@ -106,6 +106,25 @@ test("15~16, 23. 링크를 복사해 다시 열고 새로고침해도 같은 결
   await expect(other.getByText("고정함")).toBeVisible();
   await other.reload();
   await expect(other.locator(h1)).toHaveText(title);
+});
+
+test("15. 폰에서는 공유 창으로 보내고, 공유 창이 없으면 복사한다", async ({ page, context, isMobile }) => {
+  const share = page.getByRole("button", { name: "팀에 보내기" });
+  if (!isMobile) {
+    await page.goto(SCHOOL);
+    await expect(share).toBeHidden();
+    return;
+  }
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "share", { configurable: true, value: async (d: ShareData) => { document.title = `${d.title}|${d.url}`; } });
+  });
+  await page.goto(SCHOOL);
+  await share.click();
+  await expect.poll(() => page.title()).toMatch(/^5개 기능을 0원으로 채웠어요\|https?:\/\/.*\/result\?v=1&type=school/);
+  await page.evaluate(() => Object.defineProperty(navigator, "share", { value: undefined }));
+  await share.click();
+  await expect(page.getByText("복사했어요")).toBeVisible();
 });
 
 test("17. 최근 조합을 남기고 지운다", async ({ page }) => {

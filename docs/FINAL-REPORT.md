@@ -68,11 +68,11 @@ Git 대상과 빌드 결과에 키가 없다. 커밋 기록에도 키가 없다.
 
 ## 15. 테스트
 
-단위 96개, 브라우저 98개 통과. 폭이 맞지 않는 브라우저 테스트 2개는 건너뛴다.
+단위 96개, 브라우저 101개 통과. 폭이 맞지 않는 브라우저 테스트 2개는 건너뛴다.
 
 ## 16. 발견하고 고친 문제
 
-High 2개, Medium 9개, Low 6개를 고쳤다. [목록](../qa/FINAL-QA-REPORT.md#찾은-문제)
+High 2개, Medium 10개, Low 6개를 고쳤다. [목록](../qa/FINAL-QA-REPORT.md#찾은-문제)
 
 ## 17. 미완료
 
@@ -92,7 +92,7 @@ High 2개, Medium 9개, Low 6개를 고쳤다. [목록](../qa/FINAL-QA-REPORT.md
 ## 20. GitHub와 Vercel
 
 - GitHub: <https://github.com/kimjuwan1011/stackfit> (공개)
-- Vercel: <https://stackfit-rosy.vercel.app>. `main`에 올리면 자동으로 다시 배포된다. 결과 화면을 계산하는 서버는 서울(icn1)이다. 배포된 주소에서 브라우저 테스트 98개가 통과했다.
+- Vercel: <https://stackfit-rosy.vercel.app>. `main`에 올리면 자동으로 다시 배포된다. 결과 화면을 계산하는 서버는 서울(icn1)이다. 배포된 주소에서 브라우저 테스트 101개가 통과했다.
 
 ## 21. 제출 전에 할 일
 
