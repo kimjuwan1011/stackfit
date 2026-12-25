@@ -9,6 +9,9 @@ import { CAPABILITIES } from "@/lib/stack/capabilities";
 
 type Change = (patch: Partial<Conditions>) => void;
 
+const choiceButton =
+  "h-9 rounded-md border border-line bg-surface text-xs text-muted hover:border-primary hover:text-primary aria-pressed:border-primary aria-pressed:bg-primary-soft aria-pressed:font-medium aria-pressed:text-primary";
+
 function useNumberDraft(value: number, limits: { min: number; max: number }, commit: (n: number) => void) {
   const [draft, setDraft] = useState<string | null>(null);
   const parsed = draft === null ? value : draft === "" ? Number.NaN : Number(draft);
@@ -36,12 +39,16 @@ export function StepperField({
   unit,
   value,
   limits,
+  choices,
+  hint,
   onChange,
 }: {
   label: string;
   unit: string;
   value: number;
   limits: { min: number; max: number };
+  choices?: number[];
+  hint?: string;
   onChange: (value: number) => void;
 }) {
   const id = useId();
@@ -74,7 +81,7 @@ export function StepperField({
             onChange={(e) => field.onChange(e.target.value)}
             onBlur={field.onBlur}
             aria-invalid={field.invalid}
-            aria-describedby={field.invalid ? `${id}-error` : undefined}
+            aria-describedby={field.invalid || hint ? `${id}-hint` : undefined}
             className="w-[3.5ch] bg-transparent text-right font-semibold tabular-nums outline-none"
           />
           <span className="text-sm whitespace-nowrap text-muted">{unit}</span>
@@ -83,9 +90,28 @@ export function StepperField({
           <Plus className="size-4" aria-hidden />
         </button>
       </div>
-      {field.invalid && (
-        <p id={`${id}-error`} className="mt-1 text-xs text-fail">
-          {limits.min}에서 {limits.max} 사이로 입력하세요.
+      {choices && (
+        <div className="mt-1.5 grid grid-cols-6 gap-1 sm:grid-cols-3" role="group" aria-label={`${label} 고르기`}>
+          {choices.map((choice) => (
+            <button
+              key={choice}
+              type="button"
+              aria-pressed={value === choice}
+              onClick={() => {
+                field.reset();
+                onChange(choice);
+              }}
+              className={choiceButton}
+            >
+              {choice}
+              {unit}
+            </button>
+          ))}
+        </div>
+      )}
+      {(field.invalid || hint) && (
+        <p id={`${id}-hint`} className={cn("mt-1.5 text-xs text-muted", field.invalid && "text-fail")}>
+          {field.invalid ? `${limits.min}에서 ${limits.max} 사이로 입력하세요.` : hint}
         </p>
       )}
     </div>
@@ -93,8 +119,6 @@ export function StepperField({
 }
 
 const BUDGET_CHOICES = [0, 100_000, 500_000, 1_000_000];
-const budgetButton =
-  "h-9 rounded-md border border-line bg-surface text-xs text-muted hover:border-primary hover:text-primary aria-pressed:border-primary aria-pressed:bg-primary-soft aria-pressed:font-medium aria-pressed:text-primary";
 const perMonth = (n: number) => won(n < 10_000 ? Math.round(n) : Math.round(n / 1_000) * 1_000);
 const shortWon = (n: number) => (n === 0 ? "0원" : `${n / 10_000}만원`);
 
@@ -138,7 +162,7 @@ export function BudgetField({ value, months, onChange }: { value: number; months
               field.reset();
               onChange(choice);
             }}
-            className={budgetButton}
+            className={choiceButton}
           >
             {shortWon(choice)}
           </button>
@@ -150,7 +174,7 @@ export function BudgetField({ value, months, onChange }: { value: number; months
             input.current?.focus();
             input.current?.select();
           }}
-          className={cn(budgetButton, "col-span-2")}
+          className={cn(choiceButton, "col-span-2")}
         >
           직접 입력
         </button>
@@ -258,11 +282,39 @@ export function UsageField({ conditions, onChange }: { conditions: Conditions; o
   );
 }
 
-export function ScaleFields({ conditions, onChange }: { conditions: Conditions; onChange: Change }) {
+const TEAM_CHOICES = [1, 3, 4, 5, 10, 20];
+const MONTH_CHOICES = [1, 2, 3, 4, 6, 12];
+
+/** hints: 자리가 넉넉한 조건 화면에서만 빠른 선택과 안내를 함께 보여 준다. */
+export function ScaleFields({
+  conditions,
+  onChange,
+  hints,
+}: {
+  conditions: Conditions;
+  onChange: Change;
+  hints?: { team: string; months: string };
+}) {
   return (
     <>
-      <StepperField label="팀 인원" unit="명" value={conditions.team} limits={LIMITS.team} onChange={(team) => onChange({ team })} />
-      <StepperField label="프로젝트 기간" unit="개월" value={conditions.months} limits={LIMITS.months} onChange={(months) => onChange({ months })} />
+      <StepperField
+        label="팀 인원"
+        unit="명"
+        value={conditions.team}
+        limits={LIMITS.team}
+        choices={hints && TEAM_CHOICES}
+        hint={hints?.team}
+        onChange={(team) => onChange({ team })}
+      />
+      <StepperField
+        label="프로젝트 기간"
+        unit="개월"
+        value={conditions.months}
+        limits={LIMITS.months}
+        choices={hints && MONTH_CHOICES}
+        hint={hints?.months}
+        onChange={(months) => onChange({ months })}
+      />
       <BudgetField value={conditions.budget} months={conditions.months} onChange={(budget) => onChange({ budget })} />
     </>
   );

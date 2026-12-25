@@ -1,4 +1,4 @@
-import type { Conditions } from "./conditions";
+import { DAYS_PER_MONTH, type Conditions } from "./conditions";
 import { planCost, toKrw } from "./cost";
 import type { CapabilityId, Grant, Plan, Tool } from "./schema";
 
@@ -14,8 +14,6 @@ export type PlanFit = { status: FitStatus; checks: FitCheck[] };
 const RANK: Record<FitStatus, number> = { pass: 0, check: 1, fail: 2 };
 export const worst = (statuses: FitStatus[]): FitStatus =>
   statuses.reduce<FitStatus>((a, b) => (RANK[b] > RANK[a] ? b : a), "pass");
-
-const DAYS_PER_MONTH = 30;
 
 function memberCheck(plan: Plan, conditions: Conditions, grants: Grant[]): FitCheck | null {
   const { members } = plan;

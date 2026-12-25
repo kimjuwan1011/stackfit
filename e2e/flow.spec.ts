@@ -278,3 +278,15 @@ test("공유 링크로 바로 연 화면에서 뒤로를 누르면 상위 화면
     await page.close();
   }
 });
+
+test("인원과 기간을 버튼으로 고르면 못 쓰는 무료 요금제를 바로 알려 준다", async ({ page }) => {
+  await page.goto("/builder");
+  const team = page.getByRole("group", { name: "팀 인원 고르기" });
+  await expect(page.getByText("4명이면 Asana 무료(2명까지)는 못 써요.")).toBeVisible();
+  await team.getByRole("button", { name: "20명" }).click();
+  await expect(page.getByRole("textbox", { name: "팀 인원" })).toHaveValue("20");
+  await expect(page.getByText("20명이면 Asana, Trello, Jira, Confluence 무료는 인원이 넘어서 못 써요.")).toBeVisible();
+  await page.getByRole("button", { name: "6개월", exact: true }).click();
+  await expect(page.getByText("Slack 무료는 90일 지난 대화를 볼 수 없어요.")).toBeVisible();
+  await expect(page.getByRole("list", { name: "고른 기능" }).getByRole("listitem")).toHaveCount(5);
+});

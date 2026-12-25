@@ -2,7 +2,11 @@ import { Suspense } from "react";
 import { BuilderForm } from "@/components/builder-form";
 import { RecentList } from "@/components/recent-list";
 import { Skeleton } from "@/components/skeleton";
+import { TOOLS } from "@/lib/data";
 import { pageMetadata } from "@/lib/metadata";
+import { freeLimits } from "@/lib/stack/scale-hints";
+
+const LIMITS = freeLimits(TOOLS);
 
 export const metadata = pageMetadata(
   "/builder",
@@ -18,7 +22,7 @@ export default function BuilderPage() {
         유형을 고르면 자주 쓰는 조건을 채워 드려요. 다른 부분만 고치세요.
       </p>
       <Suspense fallback={<Skeleton label="입력 화면을 불러오는 중" />}>
-        <BuilderForm />
+        <BuilderForm limits={LIMITS} />
       </Suspense>
       <div className="mt-12 max-w-2xl">
         <RecentList />

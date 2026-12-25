@@ -1,5 +1,6 @@
 "use client";
 
+import { Check } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { CapabilityField, ScaleFields, UsageField } from "@/components/condition-fields";
@@ -9,10 +10,11 @@ import { Button } from "@/components/ui/button";
 import { won } from "@/lib/format";
 import { capabilityName } from "@/lib/stack/capabilities";
 import { EMPTY_SELECTION, PRESETS, PROJECT_TYPES } from "@/lib/stack/conditions";
+import { monthsHint, teamHint, type freeLimits } from "@/lib/stack/scale-hints";
 import { toSearch } from "@/lib/stack/share";
 import { useDraft } from "@/lib/use-draft";
 
-export function BuilderForm() {
+export function BuilderForm({ limits }: { limits: ReturnType<typeof freeLimits> }) {
   const requested = useSearchParams().get("type");
   const type = PROJECT_TYPES.find((t) => t === requested) ?? "school";
   const [conditions, setConditions] = useDraft(`builder-${type}`, PRESETS[type].conditions);
@@ -26,7 +28,11 @@ export function BuilderForm() {
           <TypePicker value={conditions.type} onChange={(next) => setConditions(PRESETS[next].conditions)} />
         </div>
         <div className="grid items-start gap-5 sm:grid-cols-3">
-          <ScaleFields conditions={conditions} onChange={update} />
+          <ScaleFields
+            conditions={conditions}
+            onChange={update}
+            hints={{ team: teamHint(limits, conditions), months: monthsHint(limits, conditions) }}
+          />
         </div>
         <div>
           <CapabilityField conditions={conditions} onChange={update} />
@@ -53,9 +59,19 @@ export function BuilderForm() {
           </div>
           <div>
             <dt>기능</dt>
-            <dd>{ready ? conditions.capabilities.map(capabilityName).join(", ") : "없음"}</dd>
+            <dd className="tabular-nums">{ready ? `${conditions.capabilities.length}개` : "없음"}</dd>
           </div>
         </dl>
+        {ready && (
+          <ul aria-label="고른 기능" className="grid grid-cols-2 gap-x-3 gap-y-1.5 pt-0.5 text-sm">
+            {conditions.capabilities.map((id) => (
+              <li key={id} className="flex items-center gap-1.5">
+                <Check className="size-3.5 shrink-0 text-primary" aria-hidden />
+                {capabilityName(id)}
+              </li>
+            ))}
+          </ul>
+        )}
         {ready ? (
           <Button asChild className="mt-4 w-full">
             <Link href={`/result?${toSearch({ conditions, selection: EMPTY_SELECTION })}`}><SubmitLabel /></Link>

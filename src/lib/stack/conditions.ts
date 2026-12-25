@@ -1,6 +1,8 @@
 import { z } from "@/lib/zod";
 import { CAPABILITY_IDS, type CapabilityId } from "./capability-ids";
 
+export const DAYS_PER_MONTH = 30;
+
 export const LIMITS = {
   team: { min: 1, max: 200 },
   months: { min: 1, max: 36 },
