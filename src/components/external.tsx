@@ -22,14 +22,18 @@ export function ExternalLink({
   );
 }
 
+const METHOD_TEXT: Record<Source["method"], string> = {
+  page: "원문 확인",
+  manual: "사람이 원문을 열어 확인",
+  search_index: "검색 결과로만 확인, 원문은 열지 못함",
+};
+
 /** 공식 자료 링크. 원문을 열지 못한 출처는 그 사실을 함께 적는다. */
 export function OfficialSource({ source }: { source: Source }) {
   return (
     <span className="text-xs text-muted">
       <ExternalLink href={source.url}>{source.title}</ExternalLink>{" "}
-      {source.method === "page"
-        ? `${dateKo(source.checkedAt)} 원문 확인`
-        : `${dateKo(source.checkedAt)} 검색 결과로만 확인, 원문은 열지 못함`}
+      {dateKo(source.checkedAt)} {METHOD_TEXT[source.method]}
     </span>
   );
 }

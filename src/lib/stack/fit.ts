@@ -39,7 +39,7 @@ function memberCheck(plan: Plan, conditions: Conditions, grants: Grant[]): FitCh
     return { ...base, status: "check", detail: "공식 원문에서 인원 제한을 확인하지 못했어요." };
   }
   if (team <= members.max) {
-    return { ...base, status: "pass", detail: `${members.max}명까지 쓸 수 있어요. 팀은 ${team}명이에요.` };
+    return { ...base, status: "pass", detail: `${members.max.toLocaleString("ko-KR")}명까지 쓸 수 있어요. 팀은 ${team}명이에요.` };
   }
   if (members.unlimitedIfPublic && conditions.publicRepo) {
     return { ...base, status: "pass", detail: members.detail ?? "공개 저장소면 인원 제한이 없어요." };

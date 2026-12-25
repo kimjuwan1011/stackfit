@@ -29,7 +29,7 @@ export default function ToolsPage() {
           <tbody className="divide-y divide-line">
             {TOOLS.map((tool) => {
               const free = tool.plans.find((p) => !p.price);
-              const opened = tool.sources.some((s) => s.method === "page");
+              const opened = tool.sources.some((s) => s.method !== "search_index");
               return (
                 <tr key={tool.slug} className="block px-4 py-3 md:table-row md:p-0">
                   <th scope="row" className="block font-medium md:table-cell md:px-5 md:py-3">

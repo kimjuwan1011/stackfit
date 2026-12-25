@@ -25,6 +25,7 @@ const rows = "divide-y divide-line border-y border-line [&>div]:grid [&>div]:gap
 
 export default function MethodologyPage() {
   const unopened = TOOLS.filter((t) => t.sources.every((s) => s.method === "search_index"));
+  const manual = TOOLS.filter((t) => t.sources.some((s) => s.method === "manual"));
   return (
     <div className="shell max-w-[800px] py-8 lg:py-12">
       <h1 className="text-[1.625rem] leading-snug sm:text-3xl">검사 기준</h1>
@@ -46,6 +47,8 @@ export default function MethodologyPage() {
             <dt className="text-sm font-medium">공식 조건</dt>
             <dd>
               도구 {TOOLS.length}개의 공식 요금 페이지와 도움말이에요. 원문을 열어 확인하고 주소와 확인일을 남겨요.
+              {manual.length > 0 &&
+                ` 자동 접근이 막힌 ${manual.map((t) => t.name).join(", ")}는 사람이 공식 페이지를 직접 열어 옮겼어요.`}
             </dd>
           </div>
         </dl>

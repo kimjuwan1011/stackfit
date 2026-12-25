@@ -1173,8 +1173,8 @@
         "id": "caps",
         "url": "https://support.discord.com/hc/en-us/articles/33694251638295-Discord-Account-Caps-Server-Caps-and-More",
         "title": "Discord 계정·서버 한도",
-        "checkedAt": "2026-12-24",
-        "method": "search_index"
+        "checkedAt": "2026-12-25",
+        "method": "manual"
       }
     ],
     "plans": [
@@ -1183,8 +1183,8 @@
         "name": "무료",
         "price": null,
         "members": {
-          "kind": "unknown",
-          "max": null,
+          "kind": "max",
+          "max": 25000000,
           "over": "fail",
           "unlimitedIfPublic": false
         },
@@ -1195,12 +1195,21 @@
             "capability": "chat"
           },
           {
-            "capability": "video"
+            "capability": "video",
+            "maxMembers": 25,
+            "note": "영상을 켠 음성 채널은 25명까지예요. 영상 없이 화면만 공유하면 50명까지예요."
           }
         ],
-        "usageCaps": [],
+        "usageCaps": [
+          {
+            "text": "파일은 하나에 10MB까지 올릴 수 있어요.",
+            "total": null,
+            "unit": null,
+            "per": null
+          }
+        ],
         "notes": [
-          "공식 도움말이 자동 접근을 거부해 원문을 열지 못했어요. 가입 전에 직접 확인해야 해요."
+          "대화 보관 기간은 공식 한도 표에 적혀 있지 않아요."
         ],
         "sources": [
           "caps"

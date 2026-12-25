@@ -82,7 +82,8 @@ GenRank.com에서 볼 수 있는 것은 "AI가 무엇을 얼마나 언급하는�
 
 | 항목 | 상태 |
 |---|---|
-| Zoom 무료 조건, Canva 무료 조건, Discord 무료 조건 | 검색 결과로만 봄. 일치·불일치 판정에 쓰지 않음 |
+| Zoom 무료 조건, Canva 무료 조건 | 검색 결과로만 봄. 일치·불일치 판정에 쓰지 않음 |
+| Discord 무료 대화 보관 기간 | 공식 한도 표에 없음. 화면에 그대로 적음 |
 | Figma Professional, Linear Basic의 월 결제 가격 | `null`. 연 결제 가격으로만 계산 |
 | Jira, Confluence의 연 결제 가격 | `null`. 월 결제 가격으로만 계산 |
 | Bitbucket Standard, Penpot Unlimited의 연 결제 가격 | `null`. 월 결제 가격으로만 계산 |

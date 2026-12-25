@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { DATASET, findTool } from "@/lib/data";
 import { checkPlan } from "@/lib/stack/fit";
 import type { CapabilityId, Plan } from "@/lib/stack/schema";
 import { conditions, maxMembers, plan, price, tool } from "./fixtures";
@@ -94,5 +95,14 @@ describe("checkPlan", () => {
     });
     expect(check(p, { team: 1 }).status).toBe("pass");
     expect(check(p, { team: 2 }).status).toBe("check");
+  });
+
+  it("Discord 무료는 메신저로 통과하고, 영상 회의는 25명까지만 통과한다", () => {
+    const discord = findTool("discord")!;
+    const status = (team: number, uses: CapabilityId[]) =>
+      checkPlan(discord, discord.plans[0], conditions({ team }), uses, DATASET.usdToKrw).status;
+    expect(status(200, ["chat"])).toBe("pass");
+    expect(status(25, ["video"])).toBe("pass");
+    expect(status(26, ["video"])).toBe("fail");
   });
 });

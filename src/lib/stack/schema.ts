@@ -22,8 +22,12 @@ const sourceSchema = z.object({
   url: z.url({ protocol: /^https$/ }),
   title: z.string().min(1),
   checkedAt: isoDate,
-  /** page: 공식 페이지 원문을 열어 확인함. search_index: 원문을 열지 못해 검색 결과로만 봄. */
-  method: z.enum(["page", "search_index"]),
+  /**
+   * page: 자동으로 공식 페이지 원문을 열어 확인함.
+   * manual: 자동 접근이 막혀 사람이 공식 페이지를 열어 표를 옮김.
+   * search_index: 원문을 열지 못해 검색 결과로만 봄.
+   */
+  method: z.enum(["page", "manual", "search_index"]),
 });
 export type Source = z.infer<typeof sourceSchema>;
 

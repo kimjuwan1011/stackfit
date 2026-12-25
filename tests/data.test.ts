@@ -47,7 +47,7 @@ describe("데이터 파일", () => {
   it("공식 원문을 열지 못한 조건으로 일치나 불일치를 판정하지 않는다", () => {
     for (const audit of AUDITS) {
       const source = TOOLS.find((t) => t.slug === audit.tool)?.sources.find((s) => s.id === audit.officialSource);
-      if (source?.method === "page") continue;
+      if (source && source.method !== "search_index") continue;
       for (const f of audit.findings) expect(["unverified", "not_mentioned"]).toContain(f.verdict);
     }
   });
