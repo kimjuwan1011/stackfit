@@ -1005,8 +1005,8 @@
         "id": "pricing",
         "url": "https://www.canva.com/pricing/",
         "title": "Canva 요금",
-        "checkedAt": "2026-12-24",
-        "method": "search_index"
+        "checkedAt": "2026-12-25",
+        "method": "manual"
       }
     ],
     "plans": [
@@ -1015,7 +1015,7 @@
         "name": "Free",
         "price": null,
         "members": {
-          "kind": "unknown",
+          "kind": "none_stated",
           "max": null,
           "over": "fail",
           "unlimitedIfPublic": false
@@ -1036,7 +1036,7 @@
           }
         ],
         "notes": [
-          "공식 페이지가 자동 접근을 거부해 원문을 열지 못했어요. 가입 전에 직접 확인해야 해요."
+          "공식 요금표에 “개인”용으로 적혀 있어요."
         ],
         "sources": [
           "pricing"
@@ -1405,8 +1405,8 @@
         "id": "free",
         "url": "https://www.zoom.com/en/products/virtual-meetings/features/free-video-conferencing/",
         "title": "Zoom 무료 화상 회의",
-        "checkedAt": "2026-12-24",
-        "method": "search_index"
+        "checkedAt": "2026-12-25",
+        "method": "page"
       }
     ],
     "plans": [
@@ -1430,9 +1430,7 @@
           }
         ],
         "usageCaps": [],
-        "notes": [
-          "공식 페이지 원문을 열지 못했어요. 가입 전에 직접 확인해야 해요."
-        ],
+        "notes": [],
         "sources": [
           "free"
         ]

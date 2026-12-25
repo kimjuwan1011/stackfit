@@ -14,7 +14,7 @@ export default function ToolsPage() {
     <div className="shell py-8 lg:py-12">
       <h1 className="text-[1.625rem] leading-snug sm:text-3xl">도구 {TOOLS.length}개의 공식 조건</h1>
       <p className="mt-2 max-w-2xl text-muted">
-        공식 요금 페이지와 도움말에서 확인한 무료 조건이에요. 원문을 열지 못한 도구는 따로 표시했어요.
+        공식 요금 페이지와 도움말에서 확인한 무료 조건이에요. 가격과 제한마다 출처와 확인일이 있어요.
       </p>
       <div className="sheet mt-6 overflow-hidden">
         <table className="w-full text-left text-sm">

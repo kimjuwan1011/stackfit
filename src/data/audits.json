@@ -1275,57 +1275,57 @@
     "field": "usage",
     "label": "무료 회의 시간",
     "planScope": "Basic 플랜",
-    "officialFact": "공식 페이지 원문을 열지 못했어요. 검색 결과에는 40분, 100명으로 나와요.",
+    "officialFact": "무료(Basic) 회의는 한 번에 40분까지, 100명까지예요.",
     "officialSource": "free",
-    "checkedAt": "2026-12-24",
+    "checkedAt": "2026-12-25",
     "findings": [
       {
         "modelId": "anthropic/claude-haiku-5.5",
         "measuredAt": "2026-12-19T15:50:59.891+00:00",
-        "verdict": "unverified",
+        "verdict": "match",
         "quote": "무료 플랜은 회의당 40분, 참가자 100명까지로 제한됩니다",
         "claim": "40분, 100명",
-        "explanation": "원문을 확인하기 전이라 판정하지 않았어요."
+        "explanation": "현재 조건과 같아요."
       },
       {
         "modelId": "google/gemini-3.5-flash-lite",
         "measuredAt": "2026-12-19T15:50:57.818+00:00",
-        "verdict": "unverified",
+        "verdict": "match",
         "quote": "Zoom의 무료 버전이 40분 제한인 것에 비해",
         "claim": "40분",
-        "explanation": "원문을 확인하기 전이라 판정하지 않았어요."
+        "explanation": "현재 조건과 같아요."
       },
       {
         "modelId": "openai/gpt-6-luna",
         "measuredAt": "2026-12-19T15:51:00.898+00:00",
-        "verdict": "unverified",
+        "verdict": "match",
         "quote": "무료 회의는 회당 40분 제한",
         "claim": "40분",
-        "explanation": "원문을 확인하기 전이라 판정하지 않았어요."
+        "explanation": "현재 조건과 같아요."
       },
       {
         "modelId": "serpapi/google-ai-overview",
         "measuredAt": "2026-12-19T15:50:55.95+00:00",
-        "verdict": "unverified",
+        "verdict": "mismatch",
         "quote": "3인 이상 40분 / 1:1 무제한(최대 100명)",
-        "claim": "3인 이상 40분, 100명",
-        "explanation": "원문을 확인하기 전이라 판정하지 않았어요."
+        "claim": "1:1은 무제한",
+        "explanation": "3인 이상 40분과 100명은 맞아요. 하지만 공식 페이지는 무료 회의를 모두 40분까지로 적고, 1:1 예외를 두지 않아요."
       },
       {
         "modelId": "serpapi/naver-ai-mode",
         "measuredAt": "2026-12-19T15:51:04.202+00:00",
-        "verdict": "unverified",
+        "verdict": "match",
         "quote": "| 줌 | 40분 | 100명 |",
         "claim": "40분, 100명",
-        "explanation": "원문을 확인하기 전이라 판정하지 않았어요."
+        "explanation": "현재 조건과 같아요."
       },
       {
         "modelId": "serpapi/naver-ai-overview",
         "measuredAt": "2026-12-19T15:50:55.283+00:00",
-        "verdict": "unverified",
+        "verdict": "match",
         "quote": "무료 요금제: 최대 100명, 40분 제한",
         "claim": "40분, 100명",
-        "explanation": "원문을 확인하기 전이라 판정하지 않았어요."
+        "explanation": "현재 조건과 같아요."
       }
     ]
   },

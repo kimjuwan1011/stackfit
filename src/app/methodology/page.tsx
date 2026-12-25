@@ -48,7 +48,7 @@ export default function MethodologyPage() {
             <dd>
               도구 {TOOLS.length}개의 공식 요금 페이지와 도움말이에요. 원문을 열어 확인하고 주소와 확인일을 남겨요.
               {manual.length > 0 &&
-                ` 자동 접근이 막힌 ${manual.map((t) => t.name).join(", ")}는 사람이 공식 페이지를 직접 열어 옮겼어요.`}
+                ` 자동 접근이 막힌 도구(${manual.map((t) => t.name).join(", ")})는 사람이 공식 페이지를 직접 열어 옮겼어요.`}
             </dd>
           </div>
         </dl>
@@ -143,9 +143,11 @@ export default function MethodologyPage() {
 
       <Section title="한계">
         <ul className="list-disc space-y-1.5 pl-5 text-sm">
-          <li>
-            {unopened.map((t) => t.name).join(", ")}: 공식 원문을 열지 못했어요. 그래서 항상 &ldquo;확인 필요&rdquo;로 나와요.
-          </li>
+          {unopened.length > 0 && (
+            <li>
+              {unopened.map((t) => t.name).join(", ")}: 공식 원문을 열지 못했어요. 그래서 항상 &ldquo;확인 필요&rdquo;로 나와요.
+            </li>
+          )}
           <li>웹 배포는 AI에게 물은 질문이 없어 언급 수가 없어요.</li>
           <li>도구끼리 실제로 연동되는지는 확인하지 않았어요. 필요한 기능을 채우는지만 봐요.</li>
           <li>검사 기록 {AUDITS.length}건은 조건이 분명한 문장을 골라 만든 것이라 AI의 정확도 순위가 아니에요.</li>
