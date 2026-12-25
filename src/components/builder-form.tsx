@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useState } from "react";
 import { CapabilityField, ScaleFields, UsageField } from "@/components/condition-fields";
 import { SubmitLabel } from "@/components/submit-label";
 import { TypePicker } from "@/components/type-picker";
@@ -11,12 +10,12 @@ import { won } from "@/lib/format";
 import { capabilityName } from "@/lib/stack/capabilities";
 import { EMPTY_SELECTION, PRESETS, PROJECT_TYPES } from "@/lib/stack/conditions";
 import { toSearch } from "@/lib/stack/share";
+import { useDraft } from "@/lib/use-draft";
 
 export function BuilderForm() {
   const requested = useSearchParams().get("type");
-  const [conditions, setConditions] = useState(
-    () => PRESETS[PROJECT_TYPES.find((t) => t === requested) ?? "school"].conditions,
-  );
+  const type = PROJECT_TYPES.find((t) => t === requested) ?? "school";
+  const [conditions, setConditions] = useDraft(`builder-${type}`, PRESETS[type].conditions);
   const update = (patch: Partial<typeof conditions>) => setConditions({ ...conditions, ...patch });
   const ready = conditions.capabilities.length > 0;
 
@@ -24,7 +23,7 @@ export function BuilderForm() {
     <div className="grid items-start gap-8 lg:grid-cols-[1fr_300px]">
       <div className="divide-y divide-line [&>*]:py-6 [&>:first-child]:pt-0">
         <div>
-          <TypePicker value={conditions.type} onChange={(type) => setConditions(PRESETS[type].conditions)} />
+          <TypePicker value={conditions.type} onChange={(next) => setConditions(PRESETS[next].conditions)} />
         </div>
         <div className="grid items-start gap-5 sm:grid-cols-3">
           <ScaleFields conditions={conditions} onChange={update} />

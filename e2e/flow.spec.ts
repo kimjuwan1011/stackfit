@@ -246,3 +246,35 @@ test("검사 기록에서 원문과 공식 자료를 확인하고 조합으로 �
   await page.getByRole("link", { name: "Asana 넣고 조합 검사하기" }).click();
   await expect(page.getByRole("heading", { name: "Asana는 이 조건에 안 맞아요" })).toBeVisible();
 });
+
+test("뒤로를 누르면 고르던 조건이 그대로 남아 있다", async ({ page }) => {
+  const back = page.getByRole("link", { name: "뒤로", exact: true });
+  await page.goto("/");
+  await expect(back).toHaveCount(0);
+
+  await page.goto("/builder");
+  const team = page.getByRole("textbox", { name: "팀 인원" });
+  await team.fill("7");
+  await page.getByRole("link", { name: "조합 검사하기" }).click();
+  await expect(page).toHaveURL(/\/result\?.*team=7/);
+  await page.getByRole("button", { name: "팀 인원 늘리기" }).click();
+  await expect(page).toHaveURL(/team=8/);
+  await back.click();
+  await expect(page).toHaveURL(/\/builder$/);
+  await expect(team).toHaveValue("7");
+});
+
+test("공유 링크로 바로 연 화면에서 뒤로를 누르면 상위 화면으로 간다", async ({ context }) => {
+  for (const [from, to] of [
+    [SCHOOL, /\/builder$/],
+    ["/tools/discord", /\/tools$/],
+    ["/audit/zoom-free-limit", /\/audit$/],
+    ["/methodology", /\/$/],
+  ] as const) {
+    const page = await context.newPage();
+    await page.goto(from);
+    await page.getByRole("link", { name: "뒤로", exact: true }).click();
+    await expect(page).toHaveURL(to);
+    await page.close();
+  }
+});

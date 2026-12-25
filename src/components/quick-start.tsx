@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
 import { ScaleFields } from "@/components/condition-fields";
 import { SubmitLabel } from "@/components/submit-label";
 import { TypePicker } from "@/components/type-picker";
@@ -9,9 +8,10 @@ import { Button } from "@/components/ui/button";
 import { capabilityName } from "@/lib/stack/capabilities";
 import { EMPTY_SELECTION, PRESETS } from "@/lib/stack/conditions";
 import { toSearch } from "@/lib/stack/share";
+import { useDraft } from "@/lib/use-draft";
 
 export function QuickStart() {
-  const [conditions, setConditions] = useState(PRESETS.school.conditions);
+  const [conditions, setConditions] = useDraft("home", PRESETS.school.conditions);
   const href = `/result?${toSearch({ conditions, selection: EMPTY_SELECTION })}`;
 
   return (

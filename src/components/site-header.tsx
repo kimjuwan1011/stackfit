@@ -1,8 +1,8 @@
 "use client";
 
-import { Menu, X } from "lucide-react";
+import { ArrowLeft, Menu, X } from "lucide-react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 import { cn } from "@/lib/cn";
 
@@ -13,10 +13,13 @@ const NAV = [
   { href: "/methodology", label: "검사 기준", match: ["/methodology"] },
 ];
 
+const isUnder = (pathname: string, match: string[]) =>
+  match.some((m) => pathname === m || pathname.startsWith(`${m}/`));
+
 export function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const isCurrent = (match: string[]) => match.some((m) => pathname === m || pathname.startsWith(`${m}/`));
+  const isCurrent = (match: string[]) => isUnder(pathname, match);
 
   return (
     <header
@@ -24,10 +27,13 @@ export function SiteHeader() {
       onKeyDown={(e) => e.key === "Escape" && setOpen(false)}
     >
       <div className="shell flex h-14 items-center justify-between gap-6">
-        <Link href="/" className="flex items-center gap-2 font-bold tracking-tight" onClick={() => setOpen(false)}>
-          <Logo />
-          STACKFIT
-        </Link>
+        <div className="flex items-center gap-3">
+          {pathname !== "/" && <BackLink pathname={pathname} onNavigate={() => setOpen(false)} />}
+          <Link href="/" className="flex items-center gap-2 font-bold tracking-tight" onClick={() => setOpen(false)}>
+            <Logo />
+            STACKFIT
+          </Link>
+        </div>
         <nav aria-label="주 메뉴" className="hidden h-full gap-1 md:flex">
           {NAV.map((item) => (
             <Link
@@ -71,6 +77,40 @@ export function SiteHeader() {
         </ul>
       </nav>
     </header>
+  );
+}
+
+/** 이 탭에서 처음 연 화면 */
+const entry = typeof window === "undefined" ? null : window.location.pathname;
+
+/** canGoBack은 앞 화면이 이 사이트일 때만 true다. 이 기능이 없는 브라우저에서는 처음 연 화면을 벗어났는지로 본다. */
+function cameFromInside(pathname: string) {
+  const { navigation } = window as Window & { navigation?: { canGoBack: boolean } };
+  return navigation?.canGoBack ?? pathname !== entry;
+}
+
+/**
+ * 사이트 안에서 온 길이 있으면 그 화면으로 돌아간다. 공유 링크로 바로 들어왔으면 돌아갈 곳이 없거나
+ * 다른 사이트로 나가 버리므로 상위 화면으로 보낸다.
+ */
+function BackLink({ pathname, onNavigate }: { pathname: string; onNavigate: () => void }) {
+  const router = useRouter();
+  const section = NAV.find((item) => isUnder(pathname, item.match));
+  const parent = section && section.href !== pathname ? section.href : "/";
+  return (
+    <Link
+      href={parent}
+      onClick={(e) => {
+        onNavigate();
+        if (e.metaKey || e.ctrlKey || e.shiftKey || !cameFromInside(pathname)) return;
+        e.preventDefault();
+        router.back();
+      }}
+      className="-ml-2 flex h-11 min-w-11 items-center justify-center gap-1 px-2 text-sm text-muted hover:text-primary"
+    >
+      <ArrowLeft className="size-5 md:size-4" aria-hidden />
+      <span className="sr-only md:not-sr-only">뒤로</span>
+    </Link>
   );
 }
 
