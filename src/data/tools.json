@@ -1055,6 +1055,81 @@
     ]
   },
   {
+    "slug": "gamma",
+    "name": "Gamma",
+    "nameKo": "감마",
+    "summary": "내용을 적으면 AI가 발표 자료 초안을 만들어 주는 도구.",
+    "website": "https://gamma.app",
+    "genrank": [
+      {
+        "id": "9234e8cb-993b-4dbf-a9b5-a073d8dcb4d8",
+        "slug": "gamma-ai-감마",
+        "name": "Gamma AI (감마)"
+      }
+    ],
+    "sources": [
+      {
+        "id": "credits",
+        "url": "https://help.gamma.app/en/articles/7834324-how-do-credits-work-in-gamma",
+        "title": "Gamma 크레딧 안내",
+        "checkedAt": "2026-12-26",
+        "method": "page"
+      },
+      {
+        "id": "sharing",
+        "url": "https://help.gamma.app/en/articles/11047226-how-do-collaboration-and-sharing-settings-work-in-gamma",
+        "title": "Gamma 공유와 협업 안내",
+        "checkedAt": "2026-12-26",
+        "method": "page"
+      },
+      {
+        "id": "plans",
+        "url": "https://help.gamma.app/en/articles/8077107-how-can-i-upgrade-my-gamma-subscription",
+        "title": "Gamma 요금제별 기능",
+        "checkedAt": "2026-12-26",
+        "method": "page"
+      }
+    ],
+    "plans": [
+      {
+        "id": "free",
+        "name": "Free",
+        "price": null,
+        "members": {
+          "kind": "none_stated",
+          "max": null,
+          "over": "fail",
+          "unlimitedIfPublic": false
+        },
+        "nonCommercialOnly": false,
+        "historyDays": null,
+        "grants": [
+          {
+            "capability": "slides"
+          }
+        ],
+        "usageCaps": [
+          {
+            "text": "AI 크레딧은 가입할 때 400개를 받고, 다 쓰면 다시 채워지지 않아요. 직접 고치는 건 크레딧 없이도 돼요.",
+            "total": 400,
+            "unit": "크레딧",
+            "per": "lifetime"
+          }
+        ],
+        "notes": [
+          "AI로 한 번에 만들 수 있는 슬라이드는 10장까지예요.",
+          "공유하거나 내보낸 자료에 “Made with Gamma” 표시가 붙어요.",
+          "유료 요금은 공식 요금 페이지를 열지 못해 넣지 않았어요."
+        ],
+        "sources": [
+          "credits",
+          "sharing",
+          "plans"
+        ]
+      }
+    ]
+  },
+  {
     "slug": "slack",
     "name": "Slack",
     "nameKo": "슬랙",

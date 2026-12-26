@@ -1,7 +1,7 @@
 {
  "weekStart": "2026-12-20",
  "methodologyVersion": "7.2",
- "fetchedAt": "2026-12-24T12:59:09.441Z",
+ "fetchedAt": "2026-12-26T12:07:52.601Z",
  "models": [
   {
    "id": "anthropic/claude-haiku-5.5",
@@ -1118,6 +1118,32 @@
      {
       "modelId": "serpapi/naver-ai-overview",
       "order": 2
+     }
+    ],
+    "gamma": [
+     {
+      "modelId": "anthropic/claude-haiku-5.5",
+      "order": 4
+     },
+     {
+      "modelId": "google/gemini-3.5-flash-lite",
+      "order": 1
+     },
+     {
+      "modelId": "openai/gpt-6-luna",
+      "order": 1
+     },
+     {
+      "modelId": "serpapi/google-ai-overview",
+      "order": 1
+     },
+     {
+      "modelId": "serpapi/naver-ai-mode",
+      "order": 1
+     },
+     {
+      "modelId": "serpapi/naver-ai-overview",
+      "order": 1
      }
     ]
    }
