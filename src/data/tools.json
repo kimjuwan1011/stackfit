@@ -519,7 +519,7 @@
         "id": "pricing",
         "url": "https://linear.app/pricing",
         "title": "Linear 요금",
-        "checkedAt": "2026-12-24",
+        "checkedAt": "2026-12-26",
         "method": "page"
       },
       {
@@ -571,7 +571,7 @@
         "price": {
           "unit": "seat",
           "currency": "USD",
-          "monthly": null,
+          "monthly": 12,
           "annualPerMonth": 10,
           "annualOnly": false,
           "seatRule": "members",
@@ -592,9 +592,7 @@
           }
         ],
         "usageCaps": [],
-        "notes": [
-          "월 결제도 가능하지만 월 결제 가격은 확인하지 못했어요."
-        ],
+        "notes": [],
         "sources": [
           "pricing",
           "billing"
@@ -808,7 +806,7 @@
         "id": "pricing",
         "url": "https://www.figma.com/pricing/",
         "title": "Figma 요금",
-        "checkedAt": "2026-12-24",
+        "checkedAt": "2026-12-26",
         "method": "page"
       },
       {
@@ -871,7 +869,7 @@
         "price": {
           "unit": "seat",
           "currency": "USD",
-          "monthly": null,
+          "monthly": 20,
           "annualPerMonth": 16,
           "annualOnly": false,
           "seatRule": "members",
@@ -896,7 +894,6 @@
         ],
         "usageCaps": [],
         "notes": [
-          "월 $16는 연 결제 기준이에요. 월 결제 가격은 확인하지 못했어요.",
           "보기와 댓글만 쓰는 사람은 좌석이 필요 없어요. 여기서는 전원이 편집한다고 보고 계산해요."
         ],
         "sources": [
@@ -1147,7 +1144,7 @@
         "price": {
           "unit": "seat",
           "currency": "USD",
-          "monthly": null,
+          "monthly": 13,
           "annualPerMonth": 10,
           "annualOnly": false,
           "seatRule": "members",
@@ -1176,7 +1173,6 @@
           }
         ],
         "notes": [
-          "월 결제도 가능하지만 월 결제 가격은 확인하지 못했어요.",
           "AI로 한 번에 만들 수 있는 슬라이드는 100장까지예요.",
           "“Made with Gamma” 표시가 없어져요."
         ],

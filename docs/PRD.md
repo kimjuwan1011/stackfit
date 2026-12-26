@@ -86,7 +86,6 @@ GenRank.com에서 볼 수 있는 것은 "AI가 무엇을 얼마나 언급하는�
 | Gamma 무료 인원 제한 | 공식 요금표와 도움말에 숫자가 없음. 2명 이상이면 "확인 필요" |
 | Zoom 무료 1:1 회의가 예전에 무제한이었는지 | 공식 도움말을 열지 못함. "과거 정책"이 아니라 "불일치"로 둠 |
 | Discord 무료 대화 보관 기간 | 공식 한도 표에 없음. 화면에 그대로 적음 |
-| Figma Professional, Linear Basic, Gamma Plus의 월 결제 가격 | `null`. 연 결제 가격으로만 계산 |
 | Jira, Confluence의 연 결제 가격 | `null`. 월 결제 가격으로만 계산 |
 | Bitbucket Standard, Penpot Unlimited의 연 결제 가격 | `null`. 월 결제 가격으로만 계산 |
 | GitHub Team 가격 | 넣지 않음 |
