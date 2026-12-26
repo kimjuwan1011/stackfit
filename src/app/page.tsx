@@ -7,16 +7,14 @@ import { VerdictMark } from "@/components/mark";
 import { QuickStart } from "@/components/quick-start";
 import { ReadyGate } from "@/components/ready-gate";
 import { RecentList } from "@/components/recent-list";
-import { ImpactPanel } from "@/components/result/impact-panel";
+import { TeamGrowthSimulator } from "@/components/team-growth";
 import { Button } from "@/components/ui/button";
 import { AUDITS, CAPABILITIES, DATASET, findTool, modelName, SNAPSHOT, TOOLS } from "@/lib/data";
 import { genrankQuestion } from "@/lib/links";
 import { pageMetadata } from "@/lib/metadata";
 import { SITE_URL } from "@/lib/site";
-import { PRESETS, type Selection } from "@/lib/stack/conditions";
-import { stackImpact } from "@/lib/stack/impact";
-import { optimize } from "@/lib/stack/optimize";
-import { toSearch } from "@/lib/stack/share";
+import { PRESETS } from "@/lib/stack/conditions";
+import { teamGrowth } from "@/lib/stack/team-growth";
 
 const DESCRIPTION =
   "AI가 말한 무료 인원과 요금을 공식 자료와 대조하고, 팀 인원, 예산, 기간에 맞는 협업 도구 조합을 짜 줘요. 로그인 없이 바로 쓸 수 있어요.";
@@ -26,14 +24,12 @@ export const metadata = {
   title: { absolute: "STACKFIT | AI가 추천한 도구, 우리 팀도 쓸 수 있을까" },
 };
 
+const GROWTH = teamGrowth(CAPABILITIES.find((c) => c.id === "project")!, PRESETS.school.conditions, 12, DATASET, SNAPSHOT);
+
 export default function Home() {
   const specimen = AUDITS.find((a) => a.id === "asana-free-members-budget")!;
   const question = SNAPSHOT.questions.find((q) => q.slug === specimen.questionSlug)!;
   const source = findTool(specimen.tool)!.sources.find((s) => s.id === specimen.officialSource)!;
-
-  const { conditions } = PRESETS.school;
-  const selection: Selection = { strategy: "cost", pins: { project: "asana" }, excluded: [] };
-  const impact = stackImpact("asana", optimize(conditions, selection, DATASET), conditions, selection, DATASET)!;
 
   const wrong = AUDITS.filter((a) => a.findings.some((f) => f.verdict === "mismatch" || f.verdict === "outdated")).sort(bySeverity);
   // 메인에는 도구마다 하나씩만 보여 주고, 나머지는 검사 기록에서 보게 한다.
@@ -95,22 +91,18 @@ export default function Home() {
 
       <RecentList />
 
-      <section aria-labelledby="impact-title" className="mt-14">
-        <h2 id="impact-title" className="text-xl">
-          4명이 0원으로 시작하는데 Asana를 골랐다면
+      <section aria-labelledby="growth-title" className="mt-14">
+        <h2 id="growth-title" className="text-xl">
+          팀원이 한 명씩 늘면, AI가 먼저 말한 도구는 어떻게 될까요?
         </h2>
         <p className="mt-1 mb-4 max-w-2xl text-sm text-muted">
-          &ldquo;소규모 팀에 맞는 프로젝트 관리 도구&rdquo;를 물으면 AI 6개가 모두 Asana를 언급해요. 학교 팀 프로젝트 3개월 조건에
-          넣어 보면 이렇게 돼요.
+          학교 팀 프로젝트 3개월, 0원 조건으로 프로젝트 관리 도구를 검사했어요. 팀원을 추가해 보세요.
         </p>
-        <ImpactPanel
-          impact={impact}
-          action={
-            <Button asChild size="sm">
-              <Link href={`/result?${toSearch({ conditions, selection })}`}>이 상황에서 직접 바꿔 보기</Link>
-            </Button>
-          }
-        />
+        <ReadyGate>
+          <TeamGrowthSimulator growth={GROWTH} />
+        </ReadyGate>
+        <p className="mt-2 text-xs text-muted">AI가 말한 순서는 GenRank 자료이고, 쓸 수 있는지는 STACKFIT이 공식 조건으로 계산했어요.</p>
+        <GenRankSource />
       </section>
 
       <section aria-labelledby="wrong-title" className="mt-14">

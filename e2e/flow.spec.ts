@@ -290,3 +290,18 @@ test("인원과 기간을 버튼으로 고르면 못 쓰는 무료 요금제를 
   await expect(page.getByText("Slack 무료는 90일 지난 대화를 볼 수 없어요.")).toBeVisible();
   await expect(page.getByRole("list", { name: "고른 기능" }).getByRole("listitem")).toHaveCount(5);
 });
+
+test("메인에서 팀원을 추가하면 무료 한도를 넘은 도구가 빠지고 다른 도구가 들어온다", async ({ page }) => {
+  await page.goto("/");
+  const sim = page.getByRole("region", { name: "팀원이 한 명씩 늘면" });
+  const asana = sim.getByRole("listitem").filter({ hasText: "Asana" });
+  await expect(asana).toContainText("통과");
+  await sim.getByRole("button", { name: "팀원 추가" }).click();
+  await expect(asana).toContainText("불충족");
+  await expect(sim.getByText("3명부터 Asana 대신 들어가요.")).toBeVisible();
+  await sim.getByRole("radio", { name: "11명" }).check();
+  await expect(sim.getByText("11명부터 Trello 대신 들어가요.")).toBeVisible();
+  await sim.getByRole("link", { name: "11명 조합 전체 보기" }).click();
+  await expect(page).toHaveURL(/\/result\?.*team=11/);
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+});
