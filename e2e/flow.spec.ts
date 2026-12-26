@@ -305,3 +305,19 @@ test("메인에서 팀원을 추가하면 무료 한도를 넘은 도구가 빠�
   await expect(page).toHaveURL(/\/result\?.*team=11/);
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 });
+
+test("시뮬레이터 조건을 바꾸면 우리 팀 조건으로 다시 검사하고 맨 위 조건도 같이 바뀐다", async ({ page }) => {
+  await page.goto("/");
+  const sim = page.getByRole("region", { name: "팀원이 한 명씩 늘면" });
+  await sim.getByRole("textbox", { name: "전체 예산" }).fill("500000");
+  await sim.getByRole("radio", { name: "4명" }).check();
+  const asana = sim.getByRole("listitem").filter({ hasText: "Asana" });
+  await expect(asana).toContainText("Starter 요금제, 3개월 216,709원");
+  await expect(asana).toContainText("통과");
+  await sim.getByRole("combobox", { name: "프로젝트 유형" }).selectOption("디자인 협업");
+  await expect(page.getByRole("radio", { name: /^디자인 협업/ })).toBeChecked();
+  await sim.getByRole("combobox", { name: "볼 기능" }).selectOption("UI 디자인");
+  await expect(sim.getByRole("listitem").filter({ hasText: "Figma" })).toBeVisible();
+  await sim.getByRole("link", { name: "4명 조합 전체 보기" }).click();
+  await expect(page).toHaveURL(/type=design&team=4&budget=200000/);
+});

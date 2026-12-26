@@ -122,7 +122,18 @@ const BUDGET_CHOICES = [0, 100_000, 500_000, 1_000_000];
 const perMonth = (n: number) => won(n < 10_000 ? Math.round(n) : Math.round(n / 1_000) * 1_000);
 const shortWon = (n: number) => (n === 0 ? "0원" : `${n / 10_000}만원`);
 
-export function BudgetField({ value, months, onChange }: { value: number; months: number; onChange: (n: number) => void }) {
+export function BudgetField({
+  value,
+  months,
+  compact,
+  onChange,
+}: {
+  value: number;
+  months: number;
+  /** 다른 입력과 한 줄에 놓을 때 고르기 버튼과 설명을 뺀다. */
+  compact?: boolean;
+  onChange: (n: number) => void;
+}) {
   const id = useId();
   const input = useRef<HTMLInputElement>(null);
   const field = useNumberDraft(value, LIMITS.budget, onChange);
@@ -147,45 +158,49 @@ export function BudgetField({ value, months, onChange }: { value: number; months
           onChange={(e) => field.onChange(e.target.value)}
           onBlur={field.onBlur}
           aria-invalid={field.invalid}
-          aria-describedby={`${id}-hint`}
+          aria-describedby={!compact || field.invalid ? `${id}-hint` : undefined}
           className="min-w-0 flex-1 bg-transparent text-right font-semibold tabular-nums outline-none"
         />
         <span className="text-sm text-muted">원</span>
       </div>
-      <div className="mt-1.5 grid grid-cols-3 gap-1" role="group" aria-label="예산 고르기">
-        {BUDGET_CHOICES.map((choice) => (
+      {!compact && (
+        <div className="mt-1.5 grid grid-cols-3 gap-1" role="group" aria-label="예산 고르기">
+          {BUDGET_CHOICES.map((choice) => (
+            <button
+              key={choice}
+              type="button"
+              aria-pressed={value === choice}
+              onClick={() => {
+                field.reset();
+                onChange(choice);
+              }}
+              className={choiceButton}
+            >
+              {shortWon(choice)}
+            </button>
+          ))}
           <button
-            key={choice}
             type="button"
-            aria-pressed={value === choice}
+            aria-pressed={!BUDGET_CHOICES.includes(value)}
             onClick={() => {
-              field.reset();
-              onChange(choice);
+              input.current?.focus();
+              input.current?.select();
             }}
-            className={choiceButton}
+            className={cn(choiceButton, "col-span-2")}
           >
-            {shortWon(choice)}
+            직접 입력
           </button>
-        ))}
-        <button
-          type="button"
-          aria-pressed={!BUDGET_CHOICES.includes(value)}
-          onClick={() => {
-            input.current?.focus();
-            input.current?.select();
-          }}
-          className={cn(choiceButton, "col-span-2")}
-        >
-          직접 입력
-        </button>
-      </div>
-      <p id={`${id}-hint`} className={cn("mt-1.5 text-xs text-muted", field.invalid && "text-fail")}>
-        {field.invalid
-          ? "0원부터 1억 원 사이로 입력하세요."
-          : value === 0
-            ? "월 예산이 아니라 프로젝트가 끝날 때까지 쓰는 돈이에요."
-            : `${months}개월 동안 쓰는 돈이에요. 한 달에 약 ${perMonth(value / months)}이에요.`}
-      </p>
+        </div>
+      )}
+      {(!compact || field.invalid) && (
+        <p id={`${id}-hint`} className={cn("mt-1.5 text-xs text-muted", field.invalid && "text-fail")}>
+          {field.invalid
+            ? "0원부터 1억 원 사이로 입력하세요."
+            : value === 0
+              ? "월 예산이 아니라 프로젝트가 끝날 때까지 쓰는 돈이에요."
+              : `${months}개월 동안 쓰는 돈이에요. 한 달에 약 ${perMonth(value / months)}이에요.`}
+        </p>
+      )}
     </div>
   );
 }

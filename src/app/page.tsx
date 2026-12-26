@@ -24,7 +24,9 @@ export const metadata = {
   title: { absolute: "STACKFIT | AI가 추천한 도구, 우리 팀도 쓸 수 있을까" },
 };
 
-const GROWTH = teamGrowth(CAPABILITIES.find((c) => c.id === "project")!, PRESETS.school.conditions, 12, DATASET, SNAPSHOT);
+const GROWTH = CAPABILITIES.map((c) => ({ id: c.id, growth: teamGrowth(c, PRESETS.school.conditions, DATASET, SNAPSHOT) })).filter(
+  ({ growth }) => growth.tools.length > 0,
+);
 
 export default function Home() {
   const specimen = AUDITS.find((a) => a.id === "asana-free-members-budget")!;
@@ -96,10 +98,10 @@ export default function Home() {
           팀원이 한 명씩 늘면, AI가 먼저 말한 도구는 어떻게 될까요?
         </h2>
         <p className="mt-1 mb-4 max-w-2xl text-sm text-muted">
-          학교 팀 프로젝트 3개월, 0원 조건으로 프로젝트 관리 도구를 검사했어요. 팀원을 추가해 보세요.
+          우리 팀 조건을 고르고 팀원을 추가해 보세요. 유형, 기간, 예산은 맨 위에서 고른 조건과 함께 바뀌어요.
         </p>
         <ReadyGate>
-          <TeamGrowthSimulator growth={GROWTH} />
+          <TeamGrowthSimulator initial={GROWTH.find(({ id }) => id === "project")!.growth} viewable={GROWTH.map(({ id }) => id)} />
         </ReadyGate>
         <p className="mt-2 text-xs text-muted">AI가 말한 순서는 GenRank 자료이고, 쓸 수 있는지는 STACKFIT이 공식 조건으로 계산했어요.</p>
         <GenRankSource />
