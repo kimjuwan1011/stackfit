@@ -140,6 +140,13 @@
         "title": "Asana Personal 플랜 안내",
         "checkedAt": "2026-12-24",
         "method": "page"
+      },
+      {
+        "id": "seats",
+        "url": "https://help.asana.com/s/article/asana-subscriptions-and-pricing?language=en_US",
+        "title": "Asana 구독과 좌석 수 안내",
+        "checkedAt": "2026-12-26",
+        "method": "page"
       }
     ],
     "plans": [
@@ -180,7 +187,8 @@
           "annualPerMonth": 10.99,
           "annualOnly": false,
           "seatRule": "members",
-          "minSeats": 1,
+          "minSeats": 2,
+          "seatSizes": [2, 3, 4, 5, 10, 15, 20, 25, 30, 40, 50, 60, 70, 80, 90, 100, 125, 150, 175, 200],
           "monthlyCap": null
         },
         "members": {
@@ -198,10 +206,12 @@
         ],
         "usageCaps": [],
         "notes": [
-          "타임라인·간트 보기와 자동화가 포함돼요."
+          "타임라인·간트 보기와 자동화가 포함돼요.",
+          "좌석은 2~5개, 그다음은 30개까지 5개 단위로 팔아요. 6명이면 10명 요금을 내요."
         ],
         "sources": [
-          "pricing"
+          "pricing",
+          "seats"
         ]
       }
     ]

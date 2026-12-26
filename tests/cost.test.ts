@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { findTool, TOOLS } from "@/lib/data";
+import { LIMITS } from "@/lib/stack/conditions";
 import { planCost } from "@/lib/stack/cost";
 import { plan, price } from "./fixtures";
 
@@ -57,6 +59,21 @@ describe("planCost", () => {
 
   it("최소 좌석보다 적은 팀도 최소 좌석만큼 낸다", () => {
     expect(cost({ monthly: 3.65, minSeats: 5 }, 2, 1)).toMatchObject({ usd: 18.25, seats: 5 });
+  });
+
+  it("묶음으로만 파는 좌석은 인원을 담을 수 있는 가장 작은 묶음으로 계산한다", () => {
+    const starter = findTool("asana")!.plans.find((p) => p.id === "starter")!;
+    const seats = (team: number) => planCost(starter, { team, months: 3 }).seats;
+    expect([1, 2, 4, 5, 6, 10, 11, 30, 31, 100, 101, 200].map(seats)).toEqual([2, 2, 4, 5, 10, 10, 15, 30, 40, 100, 125, 200]);
+    expect(planCost(starter, { team: 6, months: 3 }).usd).toBe(404.7);
+  });
+
+  it("좌석 묶음은 고를 수 있는 가장 많은 인원까지 적혀 있다", () => {
+    for (const { price } of TOOLS.flatMap((t) => t.plans)) {
+      if (!price?.seatSizes) continue;
+      expect(price.seatSizes).toEqual([...price.seatSizes].sort((a, b) => a - b));
+      expect(price.seatSizes.at(-1)).toBeGreaterThanOrEqual(LIMITS.team.max);
+    }
   });
 
   it("월 상한이 있으면 상한까지만 낸다", () => {

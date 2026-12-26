@@ -24,7 +24,7 @@ export function planCost(plan: Plan, conditions: Pick<Conditions, "team" | "mont
   const seats =
     price.unit === "workspace" || price.seatRule === "one"
       ? 1
-      : Math.max(conditions.team, price.minSeats);
+      : (price.seatSizes?.find((size) => size >= conditions.team) ?? Math.max(conditions.team, price.minSeats));
   const perMonth = (unitPrice: number) =>
     price.monthlyCap === null
       ? unitPrice * seats

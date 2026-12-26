@@ -42,6 +42,8 @@ const priceSchema = z
     annualOnly: z.boolean(),
     seatRule: z.enum(["members", "one"]),
     minSeats: z.number().int().positive(),
+    /** 정해진 묶음으로만 좌석을 팔 때, 살 수 있는 좌석 수를 작은 것부터 적는다. */
+    seatSizes: z.array(z.number().int().positive()).optional(),
     monthlyCap: z.number().positive().nullable(),
   })
   .refine((p) => p.monthly !== null || p.annualPerMonth !== null, "가격이 하나는 있어야 한다");

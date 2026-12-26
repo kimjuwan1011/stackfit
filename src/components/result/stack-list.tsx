@@ -19,7 +19,8 @@ export function costBreakdown({ cost, plan }: StackItem, conditions: Conditions)
   if (!plan.price || cost.cycle === "free") return "무료 요금제";
   const perMonth = cost.cycle === "monthly" ? plan.price.monthly! : plan.price.annualPerMonth!;
   const months = conditions.months + cost.extraMonths;
-  const seats = plan.price.unit === "seat" ? ` × 좌석 ${cost.seats}개` : "";
+  const bundle = cost.seats > conditions.team ? `(${conditions.team}명도 ${cost.seats}개부터 사요)` : "";
+  const seats = plan.price.unit === "seat" ? ` × 좌석 ${cost.seats}개${bundle}` : "";
   const capped = plan.price.monthlyCap !== null && perMonth * cost.seats > plan.price.monthlyCap;
   return `${cost.cycle === "monthly" ? "월 결제" : "연 결제"} ${usd(perMonth)}${seats} × ${months}개월${
     capped ? ` (월 ${usd(plan.price.monthlyCap!)} 상한)` : ""
