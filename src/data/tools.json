@@ -1069,6 +1069,20 @@
     ],
     "sources": [
       {
+        "id": "pricing",
+        "url": "https://gamma.app/pricing",
+        "title": "Gamma 요금",
+        "checkedAt": "2026-12-26",
+        "method": "manual"
+      },
+      {
+        "id": "billing",
+        "url": "https://help.gamma.app/en/articles/11048258-what-does-per-member-billing-mean-in-gamma",
+        "title": "Gamma 인원별 요금 안내",
+        "checkedAt": "2026-12-26",
+        "method": "page"
+      },
+      {
         "id": "credits",
         "url": "https://help.gamma.app/en/articles/7834324-how-do-credits-work-in-gamma",
         "title": "Gamma 크레딧 안내",
@@ -1118,12 +1132,58 @@
         ],
         "notes": [
           "AI로 한 번에 만들 수 있는 슬라이드는 10장까지예요.",
-          "공유하거나 내보낸 자료에 “Made with Gamma” 표시가 붙어요.",
-          "유료 요금은 공식 요금 페이지를 열지 못해 넣지 않았어요."
+          "공유하거나 내보낸 자료에 “Made with Gamma” 표시가 붙어요."
         ],
         "sources": [
+          "pricing",
           "credits",
           "sharing",
+          "plans"
+        ]
+      },
+      {
+        "id": "plus",
+        "name": "Plus",
+        "price": {
+          "unit": "seat",
+          "currency": "USD",
+          "monthly": null,
+          "annualPerMonth": 10,
+          "annualOnly": false,
+          "seatRule": "members",
+          "minSeats": 1,
+          "monthlyCap": null
+        },
+        "members": {
+          "kind": "max",
+          "max": 1000,
+          "over": "fail",
+          "unlimitedIfPublic": false
+        },
+        "nonCommercialOnly": false,
+        "historyDays": null,
+        "grants": [
+          {
+            "capability": "slides"
+          }
+        ],
+        "usageCaps": [
+          {
+            "text": "AI 크레딧은 한 사람에 한 달 1,500개예요.",
+            "total": 1500,
+            "unit": "크레딧",
+            "per": "month"
+          }
+        ],
+        "notes": [
+          "월 결제도 가능하지만 월 결제 가격은 확인하지 못했어요.",
+          "AI로 한 번에 만들 수 있는 슬라이드는 100장까지예요.",
+          "“Made with Gamma” 표시가 없어져요."
+        ],
+        "sources": [
+          "pricing",
+          "billing",
+          "credits",
           "plans"
         ]
       }

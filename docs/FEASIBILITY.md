@@ -47,7 +47,7 @@
 
 ## 공식 데이터셋
 
-실제 구조는 `src/lib/stack/schema.ts`, 값은 `src/data/tools.json`에 있다. 도구 22개, 요금제 37개다.
+실제 구조는 `src/lib/stack/schema.ts`, 값은 `src/data/tools.json`에 있다. 도구 22개, 요금제 38개다.
 
 - 2026-12-24에 공식 요금 페이지와 도움말 원문을 열어 확인했다. 출처마다 URL, 확인일, 확인 방법(`page` 또는 `search_index`)을 적었다.
 - 확인하지 못한 값은 `null`이다. 목록은 [PRD](PRD.md#확인하지-못한-것)에 있다.
